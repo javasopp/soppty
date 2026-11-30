@@ -428,8 +428,6 @@ func ParseWithOptions(client Client, paths []string, options ParseOptions) (Resu
 			part, err = ParseFinalShell(path)
 		case Xterminal:
 			part, err = ParseXterminal(path)
-		case XterminalExport:
-			part, err = ParseXterminalExport(path)
 		case XPipe:
 			part, err = ParseXPipe(path)
 		case Tabby:
@@ -473,9 +471,6 @@ const (
 	XPipe
 	Tabby
 	WinSCP
-	// XterminalExport is the JSON file Xterminal writes when its settings are
-	// exported, as opposed to the live local-store.db the folder picker reads.
-	XterminalExport
 )
 
 // ---- PuTTY ----
@@ -1819,6 +1814,13 @@ func (value *lenientInt) UnmarshalJSON(data []byte) error {
 // folder. The SSH sessions and their folder tree come out; their saved
 // credentials do not.
 func ParseXterminal(path string) (Result, error) {
+	// The JSON file Xterminal writes when the user exports its settings holds
+	// the same records as the store, with the password in readable text. What the
+	// file starts with tells it apart from the SQLite database, so a renamed
+	// export still reads as one.
+	if xtermIsExport(path) {
+		return ParseXterminalExport(path)
+	}
 	database, err := xterminalDatabase(path)
 	if err != nil {
 		return Result{}, err
@@ -1859,6 +1861,24 @@ func ParseXterminal(path string) (Result, error) {
 		return result, errors.New("not an Xterminal local store: it holds no SSH connections")
 	}
 	return result, nil
+}
+
+// xtermIsExport reports whether the chosen file is the JSON export rather than
+// the SQLite store: an export starts with an object, and a store with the
+// "SQLite format 3" header.
+func xtermIsExport(path string) bool {
+	file, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer file.Close()
+	var probe [512]byte
+	count, err := io.ReadFull(file, probe[:])
+	if err != nil && !errors.Is(err, io.ErrUnexpectedEOF) && !errors.Is(err, io.EOF) {
+		return false
+	}
+	text := strings.TrimLeft(string(probe[:count]), "\ufeff \t\r\n")
+	return strings.HasPrefix(text, "{")
 }
 
 // xterminalDatabase resolves the chosen path to the local-store.db it names or

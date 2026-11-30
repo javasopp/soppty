@@ -45,7 +45,6 @@ var (
 	hitImportSecureCRT       = tree.ID(sessionImportHits, "import-secure-crt")
 	hitImportFinalShell      = tree.ID(sessionImportHits, "import-final-shell")
 	hitImportXterminal       = tree.ID(sessionImportHits, "import-xterminal")
-	hitImportXterminalExport = tree.ID(sessionImportHits, "import-xterminal-export")
 	hitImportXPipe           = tree.ID(sessionImportHits, "import-xpipe")
 	hitImportTabby           = tree.ID(sessionImportHits, "import-tabby")
 	hitImportWinSCP          = tree.ID(sessionImportHits, "import-winscp")
@@ -97,8 +96,6 @@ func importClientName(client sessionimport.Client) string {
 		return "FinalShell"
 	case sessionimport.Xterminal:
 		return "Xterminal"
-	case sessionimport.XterminalExport:
-		return "Xterminal JSON"
 	case sessionimport.XPipe:
 		return "XPipe"
 	case sessionimport.Tabby:
@@ -129,8 +126,6 @@ func (state *State) clickImportSessions(id gfx.ID) {
 		state.importSessions(sessionimport.FinalShell)
 	case hitImportXterminal:
 		state.importSessions(sessionimport.Xterminal)
-	case hitImportXterminalExport:
-		state.importSessions(sessionimport.XterminalExport)
 	case hitImportXPipe:
 		state.importSessions(sessionimport.XPipe)
 	case hitImportTabby:
@@ -158,6 +153,7 @@ func (state *State) importSessionsWithOptions(client sessionimport.Client, optio
 	}
 	paths, err := state.options.OpenFiles(app.OpenFileOptions{
 		Title: fmt.Sprintf(m.ImportPickerFmt, importClientName(client)), AllowMultiple: true,
+		Filters: importFileFilters(client),
 	})
 	if errors.Is(err, app.ErrCanceled) || err == nil && len(paths) == 0 {
 		state.status = m.ImportCanceled
@@ -174,7 +170,20 @@ func (state *State) importSessionsWithOptions(client sessionimport.Client, optio
 // folder whose inner layout becomes groups, so it is picked as a folder.
 func importClientUsesFolder(client sessionimport.Client) bool {
 	return client == sessionimport.SecureCRT || client == sessionimport.FinalShell ||
-		client == sessionimport.Xterminal || client == sessionimport.XPipe
+		client == sessionimport.XPipe
+}
+
+// importFileFilters narrows a file chooser to what a client writes. Xterminal is
+// the one whose two artifacts are different kinds of file: the JSON export the
+// application writes and the SQLite store it keeps its own copy in.
+func importFileFilters(client sessionimport.Client) []app.FileFilter {
+	if client == sessionimport.Xterminal {
+		return []app.FileFilter{
+			{Name: "Xterminal export or store", Pattern: "*.json;*.db"},
+			{Name: "All files", Pattern: "*.*"},
+		}
+	}
+	return nil
 }
 
 // importSessionFolder asks for the folder that holds a client's sessions. Each
@@ -183,7 +192,7 @@ func (state *State) importSessionFolder(client sessionimport.Client, options ses
 	m := state.messages.Tools
 	name := importClientName(client)
 	title := fmt.Sprintf(m.ImportFolderPickerFmt, name)
-	if client == sessionimport.FinalShell || client == sessionimport.Xterminal || client == sessionimport.XPipe {
+	if client == sessionimport.FinalShell || client == sessionimport.XPipe {
 		title = fmt.Sprintf(m.ImportConfigFolderPickerFmt, name)
 	}
 	folder, err := state.options.OpenDirectory(app.OpenDirectoryOptions{Title: title})
@@ -382,7 +391,6 @@ func (state *State) declareImportSessions(c ui.C) {
 		{hitImportSecureCRT, "SecureCRT"},
 		{hitImportFinalShell, "FinalShell"},
 		{hitImportXterminal, "Xterminal"},
-		{hitImportXterminalExport, "Xterminal JSON"},
 		{hitImportXPipe, "XPipe"},
 		{hitImportTabby, "Tabby"},
 		{hitImportWinSCP, "WinSCP"},

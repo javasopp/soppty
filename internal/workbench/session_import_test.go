@@ -926,10 +926,10 @@ func TestImportingXterminalConnectionsAddsTheirGroups(t *testing.T) {
 
 	options := freshOptions(t)
 	options.Keystore = &memKeys{}
-	var request app.OpenDirectoryOptions
-	options.OpenDirectory = func(asked app.OpenDirectoryOptions) (string, error) {
+	var request app.OpenFileOptions
+	options.OpenFiles = func(asked app.OpenFileOptions) ([]string, error) {
 		request = asked
-		return root, nil
+		return []string{path}, nil
 	}
 	state := newTestState(t, options)
 	state.Click(hitImportMenu)
@@ -938,8 +938,11 @@ func TestImportingXterminalConnectionsAddsTheirGroups(t *testing.T) {
 		t.Fatal("the import chooser has no Xterminal button")
 	}
 	state.Click(hitImportXterminal)
-	if !strings.Contains(request.Title, "Xterminal") || !strings.Contains(request.Title, "data folder") {
-		t.Fatalf("OpenDirectory request = %+v", request)
+	if !strings.Contains(request.Title, "Xterminal") {
+		t.Fatalf("OpenFiles request = %+v", request)
+	}
+	if len(request.Filters) == 0 || !strings.Contains(request.Filters[0].Pattern, "*.json") {
+		t.Fatalf("the Xterminal chooser does not offer the JSON export: %+v", request.Filters)
 	}
 	if state.modal != modalHostImportResult || len(state.hosts) != 2 {
 		t.Fatalf("modal %d, hosts %d", state.modal, len(state.hosts))

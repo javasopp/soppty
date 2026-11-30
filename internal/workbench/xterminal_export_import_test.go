@@ -40,11 +40,11 @@ func TestImportingXterminalExportAddsGroupsAndReadablePasswords(t *testing.T) {
 	state := newTestState(t, options)
 	state.Click(hitImportMenu)
 	clickPageMenuRow(t, state, state.messages.Tools.ImportSessions)
-	if _, texts := paintedTexts(state); !contains(texts, "Xterminal JSON") {
-		t.Fatal("the import chooser has no Xterminal JSON button")
+	if _, texts := paintedTexts(state); !contains(texts, "Xterminal") {
+		t.Fatal("the import chooser has no Xterminal button")
 	}
-	state.Click(hitImportXterminalExport)
-	if !strings.Contains(request.Title, "Xterminal JSON") {
+	state.Click(hitImportXterminal)
+	if !strings.Contains(request.Title, "Xterminal") {
 		t.Fatalf("OpenFiles request = %+v", request)
 	}
 	if state.modal != modalSessionImportPreview || len(state.sessionImport.passwords) != 1 {
