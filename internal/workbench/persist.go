@@ -775,11 +775,20 @@ func (state *State) snapshot() savedState {
 			Kind: proxyKindString(state.proxy.kind), Address: state.proxy.address, User: state.proxy.user, Bypass: state.proxy.bypass,
 		}
 	}
+	// An action with several chords is several records, its primary first, since
+	// a record holds one key. An action the user cleared keeps an empty record:
+	// the file then says "none" rather than nothing, which would let the default
+	// come back.
 	for action := shortcutAction(1); action < shortcutActionCount; action++ {
-		chord := state.shortcuts.chords.Chord(action)
-		saved.Shortcuts = append(saved.Shortcuts, savedShortcut{
-			Action: action.String(), Key: chord.Name(), Modifiers: uint8(chord.Modifiers),
+		before := len(saved.Shortcuts)
+		state.shortcuts.eachBinding(action, func(chord keymap.Chord) {
+			saved.Shortcuts = append(saved.Shortcuts, savedShortcut{
+				Action: action.String(), Key: chord.Name(), Modifiers: uint8(chord.Modifiers),
+			})
 		})
+		if len(saved.Shortcuts) == before {
+			saved.Shortcuts = append(saved.Shortcuts, savedShortcut{Action: action.String()})
+		}
 	}
 	saved.AgentHostMode = state.agentHostMode.saved()
 	for _, host := range state.hosts {
@@ -1485,7 +1494,8 @@ func (state *State) workspaceName() string {
 // added. Such an action stays unbound, reading "—" in the settings until it is
 // given a chord, rather than quietly moving a shortcut the user chose. An entry
 // with no key is an action the user removed: it stays unbound instead of taking
-// its default back.
+// its default back. An action the file names more than once keeps every chord,
+// the first as its primary.
 func restoreShortcuts(saved []savedShortcut, snippets ...snippet) shortcutMap {
 	shortcuts, specified := recordedShortcuts(saved)
 	shortcuts.fillDefaultShortcuts(specified, snippets)
@@ -1509,7 +1519,7 @@ func recordedShortcuts(saved []savedShortcut) (shortcutMap, [shortcutActionCount
 		if !ok {
 			continue
 		}
-		if _, bound := shortcuts.bind(action, chord); bound {
+		if _, bound := shortcuts.addBinding(action, chord); bound {
 			specified[action] = true
 		}
 	}

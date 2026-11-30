@@ -135,6 +135,7 @@ var (
 	hitShortcutCaptureCancel   = tree.ID(shellHits, "shortcut-capture-cancel")
 	hitShortcutCaptureReset    = tree.ID(shellHits, "shortcut-capture-reset")
 	hitShortcutCaptureDelete   = tree.ID(shellHits, "shortcut-capture-delete")
+	hitShortcutCaptureAdd      = tree.ID(shellHits, "shortcut-capture-add")
 	hitTerminalRecord          = tree.ID(shellHits, "terminal-record")
 	hitTerminalSaveOutput      = tree.ID(shellHits, "terminal-save-output")
 	hitTerminalRecordingExport = tree.ID(shellHits, "terminal-recording-export")
@@ -155,6 +156,8 @@ var (
 
 var (
 	hitShortcutRowList = tree.Sub(settingsHits, tree.Name("shortcut-row"))
+	// The chords a capture dialog lists, numbered by their place in the list.
+	hitShortcutBindingRemoveList = tree.Sub(shellHits, tree.Name("shortcut-binding-remove"))
 )
 
 var hitCommandSessionList = tree.Sub(shellHits, tree.Name("command-session"))
@@ -1022,9 +1025,13 @@ type State struct {
 	contextDrawerOpen  bool
 	// The panel's Draw callback is a method value made once: a paint that made
 	// it again would allocate.
-	contextPanelDraw         func(*ui.DrawContext)
-	shortcuts                shortcutMap
-	shortcutCapture          shortcutAction
+	contextPanelDraw func(*ui.DrawContext)
+	shortcuts        shortcutMap
+	shortcutCapture  shortcutAction
+	// shortcutCaptureAdd makes the capture add a chord beside the ones the
+	// action has, instead of replacing them: what the dialog's Add shortcut
+	// button asks for.
+	shortcutCaptureAdd       bool
 	shortcutError            string
 	reconnectWaiters         int
 	pal                      *palette

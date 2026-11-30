@@ -490,6 +490,9 @@ type Messages struct {
 	ShortcutsReset                       string
 	ShortcutsClearAll                    string
 	ShortcutsDelete                      string
+	ShortcutsAdd                         string
+	ShortcutsAdding                      string
+	ShortcutsRemoveFmt                   string
 	ShortcutsCaptureTitle                string
 	ShortcutsCaptureDescription          string
 	ShortcutsConflictFmt                 string

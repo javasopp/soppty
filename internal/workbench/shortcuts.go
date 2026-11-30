@@ -3,6 +3,7 @@ package workbench
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/vivaui/viva/app"
@@ -55,12 +56,21 @@ const (
 	shortcutActionCount
 )
 
-// shortcutMap is the shortcut table: the chord of each action, and the label
-// settings shows for it. keymap.Table keeps the chords and refuses a chord two
-// actions would share; what an action means and how the digit row is read are
-// Motty's.
+// shortcutMap is the shortcut table: the chords of each action, and the label
+// settings shows for it. keymap.Table holds each action's first chord and
+// refuses one two actions would share; what an action means and how the digit
+// row is read are Motty's.
+//
+// An action may answer to more than one chord: one Windows user gives Copy both
+// Ctrl+C and Alt+C to keep a Mac's hand. The first is the primary, the one the
+// menu bar and the inline hints name; extra holds the rest in the order the
+// user gave them, and the settings row lists them all.
 type shortcutMap struct {
 	chords keymap.Table[shortcutAction]
+	// extra are the further chords of each action. Their slices are replaced
+	// rather than written in place, so a copy of the map (a child window's)
+	// never sees an edit it was not given, as chords itself is shared.
+	extra  [shortcutActionCount][]keymap.Chord
 	labels [shortcutActionCount]string
 	// revision changes whenever a chord is bound or unbound, so the macOS menu
 	// bar (which shows those chords) rebuilds when the table changes.
@@ -70,6 +80,18 @@ type shortcutMap struct {
 	// allocates nothing.
 	acceptKeys string
 }
+
+// shortcutListSeparator reads between the chords of one action, and
+// shortcutUnboundLabel stands for an action that has none.
+const (
+	shortcutListSeparator = " / "
+	shortcutUnboundLabel  = "—"
+)
+
+// shortcutLabelLimit is how many chords a label names before the rest are counted
+// instead: a settings row's button has one line, and an action given more keys
+// than this would run past its card. The capture dialog lists them all.
+const shortcutLabelLimit = 2
 
 func newShortcutMap() shortcutMap {
 	return shortcutMap{chords: keymap.NewTable[shortcutAction](int(shortcutActionCount))}
@@ -182,25 +204,83 @@ func (shortcuts *shortcutMap) migrateChangedDefaults(taken func(keymap.Chord) bo
 
 func (shortcuts *shortcutMap) refreshLabels() {
 	for action := shortcutAction(1); action < shortcutActionCount; action++ {
-		shortcuts.labels[action] = labelFor(action, shortcuts.chords.Chord(action))
+		shortcuts.refreshActionLabel(action)
 	}
-	shortcuts.refreshAcceptKeys()
 }
 
-// refreshAcceptKeys rebuilds the accept row's keys: the bound key, End while the
-// default arrow keeps its alias, or a dash when the user removed the binding.
-func (shortcuts *shortcutMap) refreshAcceptKeys() {
-	chord := shortcuts.chords.Chord(shortcutAcceptSuggestion)
-	if !chord.Valid() {
-		shortcuts.acceptKeys = "—"
+// refreshActionLabel rebuilds what settings shows for one action: the chords it
+// answers to, the primary first, or a dash when it has none.
+func (shortcuts *shortcutMap) refreshActionLabel(action shortcutAction) {
+	var label strings.Builder
+	named, total := 0, 0
+	shortcuts.eachBinding(action, func(chord keymap.Chord) {
+		total++
+		text := labelFor(action, chord)
+		if text == "" || named >= shortcutLabelLimit {
+			return
+		}
+		if named > 0 {
+			label.WriteString(shortcutListSeparator)
+		}
+		label.WriteString(text)
+		named++
+	})
+	if total > named {
+		fmt.Fprintf(&label, " +%d", total-named)
+	}
+	if label.Len() == 0 {
+		label.WriteString(shortcutUnboundLabel)
+	}
+	shortcuts.labels[action] = label.String()
+	if action == shortcutAcceptSuggestion {
+		shortcuts.refreshAcceptKeys()
+	}
+}
+
+// eachBinding calls visit for every chord the action answers to, its primary
+// first, and allocates nothing.
+func (shortcuts *shortcutMap) eachBinding(action shortcutAction, visit func(keymap.Chord)) {
+	if action <= shortcutNone || action >= shortcutActionCount {
 		return
 	}
-	var scratch [5]string
-	label := strings.Join(chord.Keycaps(scratch[:0]), "")
-	if chord == (keymap.Chord{Key: gfx.KeyRight}) {
-		label += " / End"
+	primary := shortcuts.chords.Chord(action)
+	if primary.Valid() {
+		visit(primary)
 	}
-	shortcuts.acceptKeys = label
+	for _, chord := range shortcuts.extra[action] {
+		if chord.Valid() && chord != primary {
+			visit(chord)
+		}
+	}
+}
+
+// bindings are the chords the action answers to, its primary first: empty for an
+// action that has none.
+func (shortcuts *shortcutMap) bindings(action shortcutAction) []keymap.Chord {
+	var chords []keymap.Chord
+	shortcuts.eachBinding(action, func(chord keymap.Chord) { chords = append(chords, chord) })
+	return chords
+}
+
+// refreshAcceptKeys rebuilds the accept row's keys: every chord bound to it, End
+// while the default arrow keeps its alias, or a dash when the user removed them.
+func (shortcuts *shortcutMap) refreshAcceptKeys() {
+	var label strings.Builder
+	var scratch [5]string
+	shortcuts.eachBinding(shortcutAcceptSuggestion, func(chord keymap.Chord) {
+		if label.Len() > 0 {
+			label.WriteString(shortcutListSeparator)
+		}
+		label.WriteString(strings.Join(chord.Keycaps(scratch[:0]), ""))
+		if chord == (keymap.Chord{Key: gfx.KeyRight}) {
+			label.WriteString(shortcutListSeparator)
+			label.WriteString("End")
+		}
+	})
+	if label.Len() == 0 {
+		label.WriteString(shortcutUnboundLabel)
+	}
+	shortcuts.acceptKeys = label.String()
 }
 
 // chordLabel is how a chord reads in a list: its keys, or a dash for an action
@@ -273,14 +353,29 @@ func (shortcuts *shortcutMap) actionFor(chord keymap.Chord) shortcutAction {
 }
 
 // boundAction is actionFor without the built-in aliases: the action the user's
-// table binds to the chord, which is what a new binding can conflict with.
+// table binds to the chord, which is what a new binding can conflict with. Every
+// chord an action answers to counts, its primary and its extras alike.
 func (shortcuts *shortcutMap) boundAction(chord keymap.Chord) shortcutAction {
 	if action := shortcuts.chords.Lookup(chord); action != shortcutNone {
 		return action
 	}
-	// A digit row is one action: the same modifiers and any digit from 1 to 9.
+	if !chord.Valid() {
+		return shortcutNone
+	}
+	for action := shortcutAction(1); action < shortcutActionCount; action++ {
+		if slices.Contains(shortcuts.extra[action], chord) {
+			return action
+		}
+	}
+	// A digit row is one action: the same modifiers and any digit from 1 to 9,
+	// for the primary chord and for each chord added to it.
 	if tabNumberFamily(shortcuts.chords.Chord(shortcutTabNumber), chord) {
 		return shortcutTabNumber
+	}
+	for _, bound := range shortcuts.extra[shortcutTabNumber] {
+		if tabNumberFamily(bound, chord) {
+			return shortcutTabNumber
+		}
 	}
 	return shortcutNone
 }
@@ -297,6 +392,9 @@ func tabNumberChord(chord keymap.Chord) bool {
 	return chord.Key == gfx.KeyUnknown && chord.Char >= '1' && chord.Char <= '9'
 }
 
+// bind gives an action one chord in place of every chord it had: the call for a
+// table that is being set rather than edited, as the defaults and a saved file
+// do. addBinding is the one that keeps what the action already answers to.
 func (shortcuts *shortcutMap) bind(action shortcutAction, chord keymap.Chord) (shortcutAction, bool) {
 	if action == shortcutTabNumber && !tabNumberChord(chord) {
 		return shortcutNone, false
@@ -307,24 +405,79 @@ func (shortcuts *shortcutMap) bind(action shortcutAction, chord keymap.Chord) (s
 	if _, ok := shortcuts.chords.Bind(action, chord); !ok {
 		return shortcutNone, false
 	}
-	shortcuts.labels[action] = labelFor(action, chord)
-	if action == shortcutAcceptSuggestion {
-		shortcuts.refreshAcceptKeys()
-	}
+	shortcuts.extra[action] = nil
+	shortcuts.refreshActionLabel(action)
 	shortcuts.revision++
 	return shortcutNone, true
 }
 
-// unbind takes the chord away from an action, which then reads "—" in the
+// addBinding gives an action one more chord, after the ones it has; an action
+// with none takes it as its primary. A chord the action already answers to
+// changes nothing and is not an error, so pressing a bound key twice is safe.
+func (shortcuts *shortcutMap) addBinding(action shortcutAction, chord keymap.Chord) (shortcutAction, bool) {
+	if action <= shortcutNone || action >= shortcutActionCount || !chord.Valid() {
+		return shortcutNone, false
+	}
+	if action == shortcutTabNumber && !tabNumberChord(chord) {
+		return shortcutNone, false
+	}
+	if conflict := shortcuts.boundAction(chord); conflict != shortcutNone && conflict != action {
+		return conflict, false
+	}
+	if !shortcuts.chords.Chord(action).Valid() {
+		// The first chord an action gets is the one the menus name.
+		return shortcuts.bind(action, chord)
+	}
+	if chord == shortcuts.chords.Chord(action) || slices.Contains(shortcuts.extra[action], chord) {
+		return shortcutNone, true
+	}
+	shortcuts.extra[action] = append(slices.Clone(shortcuts.extra[action]), chord)
+	shortcuts.refreshActionLabel(action)
+	shortcuts.revision++
+	return shortcutNone, true
+}
+
+// setBindings makes chords the whole of what an action answers to, its first as
+// the primary; none leaves the action unbound.
+func (shortcuts *shortcutMap) setBindings(action shortcutAction, chords []keymap.Chord) {
+	if action <= shortcutNone || action >= shortcutActionCount {
+		return
+	}
+	if len(chords) == 0 {
+		shortcuts.unbind(action)
+		return
+	}
+	shortcuts.chords.Set(action, chords[0])
+	shortcuts.extra[action] = nil
+	if len(chords) > 1 {
+		shortcuts.extra[action] = slices.Clone(chords[1:])
+	}
+	shortcuts.refreshActionLabel(action)
+	shortcuts.revision++
+}
+
+// removeBinding takes one chord away from an action and keeps its others: the
+// next chord it answers to becomes the primary, so the menu bar and the hints
+// keep naming a key the action still runs. It reports false for a chord the
+// action does not have.
+func (shortcuts *shortcutMap) removeBinding(action shortcutAction, chord keymap.Chord) bool {
+	all := shortcuts.bindings(action)
+	index := slices.Index(all, chord)
+	if index < 0 {
+		return false
+	}
+	shortcuts.setBindings(action, slices.Delete(all, index, index+1))
+	return true
+}
+
+// unbind takes every chord away from an action, which then reads "—" in the
 // settings and runs nothing until it is given one again or the defaults return.
 func (shortcuts *shortcutMap) unbind(action shortcutAction) bool {
 	if !shortcuts.chords.Unbind(action) {
 		return false
 	}
-	shortcuts.labels[action] = labelFor(action, keymap.Chord{})
-	if action == shortcutAcceptSuggestion {
-		shortcuts.acceptKeys = "—"
-	}
+	shortcuts.extra[action] = nil
+	shortcuts.refreshActionLabel(action)
 	shortcuts.revision++
 	return true
 }
@@ -750,7 +903,14 @@ func (state *State) captureShortcut(event gfx.KeyEvent, chord keymap.Chord) gfx.
 		state.shortcutError = fmt.Sprintf(state.messages.ShortcutsConflictFmt, owner)
 		return gfx.EventResult{Handled: true, Repaint: true}
 	}
-	conflict, bound := state.shortcuts.bind(state.shortcutCapture, chord)
+	var conflict shortcutAction
+	var bound bool
+	if state.shortcutCaptureAdd {
+		// Add shortcut keeps what the action answers to and gives it one more.
+		conflict, bound = state.shortcuts.addBinding(state.shortcutCapture, chord)
+	} else {
+		conflict, bound = state.shortcuts.bind(state.shortcutCapture, chord)
+	}
 	if !bound {
 		if conflict != shortcutNone {
 			state.shortcutError = fmt.Sprintf(state.messages.ShortcutsConflictFmt, state.shortcutActionLabel(conflict))
@@ -763,6 +923,7 @@ func (state *State) captureShortcut(event gfx.KeyEvent, chord keymap.Chord) gfx.
 	}
 	state.modal = modalNone
 	state.shortcutCapture = shortcutNone
+	state.shortcutCaptureAdd = false
 	state.shortcutError = ""
 	state.save()
 	return gfx.EventResult{Handled: true, Repaint: true}
@@ -776,6 +937,7 @@ func (state *State) clearShortcut(action shortcutAction) {
 	}
 	state.modal = modalNone
 	state.shortcutCapture = shortcutNone
+	state.shortcutCaptureAdd = false
 	state.shortcutError = ""
 	state.save()
 }
