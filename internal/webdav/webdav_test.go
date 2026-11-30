@@ -114,7 +114,7 @@ func newFakeServer(t *testing.T) (*httptest.Server, *fakeServer) {
 
 func client(t *testing.T, server *httptest.Server, mutate func(*Config)) *Client {
 	t.Helper()
-	config := Config{URL: server.URL + "/dav", User: "alice", Password: "s3cret", Path: "github.com/javasopp/soppty/backup.sopptybak"}
+	config := Config{URL: server.URL + "/dav", User: "alice", Password: "s3cret", Path: "soppty/backup.sopptybak"}
 	if mutate != nil {
 		mutate(&config)
 	}

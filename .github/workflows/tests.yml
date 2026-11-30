@@ -1,0 +1,109 @@
+# Runs the Go suite for every push and pull request. The UI framework is a
+# replace directive to the sibling checkout, so every job clones it beside the
+# module first, exactly as the release workflow and the README's Build section do.
+#
+# The workbench package is spread over shards: its tests share one headless
+# driver and cannot run in parallel inside the package, and the suite outgrew
+# one job's timeout. The split is by test name (tools/testslice), so a new test
+# joins exactly one shard without a list to maintain.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  packages:
+    name: Packages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: soppty
+      - uses: actions/checkout@v4
+        with:
+          repository: vivaui/viva
+          path: viva
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: soppty/go.mod
+          cache-dependency-path: soppty/go.sum
+      - name: Install mosh for the interop test
+        run: sudo apt-get update && sudo apt-get install -y mosh
+      - name: Check formatting
+        working-directory: soppty
+        run: test -z "$(gofmt -l $(git ls-files '*.go'))"
+      - name: Vet
+        working-directory: soppty
+        run: go vet ./...
+      - name: Test every package but the workbench
+        working-directory: soppty
+        run: go test $(go list ./... | grep -v '/internal/workbench$') -count=1 -timeout 25m
+      - name: Test the patched x/crypto module
+        working-directory: soppty/third_party/golang.org/x/crypto
+        run: go test ./ssh -count=1
+
+  workbench:
+    name: Workbench (${{ matrix.shard }}/4)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: soppty
+      - uses: actions/checkout@v4
+        with:
+          repository: vivaui/viva
+          path: viva
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: soppty/go.mod
+          cache-dependency-path: soppty/go.sum
+      - name: Test the workbench
+        working-directory: soppty
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 4
+        run: |
+          go run ./tools/testslice -n "$SHARDS" -i "$SHARD" -max-pattern 120000 ./internal/workbench |
+            while IFS= read -r pattern; do
+              go test ./internal/workbench -count=1 -timeout 20m -run "$pattern" || exit 1
+            done
+
+  windows-smoke:
+    name: Windows smoke
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: soppty
+      - uses: actions/checkout@v4
+        with:
+          repository: vivaui/viva
+          path: viva
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: soppty/go.mod
+          cache-dependency-path: soppty/go.sum
+      - name: Build
+        working-directory: soppty
+        run: go build ./cmd/soppty
+      - name: Test the branded and coloured views
+        working-directory: soppty
+        run: go test ./internal/workbench -run '^Test(HostGroup|AGroup|AReadableGroup|TheTintedFolder|IconColor|ChinaRed|LogoColor)' -count=1 -timeout 5m

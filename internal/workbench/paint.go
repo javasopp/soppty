@@ -2505,7 +2505,7 @@ func (state *State) declareHostGroupTreeRow(c ui.C, d *hostRowDrawer, width floa
 		if group.Name == "" {
 			label = state.messages.HostGroupDefault
 		}
-		accent := groupAccent(group)
+		accent := groupAccent(group, state.pal.workspace)
 		if accent.Alpha > 0 {
 			textColor = accent
 		}

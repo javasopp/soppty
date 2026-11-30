@@ -563,7 +563,7 @@ var ChineseMessages = Messages{
 		Move: "移动整个分组", Delete: "删除分组", Parent: "上级分组", TopLevel: "顶层", Cycle: "不能移入分组自身或其子分组",
 		Pin: "置顶分组", Unpin: "取消置顶", MoveUp: "上移", MoveDown: "下移",
 		KeepParentFmt: "将全部主机移至 %s", KeepUngrouped: "将全部主机移出分组",
-		Color: "分组颜色", ColorDescription: "这个分组在主机列表里使用的标识色。",
+		Color: "分组颜色", ColorDescription: "这个分组在主机列表里使用的标识色；主题会调整明暗，保证名称看得清。",
 	},
 	HostCatalog: HostCatalogMessages{
 		SelectAll: "全选当前范围内的主机", SelectGroupFmt: "选择 %s 内的主机",
@@ -2280,7 +2280,7 @@ var chineseTools = ToolsMessages{
 	ImportEncodingSampleGBFmt:    "GB18030 示例：%s",
 	ImportEncodingOneFile:        "这些文件含有编码歧义，请逐个导入，以便分别选择编码。",
 	ImportGuide:                  "导入指南",
-	ImportGuideURL:               "https://github.com/javasopp/soppty/zh/docs/connections/hosts-and-authentication#导入",
+	ImportGuideURL:               "https://github.com/javasopp/soppty#导入",
 	ImportPickerFmt:              "导入 %s 会话",
 	ImportFolderPickerFmt:        "选择 %s 的 Sessions 文件夹",
 	ImportConfigFolderPickerFmt:  "选择 %s 的数据文件夹",

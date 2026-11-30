@@ -332,7 +332,7 @@ func TestWebDAVFormTestSaysWhatIsWrongAndClearsTheStatusLine(t *testing.T) {
 func TestWebDAVFormTestNamesAFolderTheServerWillNotMake(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == "PROPFIND" && r.URL.Path == "/dav/soppty":
+		case r.Method == "PROPFIND" && r.URL.Path == "/dav/github.com":
 			w.WriteHeader(http.StatusNotFound)
 		case r.Method == "PROPFIND":
 			w.WriteHeader(http.StatusMultiStatus)
@@ -344,7 +344,7 @@ func TestWebDAVFormTestNamesAFolderTheServerWillNotMake(t *testing.T) {
 	state, _, _ := backupTestState(t)
 	davTestForm(t, state, server, "s3cret")
 	waitFor(t, state, func() bool { return !state.form.testRunning })
-	if !strings.Contains(state.form.dialogError, `"soppty"`) || !strings.Contains(state.form.dialogError, "409") {
+	if !strings.Contains(state.form.dialogError, `"github.com"`) || !strings.Contains(state.form.dialogError, "409") {
 		t.Fatalf("the test did not name the missing folder: %q", state.form.dialogError)
 	}
 }

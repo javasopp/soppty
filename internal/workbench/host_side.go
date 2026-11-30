@@ -309,7 +309,7 @@ func (state *State) hostSideDeclareRow(i int) {
 			if g.Name == "" {
 				label = state.messages.HostGroupDefault
 			}
-			accent := groupAccent(g)
+			accent := groupAccent(g, state.pal.workspace)
 			if accent.Alpha > 0 {
 				textColor = accent
 			}

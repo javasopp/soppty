@@ -374,9 +374,12 @@ func dirtyExcept(status string, allowed []string) string {
 		if line == "" {
 			continue
 		}
+		// git prints paths with forward slashes on every platform, while
+		// filepath.Join uses the host's separator.
+		line = strings.ReplaceAll(line, "\\", "/")
 		keep := false
 		for _, path := range allowed {
-			if strings.HasSuffix(line, " "+path) {
+			if strings.HasSuffix(line, " "+strings.ReplaceAll(path, "\\", "/")) {
 				keep = true
 				break
 			}

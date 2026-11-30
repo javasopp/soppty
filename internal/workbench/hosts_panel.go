@@ -262,7 +262,7 @@ func (state *State) hostsPanelDeclareRow(i int) {
 		ui.Row(c).Fill().Gap(6).Items(ui.Center).Children(func() {
 
 			ink := pal.text
-			accent := groupAccent(group)
+			accent := groupAccent(group, pal.workspace)
 			if accent.Alpha > 0 {
 				ink = accent
 			}

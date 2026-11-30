@@ -34,8 +34,21 @@ soppty（以及它衍生自的 Motty）用 Go 写在 [Viva](https://github.com/v
 ## 下载
 
 [最新版本](https://github.com/javasopp/soppty/releases/latest)提供 Windows 绿色版 zip：
-解压到任意目录，运行 `soppty.exe`，不需要安装，删除目录即卸载。压缩包里带 `.sha256`，
+解压到任意目录，运行 `soppty.exe`，不需要安装，删除目录即卸载。发布页另附 `.sha256`，
 可以先核对再运行。macOS 与 Linux 请按下面的「构建」自行编译。
+
+## 界面
+
+![监视面板：三台主机的 CPU、内存、网络和磁盘](assets/readme-dashboard.png)
+
+![传输中心：上传、下载、暂停和失败的记录](assets/readme-transfers.png)
+
+## 导入
+
+主机列表右上角的 **Import/Export** 打开导入对话框，支持 OpenSSH config、PuTTY、
+MobaXterm、Xterminal、Xshell、FinalShell、SecureCRT、Tabby 和 WinSCP。Xterminal
+的 JSON 导出直接选文件即可；分组层级、端口和登录名都保留，明文口令会先询问是否存入
+保险库。`local-store.db` 也可以选，程序按文件内容而不是扩展名判断格式。
 
 ## 本分支改了什么
 
@@ -45,7 +58,8 @@ soppty（以及它衍生自的 Motty）用 Go 写在 [Viva](https://github.com/v
   其余折叠成 `+N`（例如 `Ctrl+C / Alt+C +3`）。绑定会保存，重启后恢复，冲突仍会被拒绝。
 - **分组可以有自己的颜色。** 分组右键菜单里的「分组颜色」给出十种色板和一个取色器；
   选中后分组的文件夹图标和名称一起变色，主机列表、分组栏和会话管理器三处同步。
-  颜色是分组自己的属性，随配置保存，也随主机目录导出到另一台机器。
+  显示时会按当前主题调整明暗，浅色和深色主题下都看得清；颜色本身随配置保存，也随
+  主机目录导出到另一台机器。
 - **可以直接导入 Xterminal 的 JSON 导出。** 导入菜单里选 Xterminal 再选那个 `.json`
   文件：分组层级（`123/333`）会变成同样的分组树，明文口令会作为候选，在保存前询问
   是否存入保险库；RDP、VNC、Telnet 等本程序不支持的记录计为跳过，私钥只计数、不读取。

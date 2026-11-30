@@ -1,6 +1,7 @@
 package workbench
 
 import (
+	"math"
 	"testing"
 
 	"github.com/vivaui/viva/gfx"
@@ -96,6 +97,61 @@ func TestASwatchMarksTheGroup(t *testing.T) {
 	}
 	if _, ok := hitByID(&canvas, hitGroupColors.At(5)); !ok {
 		t.Fatal("the dialog is no longer painted after a press")
+	}
+}
+
+// A colour is an accent, not a promise the theme keeps: the row has to read on
+// the ground it is painted on, including a custom black on the dark look and a
+// bright yellow on the light one.
+func TestAGroupAccentReadsOnBothLooks(t *testing.T) {
+	cases := append([]string{"#000000", "#ffffff"}, hostGroupColors[1:]...)
+	for _, look := range []struct {
+		name   string
+		ground gfx.Color
+	}{
+		{"dark", darkPalette.workspace},
+		{"light", lightPalette.workspace},
+	} {
+		for _, value := range cases {
+			accent := groupAccent(hostGroup{Color: value}, look.ground)
+			if accent.Alpha != 1 {
+				t.Fatalf("%s %s: alpha = %v, want 1", look.name, value, accent.Alpha)
+			}
+			if got := colorContrast(colorLuminance(accent), colorLuminance(look.ground)); got < groupAccentMinContrast-0.01 {
+				t.Fatalf("%s %s: contrast = %.2f, want at least %.1f", look.name, value, got, groupAccentMinContrast)
+			}
+		}
+	}
+}
+
+// A colour that already reads is left exactly as the user chose it.
+func TestAReadableGroupAccentIsNotChanged(t *testing.T) {
+	for _, test := range []struct {
+		accent gfx.Color
+		ground gfx.Color
+	}{
+		{gfx.RGB(0, 0, 0), lightPalette.workspace},
+		{gfx.RGB(255, 255, 255), darkPalette.workspace},
+	} {
+		got := readableGroupAccent(test.accent, test.ground)
+		if math.Abs(float64(got.Red-test.accent.Red)) > 1e-6 ||
+			math.Abs(float64(got.Green-test.accent.Green)) > 1e-6 ||
+			math.Abs(float64(got.Blue-test.accent.Blue)) > 1e-6 {
+			t.Fatalf("a readable colour moved: %#v to %#v", test.accent, got)
+		}
+	}
+}
+
+// The tinted folder cache is a paint cache, not a record of every colour ever
+// tried: the pipette can produce a new colour on every press.
+func TestTheTintedFolderCacheIsBounded(t *testing.T) {
+	groupFolderIcons = map[groupFolderKey]gfx.Icon{}
+	t.Cleanup(func() { groupFolderIcons = map[groupFolderKey]gfx.Icon{} })
+	for i := 0; i < groupFolderIconCacheLimit*3; i++ {
+		groupFolder(i%2 == 0, gfx.RGB(uint8(i%256), uint8((i*7)%256), uint8((i*13)%256)))
+	}
+	if len(groupFolderIcons) > groupFolderIconCacheLimit {
+		t.Fatalf("cache holds %d icons, want at most %d", len(groupFolderIcons), groupFolderIconCacheLimit)
 	}
 }
 

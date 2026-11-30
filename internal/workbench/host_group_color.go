@@ -1,6 +1,7 @@
 package workbench
 
 import (
+	"math"
 	"strings"
 
 	"github.com/javasopp/soppty/internal/i18n"
@@ -95,10 +96,113 @@ func (state *State) setHostGroupColor(value string) {
 	state.save()
 }
 
+// groupAccentMinContrast is the WCAG contrast a group's name has to keep
+// against the ground it is painted on. The name is small semibold text, so it
+// needs the body-text ratio rather than the 3:1 a large heading may use.
+const groupAccentMinContrast = 4.5
+
 // groupAccent is the ink a group's own colour gives its row, and the zero colour
-// when it has none, which is what the theme's own text colour is.
-func groupAccent(group hostGroup) gfx.Color {
-	return hostAccent(group.Color)
+// when it has none, which is what the theme's own text colour is. A colour the
+// current ground would swallow is moved toward white or black until it reads;
+// the group keeps the colour the user chose in its swatches and in the dialog.
+func groupAccent(group hostGroup, ground gfx.Color) gfx.Color {
+	return readableGroupAccent(hostAccent(group.Color), ground)
+}
+
+// readableGroupAccent returns accent unchanged when it already stands out from
+// ground, and otherwise a shade of it with at least groupAccentMinContrast.
+// Colours are lifted toward white on a dark ground and pushed toward black on a
+// light one, so a custom pure black or a bright yellow still reads. The work is
+// done in linear light, where a luminance mix is also a colour mix.
+func readableGroupAccent(accent, ground gfx.Color) gfx.Color {
+	if accent.Alpha == 0 {
+		return accent
+	}
+	groundL := colorLuminance(ground)
+	accentL := colorLuminance(accent)
+	if colorContrast(accentL, groundL) >= groupAccentMinContrast {
+		return accent
+	}
+	// A little margin keeps rounding from landing on 4.49.
+	const target = groupAccentMinContrast * 1.02
+	lighten := groundL < 0.5
+	var want float64
+	if lighten {
+		want = target*(groundL+0.05) - 0.05
+	} else {
+		want = (groundL+0.05)/target - 0.05
+	}
+	if want < 0.0001 {
+		want = 0.0001
+	}
+	if want > 0.9999 {
+		want = 0.9999
+	}
+
+	red, green, blue := srgbToLinear(accent.Red), srgbToLinear(accent.Green), srgbToLinear(accent.Blue)
+	current := 0.2126*red + 0.7152*green + 0.0722*blue
+	if lighten {
+		if 1-current < 1e-9 {
+			return accent
+		}
+		mix := (want - current) / (1 - current)
+		mix = clampFloat64(mix, 0, 1)
+		red += (1 - red) * mix
+		green += (1 - green) * mix
+		blue += (1 - blue) * mix
+	} else {
+		if current < 1e-9 {
+			return accent
+		}
+		mix := want / current
+		mix = clampFloat64(mix, 0, 1)
+		red *= mix
+		green *= mix
+		blue *= mix
+	}
+	return gfx.Color{
+		Red:   linearToSRGB(red),
+		Green: linearToSRGB(green),
+		Blue:  linearToSRGB(blue),
+		Alpha: accent.Alpha,
+	}
+}
+
+func clampFloat64(value, low, high float64) float64 {
+	if value < low {
+		return low
+	}
+	if value > high {
+		return high
+	}
+	return value
+}
+
+func srgbToLinear(value float32) float64 {
+	v := float64(value)
+	if v <= 0.04045 {
+		return v / 12.92
+	}
+	return math.Pow((v+0.055)/1.055, 2.4)
+}
+
+func linearToSRGB(value float64) float32 {
+	if value <= 0.0031308 {
+		return float32(12.92 * value)
+	}
+	return float32(1.055*math.Pow(value, 1/2.4) - 0.055)
+}
+
+// colorLuminance is the WCAG 2 relative luminance of an sRGB colour.
+func colorLuminance(color gfx.Color) float64 {
+	return 0.2126*srgbToLinear(color.Red) + 0.7152*srgbToLinear(color.Green) + 0.0722*srgbToLinear(color.Blue)
+}
+
+func colorContrast(a, b float64) float64 {
+	if a < b {
+		a, b = b, a
+	}
+	return (a + 0.05) / (b + 0.05)
 }
 
 // groupFolderKey names one tinted folder: the two shapes, and the colour they are
@@ -110,6 +214,12 @@ type groupFolderKey struct {
 }
 
 var groupFolderIcons = map[groupFolderKey]gfx.Icon{}
+
+// groupFolderIconCacheLimit bounds the tinted copies. A colour chosen with the
+// pipette is arbitrary, so an unbounded map would keep one bitmap per colour the
+// user ever tried; the icons are cheap to rebuild, and a paint never needs more
+// than a screenful.
+const groupFolderIconCacheLimit = 64
 
 // groupFolder is the mark before a group's name: the packaged folder when the
 // group has no colour of its own, and a copy of the same shape drawn in its
@@ -135,6 +245,9 @@ func groupFolder(open bool, accent gfx.Color) gfx.Icon {
 		}
 	}
 	icon.Layers = layers
+	if len(groupFolderIcons) >= groupFolderIconCacheLimit {
+		clear(groupFolderIcons)
+	}
 	groupFolderIcons[key] = icon
 	return icon
 }

@@ -43,6 +43,21 @@ portable Windows zip: unpack it anywhere, run `soppty.exe`, no installer and no
 leftovers when the folder goes. A `.sha256` sits beside it to check first. On
 macOS and Linux, build it as described below.
 
+## A look
+
+![Monitoring: CPU, memory, network and disks for three hosts](assets/readme-dashboard.png)
+
+![The transfer center: uploads, downloads, a pause and a failure](assets/readme-transfers.png)
+
+## Import
+
+**Import/Export** above the host list opens the import dialog. It reads OpenSSH
+config, PuTTY, MobaXterm, Xterminal, Xshell, FinalShell, SecureCRT, Tabby and
+WinSCP. For Xterminal, pick its JSON export directly: folder nesting, ports and
+user names are kept, and a password stored in readable text is offered before it
+reaches the vault. `local-store.db` works too; the file's contents, not its
+extension, choose the reader.
+
 ## What this fork changes
 
 - **Keyboard shortcuts answer to several keys.** A shortcut row holds a list of
@@ -53,8 +68,9 @@ macOS and Linux, build it as described below.
   restored after a restart, and still refuse a chord another action owns.
 - **A host group can carry its own colour.** The group menu offers ten hues and a
   picker; the folder beside the name takes that colour too, in the host list, the
-  filter rail and the session manager alike. The colour belongs to the group: it
-  is saved with the window and travels with an exported host catalog.
+  filter rail and the session manager alike. Its shade follows the current theme
+  so it reads on the light and the dark look; the colour itself belongs to the
+  group, is saved with the window and travels with an exported host catalog.
 - **Xterminal's JSON export imports directly.** Pick Xterminal in the import
   dialog and then the `.json` file: its folder tree (`123/333`) becomes the same
   groups here, and a password the export keeps in readable text becomes a

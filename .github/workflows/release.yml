@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag to publish
+        description: Existing tag to publish (vX.Y.Z)
         required: true
 
 permissions:
@@ -21,6 +21,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # A manual run names its tag; a tag push already carries it in the ref.
+      # The resolved values feed the steps below so the two ways of starting a
+      # release cannot disagree about the version.
+      - name: Resolve the tag
+        id: release
+        shell: pwsh
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') { $env:INPUT_TAG } else { $env:GITHUB_REF_NAME }
+          $tag = $tag.Trim()
+          if (-not $tag.StartsWith('v')) { $tag = "v$tag" }
+          if ($tag -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') {
+            throw "$tag is not a release tag like v0.2.1"
+          }
+          "tag=$tag" >> $env:GITHUB_OUTPUT
+          "version=$($tag.Substring(1))" >> $env:GITHUB_OUTPUT
+
       # The UI framework is a replace directive to a sibling checkout; see the
       # README's Build section.
       - name: Clone the UI framework beside the module
@@ -31,15 +50,21 @@ jobs:
           go-version-file: go.mod
           cache: true
 
+      - name: Test the version and the group colours
+        run: |
+          go test ./internal/update -count=1
+          go test ./internal/workbench -run '^Test(AHostGroup|AGroup|AReadableGroup|TheTintedFolder)' -count=1
+
       - name: Build
         run: go build -trimpath -ldflags "-s -w" -o build/soppty.exe ./cmd/soppty
 
       - name: Package
         shell: pwsh
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $tag = $env:GITHUB_REF_NAME -replace '^v', ''
-          $name = "soppty-$tag-windows-amd64"
+          $name = "soppty-$env:VERSION-windows-amd64"
           New-Item -ItemType Directory -Force -Path "dist/$name" | Out-Null
           Copy-Item build/soppty.exe "dist/$name/"
           Copy-Item LICENSE, NOTICE, README.md "dist/$name/"
@@ -52,11 +77,11 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.release.outputs.version }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $tag = $env:GITHUB_REF_NAME -replace '^v', ''
-          $name = "soppty-$tag-windows-amd64"
-          $notes = "docs/releases/$tag.md"
+          $name = "soppty-$env:VERSION-windows-amd64"
+          $notes = "docs/releases/$env:VERSION.md"
           $ghArgs = @()
           if (Test-Path $notes) { $ghArgs += @('--notes-file', $notes) } else { $ghArgs += '--generate-notes' }
-          gh release create "v$tag" "dist/$name.zip" "dist/$name.zip.sha256" --title "soppty v$tag" @ghArgs
+          gh release create "v$env:VERSION" "dist/$name.zip" "dist/$name.zip.sha256" --title "soppty v$env:VERSION" @ghArgs

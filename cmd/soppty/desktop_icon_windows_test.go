@@ -37,7 +37,14 @@ func TestDesktopIconPersistsEveryWindowsSizeAndChangesResource(t *testing.T) {
 		t.Fatal("unchanged icon was rewritten")
 	}
 	icon.RGBA = bytes.Clone(icon.RGBA)
-	icon.RGBA[0] ^= 255
+	// The first pixel of the current mark is transparent, and the ICO encoder
+	// drops the colour under a zero alpha; change a pixel that is actually seen.
+	for offset := 0; offset+3 < len(icon.RGBA); offset += 4 {
+		if icon.RGBA[offset+3] != 0 {
+			icon.RGBA[offset] ^= 255
+			break
+		}
+	}
 	second, err := writeDesktopIcon(dir, icon)
 	if err != nil || second == first {
 		t.Fatalf("changed artwork reused shell cache key: %s %v", second, err)

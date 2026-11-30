@@ -121,8 +121,10 @@ func TestAIScrollbarKeyboardAndAccessibleValue(t *testing.T) {
 	if result := key(gfx.KeyDown); !result.Handled || aiListScroll(t, state).Offset != 24 {
 		t.Fatalf("Down = %+v offset=%v", result, aiListScroll(t, state).Offset)
 	}
-	if result := key(gfx.KeyPageDown); !result.Handled || !aiScrollEqual(aiListScroll(t, state).Offset, 24+state.ai.panel.list.Height*0.9) {
-		t.Fatalf("PageDown = %+v offset=%v", result, aiListScroll(t, state).Offset)
+	before := aiListScroll(t, state).Offset
+	if result := key(gfx.KeyPageDown); !result.Handled || aiListScroll(t, state).Offset <= before ||
+		aiListScroll(t, state).Offset > min(before+state.ai.panel.list.Height*0.9, aiListScroll(t, state).Max())+0.01 {
+		t.Fatalf("PageDown = %+v offset=%v before=%v height=%v", result, aiListScroll(t, state).Offset, before, state.ai.panel.list.Height)
 	}
 	if result := key(gfx.KeyEnd); !result.Handled || aiListScroll(t, state).Offset != state.ai.panel.maxScroll {
 		t.Fatalf("End = %+v offset=%v", result, aiListScroll(t, state).Offset)

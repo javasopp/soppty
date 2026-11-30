@@ -122,8 +122,10 @@ func TestProbeModelChatStreamFirstToken(t *testing.T) {
 	if res.Status != StatusSuccess {
 		t.Fatalf("expected StatusSuccess, got %v (err: %s)", res.Status, res.Error)
 	}
-	if res.Latency <= 0 {
-		t.Errorf("expected Latency > 0, got %v", res.Latency)
+	// The mock answers as fast as the scheduler runs it; a wall clock can
+	// legitimately round that to zero, so only a negative duration is a defect.
+	if res.Latency < 0 {
+		t.Errorf("expected a non-negative latency, got %v", res.Latency)
 	}
 }
 

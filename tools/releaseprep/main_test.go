@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -51,15 +52,16 @@ func (f *fakeRepo) deps() deps {
 		git: lookup(f.git, f.gitErr),
 		gh:  lookup(f.gh, f.ghErr),
 		read: func(file string) ([]byte, error) {
-			value, ok := f.files[file]
+			value, ok := f.files[filepath.ToSlash(file)]
 			if !ok {
 				return nil, errors.New("no such file")
 			}
 			return []byte(value), nil
 		},
 		write: func(file string, body []byte) error {
-			f.files[file] = string(body)
-			f.writes[file] = string(body)
+			key := filepath.ToSlash(file)
+			f.files[key] = string(body)
+			f.writes[key] = string(body)
 			return nil
 		},
 	}

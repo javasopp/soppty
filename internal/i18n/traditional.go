@@ -563,7 +563,7 @@ var TraditionalMessages = Messages{
 		Move: "移動整個群組", Delete: "刪除群組", Parent: "上級群組", TopLevel: "頂層", Cycle: "不能移入群組自身或其子群組",
 		Pin: "置頂群組", Unpin: "取消置頂", MoveUp: "上移", MoveDown: "下移",
 		KeepParentFmt: "將全部主機移至 %s", KeepUngrouped: "將全部主機移出群組",
-		Color: "分組顏色", ColorDescription: "這個分組在主機清單裡使用的標識色。",
+		Color: "分組顏色", ColorDescription: "這個分組在主機清單裡使用的標識色；主題會調整明暗，保證名稱看得清。",
 	},
 	HostCatalog: HostCatalogMessages{
 		SelectAll: "全選目前範圍內的主機", SelectGroupFmt: "選擇 %s 內的主機",
@@ -2280,7 +2280,7 @@ var traditionalTools = ToolsMessages{
 	ImportEncodingSampleGBFmt:    "GB18030 範例：%s",
 	ImportEncodingOneFile:        "這些檔案含有編碼歧義，請逐個匯入，以便分別選擇編碼。",
 	ImportGuide:                  "匯入指南",
-	ImportGuideURL:               "https://github.com/javasopp/soppty/zh/docs/connections/hosts-and-authentication#匯入",
+	ImportGuideURL:               "https://github.com/javasopp/soppty#导入",
 	ImportPickerFmt:              "匯入 %s 工作階段",
 	ImportFolderPickerFmt:        "選擇 %s 的 Sessions 資料夾",
 	ImportConfigFolderPickerFmt:  "選擇 %s 的資料資料夾",
