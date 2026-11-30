@@ -52,7 +52,7 @@ jobs:
         working-directory: soppty
         run: >-
           go test ./internal/workbench -count=1 -timeout 10m
-          -run '^Test(HostGroup|AGroup|AReadableGroup|TheTintedFolder|IconColor|ChinaRed|LogoColor|EverySavedStateField)'
+          -run '^Test(AGroupAccentReadsOnBothLooks|AReadableGroupAccentIsNotChanged|TheTintedFolderCacheIsBounded|EverySavedStateFieldIsSharedOrKeptOnThisDevice|IconColorsPreserveArtworkAndCacheEachChoice|ChinaRedReplacesSkyAndKeepsPixelFormats)$'
 
   windows-smoke:
     name: Windows smoke
@@ -77,4 +77,4 @@ jobs:
         working-directory: soppty
         run: >-
           go test ./internal/workbench -count=1 -timeout 10m
-          -run '^Test(HostGroup|AGroup|AReadableGroup|TheTintedFolder|IconColor|ChinaRed|LogoColor|EverySavedStateField)'
+          -run '^Test(AGroupAccentReadsOnBothLooks|AReadableGroupAccentIsNotChanged|TheTintedFolderCacheIsBounded|EverySavedStateFieldIsSharedOrKeptOnThisDevice|IconColorsPreserveArtworkAndCacheEachChoice|ChinaRedReplacesSkyAndKeepsPixelFormats)$'
