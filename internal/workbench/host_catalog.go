@@ -300,8 +300,11 @@ type hostGroup struct {
 	Explicit bool
 	Pinned   bool
 	Order    int
-	Count    string // "(3)": how many hosts, after the name
-	Digits   string // how many hosts, alone, for the filter chip
+	// Color is the accent this group is marked with, "#rrggbb", empty for none.
+	// It is the group's own, not its hosts'.
+	Color  string
+	Count  string // "(3)": how many hosts, after the name
+	Digits string // how many hosts, alone, for the filter chip
 }
 
 type hostTreeRowKind uint8

@@ -152,7 +152,7 @@ func (state *State) buildHostCatalogDocument(hosts []Host, includeSecrets bool) 
 	}
 	for _, group := range state.hostGroups {
 		if len(state.hostSelections) == 0 || catalogContainsGroup(hosts, group.Name) {
-			document.Groups = append(document.Groups, savedHostGroup{Name: group.Name, Collapsed: !group.Expanded, Explicit: group.Explicit, Pinned: group.Pinned, Order: group.Order})
+			document.Groups = append(document.Groups, savedHostGroup{Name: group.Name, Collapsed: !group.Expanded, Explicit: group.Explicit, Pinned: group.Pinned, Order: group.Order, Color: group.Color})
 		}
 	}
 	if !includeSecrets {
@@ -463,10 +463,17 @@ func (state *State) applyCatalogDocument(document hostCatalogDocument, withSecre
 	}
 	for _, group := range document.Groups {
 		name := normalizeHostGroupPath(group.Name)
+		color, _ := normalizeHostColor(group.Color)
 		if index := state.hostGroupIndex(name); index >= 0 {
 			state.hostGroups[index].Explicit = state.hostGroups[index].Explicit || group.Explicit
+			// A catalog carries the colour a group was marked with; a group this
+			// window already had keeps its own, so importing never repaints a list
+			// the user has arranged.
+			if state.hostGroups[index].Color == "" {
+				state.hostGroups[index].Color = color
+			}
 		} else {
-			state.hostGroups = append(state.hostGroups, hostGroup{Name: name, Expanded: !group.Collapsed, Explicit: group.Explicit, Pinned: group.Pinned, Order: max(0, group.Order)})
+			state.hostGroups = append(state.hostGroups, hostGroup{Name: name, Expanded: !group.Collapsed, Explicit: group.Explicit, Pinned: group.Pinned, Order: max(0, group.Order), Color: color})
 		}
 	}
 

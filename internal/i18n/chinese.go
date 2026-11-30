@@ -563,6 +563,7 @@ var ChineseMessages = Messages{
 		Move: "移动整个分组", Delete: "删除分组", Parent: "上级分组", TopLevel: "顶层", Cycle: "不能移入分组自身或其子分组",
 		Pin: "置顶分组", Unpin: "取消置顶", MoveUp: "上移", MoveDown: "下移",
 		KeepParentFmt: "将全部主机移至 %s", KeepUngrouped: "将全部主机移出分组",
+		Color: "分组颜色", ColorDescription: "这个分组在主机列表里使用的标识色。",
 	},
 	HostCatalog: HostCatalogMessages{
 		SelectAll: "全选当前范围内的主机", SelectGroupFmt: "选择 %s 内的主机",

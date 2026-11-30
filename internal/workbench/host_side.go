@@ -313,7 +313,12 @@ func (state *State) hostSideDeclareRow(i int) {
 			if g.Expanded || strings.TrimSpace(state.visibleQuery) != "" {
 				folder = lucideIcons[iconFolderSolidOpen]
 			}
-			ui.Icon(c, folder).Size(16, 16).Shrink(0)
+			if accent := groupAccent(g); accent.Alpha > 0 {
+				ui.Icon(c, folder).Size(16, 16).Shrink(0).Color(accent)
+				textColor = accent
+			} else {
+				ui.Icon(c, folder).Size(16, 16).Shrink(0)
+			}
 			ui.Text(c, label).FontSize(metrics.FontSizeM).Weight(gfx.WeightSemibold).Color(textColor).Ellipsis().Shrink(1)
 			ui.Text(c, g.Digits).FontSize(metrics.FontSizeS).Weight(gfx.WeightMedium).Color(countColor).Shrink(0)
 		case hostSideRowHost:

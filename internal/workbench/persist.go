@@ -343,6 +343,7 @@ type savedHostGroup struct {
 	Explicit  bool   `json:"explicit,omitempty"`
 	Pinned    bool   `json:"pinned,omitempty"`
 	Order     int    `json:"order,omitempty"`
+	Color     string `json:"color,omitempty"`
 }
 
 type savedForward struct {
@@ -823,7 +824,7 @@ func (state *State) snapshot() savedState {
 	}
 	saved.SFTPLocalBookmarks = slices.Clone(state.sftpLocalBookmarks)
 	for _, group := range state.hostGroups {
-		saved.HostGroups = append(saved.HostGroups, savedHostGroup{Name: group.Name, Collapsed: !group.Expanded, Explicit: group.Explicit, Pinned: group.Pinned, Order: group.Order})
+		saved.HostGroups = append(saved.HostGroups, savedHostGroup{Name: group.Name, Collapsed: !group.Expanded, Explicit: group.Explicit, Pinned: group.Pinned, Order: group.Order, Color: group.Color})
 	}
 	for _, identity := range state.identities {
 		if !identity.Stored { // those live in the vault
@@ -1435,7 +1436,8 @@ func (state *State) restoreShared(saved savedState) {
 		if state.hostGroupIndex(name) >= 0 {
 			continue
 		}
-		state.hostGroups = append(state.hostGroups, hostGroup{Name: name, Expanded: !entry.Collapsed, Explicit: entry.Explicit, Pinned: entry.Pinned, Order: max(0, entry.Order)})
+		color, _ := normalizeHostColor(entry.Color)
+		state.hostGroups = append(state.hostGroups, hostGroup{Name: name, Expanded: !entry.Collapsed, Explicit: entry.Explicit, Pinned: entry.Pinned, Order: max(0, entry.Order), Color: color})
 	}
 	state.restoreForwardsWithBindAddresses(saved.Forwards, saved.ForwardBindAddresses)
 	state.restoreProxies(saved.Proxies)

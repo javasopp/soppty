@@ -563,6 +563,7 @@ var TraditionalMessages = Messages{
 		Move: "移動整個群組", Delete: "刪除群組", Parent: "上級群組", TopLevel: "頂層", Cycle: "不能移入群組自身或其子群組",
 		Pin: "置頂群組", Unpin: "取消置頂", MoveUp: "上移", MoveDown: "下移",
 		KeepParentFmt: "將全部主機移至 %s", KeepUngrouped: "將全部主機移出群組",
+		Color: "分組顏色", ColorDescription: "這個分組在主機清單裡使用的標識色。",
 	},
 	HostCatalog: HostCatalogMessages{
 		SelectAll: "全選目前範圍內的主機", SelectGroupFmt: "選擇 %s 內的主機",

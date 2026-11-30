@@ -563,6 +563,7 @@ var EnglishMessages = Messages{
 		Move: "Move group", Delete: "Delete group", Parent: "Parent group", TopLevel: "Top level", Cycle: "A group cannot be moved into itself or its descendants",
 		Pin: "Pin group", Unpin: "Unpin group", MoveUp: "Move up", MoveDown: "Move down",
 		KeepParentFmt: "Move all hosts to %s", KeepUngrouped: "Move all hosts out of groups",
+		Color: "Group colour", ColorDescription: "The colour this group is marked with in the host list.",
 	},
 	HostCatalog: HostCatalogMessages{
 		SelectAll: "Select all matching hosts", SelectGroupFmt: "Select hosts in %s",

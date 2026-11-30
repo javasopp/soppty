@@ -760,11 +760,14 @@ type State struct {
 	dialogError          string
 	dialogErrorSelection ui.TextSelectionState // what the user selected of dialogError, to copy it
 	editor               hostEditor
-	forwardEditor        forwardEditor
-	forwardDialogError   string
-	proxyEditor          proxyEditor
-	proxyDialogError     string
-	options              Options
+	// groupColor is the colour dialog of a host group: the group it marks and the
+	// colour the custom picker stages.
+	groupColor         hostGroupColorState
+	forwardEditor      forwardEditor
+	forwardDialogError string
+	proxyEditor        proxyEditor
+	proxyDialogError   string
+	options            Options
 	// post runs work on the window thread; nil uses ai.inbox, which Wake drains.
 	post func(func())
 	// setMenuBar installs the macOS menu bar; menuBarSig is the state it was
@@ -2029,6 +2032,9 @@ func (state *State) click(id gfx.ID, feedback bool) {
 		return
 	case modalMobaEncoding:
 		state.clickMobaEncoding(id)
+		return
+	case modalGroupColor:
+		state.clickHostGroupColor(id)
 		return
 	case modalNewForward:
 		state.clickForwardDialog(id)

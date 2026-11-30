@@ -17,6 +17,7 @@ var (
 	hitGroupNewChild      = tree.ID(hostGroupActionHits, "new-child")
 	hitGroupNewHost       = tree.ID(hostGroupActionHits, "new-host")
 	hitGroupPaste         = tree.ID(hostGroupActionHits, "paste")
+	hitGroupColor         = tree.ID(hostGroupActionHits, "color")
 )
 
 type hostGroupOperation uint8
@@ -165,6 +166,8 @@ func (state *State) chooseHostGroupAction(id gfx.ID) {
 		}
 		state.dialogError = ""
 		state.modal = modalMoveHostGroup
+	case hitGroupColor:
+		state.openHostGroupColor()
 	case hitGroupPin:
 		state.pinHostGroup(a.path)
 	case hitGroupUp:
@@ -189,6 +192,7 @@ func (state *State) declareHostGroupActions(c ui.C) {
 	rows.add(components.ContextMenuItem{ID: hitGroupNewChild, Label: m.NewChild, Icon: lucideIcons[iconFolderOpen]})
 	rows.add(components.ContextMenuItem{ID: hitGroupPaste, Label: state.messages.PasteHost, Icon: lucideIcons[iconCopy], Disabled: len(state.hostClipboard) == 0})
 	rows.add(components.ContextMenuItem{ID: hitGroupRename, Label: m.Rename, Icon: lucideIcons[iconPencil], Disabled: a.path == ""})
+	rows.add(components.ContextMenuItem{ID: hitGroupColor, Label: m.Color, Icon: lucideIcons[iconPipette], Disabled: a.path == ""})
 	rows.add(components.ContextMenuItem{ID: hitGroupMove, Label: m.Move, Icon: lucideIcons[iconFolderOpen], Disabled: a.path == ""})
 	rows.separate()
 	pin := m.Pin

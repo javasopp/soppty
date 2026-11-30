@@ -553,6 +553,7 @@ const (
 	modalNewHost
 	modalDeleteHost
 	modalMoveHostGroup
+	modalGroupColor
 	modalHostImportResult
 	modalSessionImportPreview
 	modalMobaEncoding

@@ -264,8 +264,14 @@ func (state *State) hostsPanelDeclareRow(i int) {
 			if group.Expanded || panel.filtering {
 				folder = lucideIcons[iconFolderSolidOpen]
 			}
-			ui.Icon(c, folder).Size(16, 16).Shrink(0)
-			ui.Text(c, label).FontSize(metrics.FontSizeM).Weight(gfx.WeightSemibold).Color(pal.text).Ellipsis().Shrink(1)
+			ink := pal.text
+			if accent := groupAccent(group); accent.Alpha > 0 {
+				ui.Icon(c, folder).Size(16, 16).Shrink(0).Color(accent)
+				ink = accent
+			} else {
+				ui.Icon(c, folder).Size(16, 16).Shrink(0)
+			}
+			ui.Text(c, label).FontSize(metrics.FontSizeM).Weight(gfx.WeightSemibold).Color(ink).Ellipsis().Shrink(1)
 			ui.Text(c, group.Digits).FontSize(metrics.FontSizeS).Weight(gfx.WeightMedium).Color(pal.faint).Shrink(0)
 		})
 		return

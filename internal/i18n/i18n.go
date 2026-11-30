@@ -17,6 +17,7 @@ type HostGroupMessages struct {
 	Move, Delete, Parent, TopLevel, Cycle         string
 	Pin, Unpin, MoveUp, MoveDown                  string
 	KeepParentFmt, KeepUngrouped                  string
+	Color, ColorDescription                       string
 }
 
 // Language selects one catalog entry.

@@ -137,6 +137,9 @@ const (
 	iconSFTPNewDirectory
 	// The window bar's switch into and out of the local-terminal-only interface.
 	iconSquareTerminal
+	// iconPipette marks the group colour action, the same glyph the colour
+	// picker's own trigger wears.
+	iconPipette
 )
 
 // terminalPage reports whether the window shows the panes of a workspace rather
@@ -780,6 +783,7 @@ func (state *State) declareShell(c ui.C) {
 	state.declareCredentialDialog(c)
 	state.declareImportSessions(c)
 	state.declareMobaEncoding(c)
+	state.declareHostGroupColor(c)
 	state.declareSessionImportPreview(c)
 	state.declareDevelopmentImport(c)
 	state.declareWorkspaceDraft(c)
@@ -2505,7 +2509,12 @@ func (state *State) declareHostGroupTreeRow(c ui.C, d *hostRowDrawer, width floa
 		if group.Expanded || strings.TrimSpace(state.visibleQuery) != "" {
 			folder = lucideIcons[iconFolderSolidOpen]
 		}
-		ui.Icon(c, folder).Size(16, 16).Shrink(0)
+		if accent := groupAccent(group); accent.Alpha > 0 {
+			ui.Icon(c, folder).Size(16, 16).Shrink(0).Color(accent)
+			textColor = accent
+		} else {
+			ui.Icon(c, folder).Size(16, 16).Shrink(0)
+		}
 		ui.Text(c, label).FontSize(metrics.FontSizeM).Weight(gfx.WeightSemibold).Color(textColor).LineHeight(23).Ellipsis().Shrink(1)
 		ui.Text(c, group.Count).FontSize(metrics.FontSizeS).Weight(gfx.WeightMedium).Color(countColor).LineHeight(21)
 	})
@@ -2942,6 +2951,7 @@ var lucideIcons = [...]gfx.Icon{
 	iconPaneRestore:         remoteLogRestoreIcon,
 	iconPin:                 icons.Pin,
 	iconPinOff:              icons.PinOff,
+	iconPipette:             icons.Pipette,
 	iconChevronsExpand:      icons.ChevronsUpDown,
 	iconChevronsCollapse:    icons.ChevronsDownUp,
 	iconSliders:             icons.SlidersHorizontal,
