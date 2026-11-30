@@ -4,7 +4,11 @@
 
 桌面 SSH 客户端：终端、SFTP、端口转发、远程桌面，一个窗口里全有。
 
-![soppty](assets/lockup-dark.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme-light.png">
+  <img alt="soppty" src="assets/readme-light.png" width="276">
+</picture>
 
 soppty 是 [Motty](https://github.com/t8y2/motty) 的个人衍生版本。本项目独立维护，
 与 Motty 官方没有隶属关系，也不使用 Motty 的名称与图标。功能上目前与 Motty 一致，
@@ -18,13 +22,20 @@ soppty 是 [Motty](https://github.com/t8y2/motty) 的个人衍生版本。本项
 - **文件** —— 终端旁边的 SFTP 与 SCP，带传输队列和文件预览。
 - **端口转发** —— 本地、远程、SOCKS5 和 HTTP CONNECT，规则按主机保存。
 - **远程桌面** —— VNC 与 RDP；服务器只监听回环地址时，可以搭在 SSH 主机上过去。
-- **主机管理** —— 分组、标签、颜色和图标，可从 OpenSSH config、PuTTY、MobaXterm
-  等导入；密码存放在 AES-256-GCM 保险库中，密钥交给系统密钥存储保管。
+- **主机管理** —— 分组、标签、颜色和图标，可从 OpenSSH config、PuTTY、MobaXterm、
+  Xterminal、Xshell、FinalShell、SecureCRT、Tabby、WinSCP 等导入；密码存放在
+  AES-256-GCM 保险库中，密钥交给系统密钥存储保管。
 - **AI 助手** —— 读同一个终端的助手面板。
 
 soppty（以及它衍生自的 Motty）用 Go 写在 [Viva](https://github.com/vivaui/viva) 之上，
 通过 Metal、Direct3D、Vulkan 直接绘制：没有 Electron 运行时，没有内嵌浏览器，
 没有 JavaScript 层，窗口不被操作时不会重绘。
+
+## 下载
+
+[最新版本](https://github.com/javasopp/soppty/releases/latest)提供 Windows 绿色版 zip：
+解压到任意目录，运行 `soppty.exe`，不需要安装，删除目录即卸载。压缩包里带 `.sha256`，
+可以先核对再运行。macOS 与 Linux 请按下面的「构建」自行编译。
 
 ## 本分支改了什么
 
@@ -32,7 +43,13 @@ soppty（以及它衍生自的 Motty）用 Go 写在 [Viva](https://github.com/v
   `Ctrl+C` 和 `Alt+C`，Windows 上想保留 Mac 手感的用户正需要这个。捕获弹窗把每个键
   显示成一枚胶囊，`+` 追加一个，胶囊上的 × 单独移除；设置页那一行显示前两个，
   其余折叠成 `+N`（例如 `Ctrl+C / Alt+C +3`）。绑定会保存，重启后恢复，冲突仍会被拒绝。
-- 名称、图标、bundle id、数据目录和更新源都是 soppty 自己的，见 `viva.toml`。
+- **分组可以有自己的颜色。** 分组右键菜单里的「分组颜色」给出十种色板和一个取色器；
+  选中后分组的文件夹图标和名称一起变色，主机列表、分组栏和会话管理器三处同步。
+  颜色是分组自己的属性，随配置保存，也随主机目录导出到另一台机器。
+- **可以直接导入 Xterminal 的 JSON 导出。** 导入菜单里选 Xterminal 再选那个 `.json`
+  文件：分组层级（`123/333`）会变成同样的分组树，明文口令会作为候选，在保存前询问
+  是否存入保险库；RDP、VNC、Telnet 等本程序不支持的记录计为跳过，私钥只计数、不读取。
+- **名称、图标、bundle id、数据目录和更新源都是 soppty 自己的**，见 `viva.toml`。
 
 其余功能与 fork 时的上游 Motty 一致（提交 `e67d5464`）。
 
@@ -53,6 +70,9 @@ go build -tags dev -o build/soppty-dev ./cmd/soppty
 
 数据目录：Windows 为 `%APPDATA%\soppty`，macOS 为 `~/Library/Application Support/soppty`，
 Linux 为 `~/.config/soppty`；`SOPPTY_DATA_DIR` 可以覆盖。开发版使用旁边的 `soppty-dev`。
+
+图标由 `assets/icon.png` 一套母版派生：侧栏与关于页的字标、Windows 可执行文件的资源
+都由 `assets/make-lockups.py` 生成，换图标时重跑一次即可。
 
 ## 许可
 

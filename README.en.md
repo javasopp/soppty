@@ -4,7 +4,11 @@
 
 Desktop SSH client: terminal, SFTP, tunnels and remote desktops in one window.
 
-![soppty](assets/lockup-dark.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme-light.png">
+  <img alt="soppty" src="assets/readme-light.png" width="276">
+</picture>
 
 soppty is a personal fork of [Motty](https://github.com/t8y2/motty). It is an
 independent project, not affiliated with or endorsed by Motty, and it does not
@@ -22,14 +26,22 @@ One window holds a session's whole surface:
 - **Remote desktops** — VNC and RDP, optionally riding an SSH host when the
   server only listens on its own loopback.
 - **Hosts** — groups, tags, colours and icons, imported from OpenSSH config,
-  PuTTY, MobaXterm and more; passwords in an AES-256-GCM vault whose key lives in
-  the system's secret store.
+  PuTTY, MobaXterm, Xterminal, Xshell, FinalShell, SecureCRT, Tabby, WinSCP and
+  more; passwords in an AES-256-GCM vault whose key lives in the system's secret
+  store.
 - **Assistant** — an AI panel that reads the same terminal you do.
 
 soppty, like the Motty it is forked from, is written in Go on
 [Viva](https://github.com/vivaui/viva), which draws through Metal, Direct3D and
 Vulkan: no Electron runtime, no embedded browser, no JavaScript layer, and a
 window that is not being touched does not paint.
+
+## Download
+
+The [latest release](https://github.com/javasopp/soppty/releases/latest) ships a
+portable Windows zip: unpack it anywhere, run `soppty.exe`, no installer and no
+leftovers when the folder goes. A `.sha256` sits beside it to check first. On
+macOS and Linux, build it as described below.
 
 ## What this fork changes
 
@@ -39,6 +51,16 @@ window that is not being touched does not paint.
   adds one, the cross on a pill removes that one; the settings row names the
   first two and counts the rest (`Ctrl+C / Alt+C +3`). Bindings are saved,
   restored after a restart, and still refuse a chord another action owns.
+- **A host group can carry its own colour.** The group menu offers ten hues and a
+  picker; the folder beside the name takes that colour too, in the host list, the
+  filter rail and the session manager alike. The colour belongs to the group: it
+  is saved with the window and travels with an exported host catalog.
+- **Xterminal's JSON export imports directly.** Pick Xterminal in the import
+  dialog and then the `.json` file: its folder tree (`123/333`) becomes the same
+  groups here, and a password the export keeps in readable text becomes a
+  candidate the import asks about before putting it in the vault. Records of a
+  protocol this program cannot carry are counted as skipped, and a private key is
+  counted, never read.
 - The name, icon, bundle identifier, data directory and update feed are
   soppty's own; see `viva.toml`.
 
@@ -64,6 +86,10 @@ go build -tags dev -o build/soppty-dev ./cmd/soppty
 Data lives in `%APPDATA%\soppty` on Windows, `~/Library/Application Support/soppty`
 on macOS and `~/.config/soppty` on Linux; `SOPPTY_DATA_DIR` overrides it. A
 development build uses `soppty-dev` beside it.
+
+The icon is one master, `assets/icon.png`: the lockups the sidebar and the About
+page paint, and the resource the Windows executable carries, are derived from it
+by `assets/make-lockups.py`.
 
 ## License
 

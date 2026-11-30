@@ -31,12 +31,17 @@ def font(size):
     raise SystemExit("no bold font")
 
 
-def lockup(mark, rgb, path):
-    """The mark at 104 points with the word beside it, 552 x 144 at four times."""
-    width, height = 552, 144
+def lockup(mark, rgb, path, scale=1, alpha="premultiplied"):
+    """The mark beside the word, drawn at four times the size it is painted.
+
+    The window's own lockups are premultiplied, which is what Viva's bitmaps are;
+    the two a README shows are straight alpha, because a browser reads a PNG's
+    colour and alpha the way PNG says to and would darken a premultiplied one.
+    """
+    width, height = 552 * scale, 144 * scale
     word = "soppty"
-    mark_side, gap, pad = 104, 20, 12
-    size = 96
+    mark_side, gap, pad = 104 * scale, 20 * scale, 12 * scale
+    size = 96 * scale
     while size > 40:
         face = font(size)
         box = face.getbbox(word)
@@ -52,7 +57,9 @@ def lockup(mark, rgb, path):
     tile = mark.resize((mark_side, mark_side), Image.LANCZOS)
     canvas.alpha_composite(tile, (left, (height - mark_side) // 2))
     draw.text((left + mark_side + gap - x0, (height - (y1 - y0)) // 2 - y0), word, font=face, fill=rgb)
-    premultiply(canvas).save(path)
+    if alpha == "premultiplied":
+        canvas = premultiply(canvas)
+    canvas.save(path)
 
 
 def main(source):
@@ -64,8 +71,13 @@ def main(source):
     dark.resize((104, 104), Image.LANCZOS).save(os.path.join(out, "icon-tile.png"))
     lockup(dark, (232, 234, 237), os.path.join(out, "lockup-dark.png"))
     lockup(light, (27, 29, 34), os.path.join(out, "lockup-light.png"))
+    # What the READMEs show: twice the size, straight alpha, one per theme, so a
+    # light page gets dark ink and a dark page gets light ink.
+    lockup(dark, (232, 234, 237), os.path.join(out, "readme-dark.png"), scale=2, alpha="straight")
+    lockup(light, (27, 29, 34), os.path.join(out, "readme-light.png"), scale=2, alpha="straight")
 
-    for name in ("icon.png", "icon-tile.png", "lockup-dark.png", "lockup-light.png"):
+    for name in ("icon.png", "icon-tile.png", "lockup-dark.png", "lockup-light.png",
+                 "readme-dark.png", "readme-light.png"):
         image = Image.open(os.path.join(out, name))
         print(f"{name:18s} {image.size} {image.mode} {os.path.getsize(os.path.join(out, name))} bytes")
 
