@@ -428,6 +428,8 @@ func ParseWithOptions(client Client, paths []string, options ParseOptions) (Resu
 			part, err = ParseFinalShell(path)
 		case Xterminal:
 			part, err = ParseXterminal(path)
+		case XterminalExport:
+			part, err = ParseXterminalExport(path)
 		case XPipe:
 			part, err = ParseXPipe(path)
 		case Tabby:
@@ -471,6 +473,9 @@ const (
 	XPipe
 	Tabby
 	WinSCP
+	// XterminalExport is the JSON file Xterminal writes when its settings are
+	// exported, as opposed to the live local-store.db the folder picker reads.
+	XterminalExport
 )
 
 // ---- PuTTY ----
@@ -2377,4 +2382,109 @@ func xpipeGroupPath(categories map[string]xpipeCategory, id string) (string, boo
 		}
 	}
 	return strings.Join(titles, "/"), cut
+}
+
+// ---- Xterminal export ----
+
+// ParseXterminalExport reads the JSON file Xterminal writes when the user
+// exports its settings: {groups: [...], servers: [...]}. It is the same record
+// shape the local store keeps, except that the export carries each server's
+// password in readable text, which the store encrypts. Folders nest through
+// parentId exactly as in the database, so a connection keeps the folder path it
+// was filed under. Records of a protocol this package does not read are counted
+// as skipped, and a private key is only counted: its text is never imported.
+func ParseXterminalExport(path string) (Result, error) {
+	text, err := readFile(path)
+	if err != nil {
+		return Result{}, err
+	}
+	var export struct {
+		Groups  []xtermGroup        `json:"groups"`
+		Servers []xtermExportServer `json:"servers"`
+	}
+	if err := json.Unmarshal([]byte(strings.TrimSpace(text)), &export); err != nil {
+		return Result{}, fmt.Errorf("not an Xterminal export: %v", err)
+	}
+	if len(export.Servers) == 0 {
+		return Result{}, errors.New("not an Xterminal export: it holds no connections")
+	}
+	source := filepath.Base(path)
+	groups := make(map[string]xtermGroup, len(export.Groups))
+	for _, group := range export.Groups {
+		if group.ID == "" {
+			continue
+		}
+		if _, seen := groups[group.ID]; !seen {
+			groups[group.ID] = group
+		}
+	}
+	var (
+		result    Result
+		orphans   int
+		shortened bool
+	)
+	for _, server := range export.Servers {
+		if !server.isSSH() {
+			result.Skipped++
+			continue
+		}
+		group := ""
+		if server.GroupID != "" {
+			var cut bool
+			group, cut = xtermGroupPath(groups, server.GroupID)
+			shortened = shortened || cut
+			if _, known := groups[server.GroupID]; !known {
+				orphans++
+			}
+		}
+		if server.AuthType == "privateKey" && server.PrivateKey != "" {
+			result.Keys++
+		}
+		if server.Password != "" {
+			result.PlainSecrets++
+		}
+		result.add(Entry{
+			Name: server.Title, Group: group, Protocol: SSH, Host: server.Host,
+			Port: int(server.Port), User: server.User, Password: server.Password,
+			Command: server.ConnectionConfig.Init.Bash, Source: source,
+		})
+	}
+	if len(result.Entries) == 0 && result.Skipped == 0 {
+		return result, errors.New("not an Xterminal export: it holds no connections")
+	}
+	if orphans > 0 {
+		result.warn("%d sessions are in folders that are not in this export and were imported without one", orphans)
+	}
+	if shortened {
+		result.warn("%s: folders nested more than %d levels deep were shortened", source, maxGroupDepth)
+	}
+	return result, nil
+}
+
+// xtermExportServer is one connection in the export. It is the local store's
+// record plus the readable password the export adds.
+type xtermExportServer struct {
+	xtermServer
+	Password string `json:"password"`
+	// Protocol is what the export calls the kind of connection when it says so;
+	// an export that names none is the local server database, which is SSH.
+	Protocol string `json:"protocol"`
+	Type     string `json:"type"`
+}
+
+// isSSH reports whether the record is a connection this package can carry. Only
+// a kind this package knows it cannot carry is refused: an export that names no
+// kind, or names one nobody has seen, is read as SSH, which is what the local
+// store's server database holds.
+func (server xtermExportServer) isSSH() bool {
+	if server.Host == "" {
+		return false
+	}
+	for _, kind := range []string{server.Protocol, server.Type} {
+		switch strings.ToLower(strings.TrimSpace(kind)) {
+		case "rdp", "vnc", "telnet", "serial", "ftp", "ftps", "tunnel", "local":
+			return false
+		}
+	}
+	return true
 }

@@ -45,6 +45,7 @@ var (
 	hitImportSecureCRT       = tree.ID(sessionImportHits, "import-secure-crt")
 	hitImportFinalShell      = tree.ID(sessionImportHits, "import-final-shell")
 	hitImportXterminal       = tree.ID(sessionImportHits, "import-xterminal")
+	hitImportXterminalExport = tree.ID(sessionImportHits, "import-xterminal-export")
 	hitImportXPipe           = tree.ID(sessionImportHits, "import-xpipe")
 	hitImportTabby           = tree.ID(sessionImportHits, "import-tabby")
 	hitImportWinSCP          = tree.ID(sessionImportHits, "import-winscp")
@@ -96,6 +97,8 @@ func importClientName(client sessionimport.Client) string {
 		return "FinalShell"
 	case sessionimport.Xterminal:
 		return "Xterminal"
+	case sessionimport.XterminalExport:
+		return "Xterminal JSON"
 	case sessionimport.XPipe:
 		return "XPipe"
 	case sessionimport.Tabby:
@@ -126,6 +129,8 @@ func (state *State) clickImportSessions(id gfx.ID) {
 		state.importSessions(sessionimport.FinalShell)
 	case hitImportXterminal:
 		state.importSessions(sessionimport.Xterminal)
+	case hitImportXterminalExport:
+		state.importSessions(sessionimport.XterminalExport)
 	case hitImportXPipe:
 		state.importSessions(sessionimport.XPipe)
 	case hitImportTabby:
@@ -377,6 +382,7 @@ func (state *State) declareImportSessions(c ui.C) {
 		{hitImportSecureCRT, "SecureCRT"},
 		{hitImportFinalShell, "FinalShell"},
 		{hitImportXterminal, "Xterminal"},
+		{hitImportXterminalExport, "Xterminal JSON"},
 		{hitImportXPipe, "XPipe"},
 		{hitImportTabby, "Tabby"},
 		{hitImportWinSCP, "WinSCP"},
