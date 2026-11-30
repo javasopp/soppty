@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/desktop"
 	"github.com/vivaui/viva/text"
-	"motty/internal/desktop"
 )
 
 func TestVNCExplicitEmptyUsernameKeepsItsPasswordSeparate(t *testing.T) {

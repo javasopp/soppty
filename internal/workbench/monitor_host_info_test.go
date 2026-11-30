@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/remotestats"
-	"motty/internal/sshconn"
 )
 
 func TestMonitorHostInfoUsesTargetLoginAndConfiguredHost(t *testing.T) {

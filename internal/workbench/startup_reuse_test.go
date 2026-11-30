@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"motty/internal/localshell"
+	"github.com/javasopp/soppty/internal/localshell"
 )
 
 // TestStartupSessionsReuseOpenOnes checks the reuse switch: with it on, a

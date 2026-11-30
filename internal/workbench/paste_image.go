@@ -12,9 +12,9 @@ import (
 	"time"
 	"unicode"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
 )
 
 // An image on the clipboard cannot travel through a terminal, but programs
@@ -30,7 +30,7 @@ var (
 
 const (
 	// pasteImageDir is where the copies go, under the server's home directory.
-	pasteImageDir = ".cache/motty/paste"
+	pasteImageDir = ".cache/soppty/paste"
 	// pasteImageKeep is how long a copy stays; older ones are removed by the next
 	// upload.
 	pasteImageKeep = 7 * 24 * time.Hour
@@ -96,7 +96,7 @@ func saveLocalPastedImage(png []byte, now time.Time) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	directory := filepath.Join(cache, "motty", "paste")
+	directory := filepath.Join(cache, "soppty", "paste")
 	if err := os.MkdirAll(directory, 0o700); err != nil {
 		return "", err
 	}

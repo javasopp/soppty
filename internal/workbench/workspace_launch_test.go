@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
 )
 
 func TestLaunchTwelveHostsCreatesOneWorkspaceAndDialsEveryHost(t *testing.T) {

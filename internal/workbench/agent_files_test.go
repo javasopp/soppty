@@ -19,11 +19,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/risk"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/tools"
 	"golang.org/x/crypto/ssh"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/risk"
-	"motty/internal/ai/store"
-	"motty/internal/ai/tools"
 )
 
 func TestAgentDirectoryTransfersAndShutdown(t *testing.T) {

@@ -3,10 +3,10 @@ package workbench
 import (
 	"path"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sftpclient"
 )
 
 // sftpMenuHits is the place of the controls this file paints.

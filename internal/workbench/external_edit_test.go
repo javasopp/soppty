@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
-	"motty/internal/sftpclient"
 )
 
 type openedPaths struct {

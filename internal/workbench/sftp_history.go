@@ -3,10 +3,10 @@ package workbench
 import (
 	"slices"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
 )
 
 const maxSFTPHistory, maxSFTPRecent = 50, 10

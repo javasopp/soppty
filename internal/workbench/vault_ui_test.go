@@ -5,9 +5,9 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/vault"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
-	"motty/internal/vault"
 )
 
 // memKeys is the system's secret store in memory, which a test can take away.

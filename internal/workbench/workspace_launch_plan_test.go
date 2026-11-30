@@ -2,7 +2,7 @@ package workbench
 
 import (
 	"errors"
-	layoutcore "motty/internal/workspace"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"slices"
 	"testing"
 )

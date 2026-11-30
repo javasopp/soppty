@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"motty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/shellkind"
 )
 
 func TestIntegrationProbeCancellationWhileExecAcknowledgmentIsWithheld(t *testing.T) {
@@ -106,7 +106,7 @@ func TestTailscaleSSHStartsAPlainShell(t *testing.T) {
 		server.version = "SSH-2.0-Tailscale"
 		server.command = func(command string, channel ssh.Channel) {
 			defer channel.Close()
-			io.WriteString(channel, "\x1emotty-shell:/bin/zsh\x1f\nmotty-shell:\n")
+			io.WriteString(channel, "\x1esoppty-shell:/bin/zsh\x1f\nsoppty-shell:\n")
 			_, _ = channel.SendRequest("exit-status", false, ssh.Marshal(struct{ Status uint32 }{0}))
 		}
 	})
@@ -121,15 +121,15 @@ func TestTailscaleSSHStartsAPlainShell(t *testing.T) {
 
 func TestWSLIntegrationScriptRefusesWhatCouldBeInjected(t *testing.T) {
 	for _, test := range []struct{ token, variable string }{
-		{"", "MOTTY_CD"}, {"bad token", "MOTTY_CD"}, {"tok';touch /tmp/no", "MOTTY_CD"}, {strings.Repeat("a", 129), "MOTTY_CD"},
+		{"", "SOPPTY_CD"}, {"bad token", "SOPPTY_CD"}, {"tok';touch /tmp/no", "SOPPTY_CD"}, {strings.Repeat("a", 129), "SOPPTY_CD"},
 		{"token", ""}, {"token", "lower"}, {"token", "A;touch /tmp/no"}, {"token", "A B"}, {"token", "1A"},
 	} {
 		if script := WSLIntegrationScript(test.token, test.variable); script != "" {
 			t.Errorf("token %q and variable %q were accepted", test.token, test.variable)
 		}
 	}
-	script := WSLIntegrationScript("token-1", "MOTTY_CD")
-	if script == "" || strings.Contains(script, "__MOTTY_SUFFIX__") || !strings.Contains(script, ";motty=token-1") {
+	script := WSLIntegrationScript("token-1", "SOPPTY_CD")
+	if script == "" || strings.Contains(script, "__SOPPTY_SUFFIX__") || !strings.Contains(script, ";soppty=token-1") {
 		t.Fatalf("script = %q", script)
 	}
 }
@@ -148,7 +148,7 @@ func TestIntegrationCommandStartMarkerMatchesScripts(t *testing.T) {
 			t.Errorf("%s integration does not print %q", shell, printed)
 		}
 	}
-	if script := WSLIntegrationScript(token, "MOTTY_CD"); !strings.Contains(script, printed) {
+	if script := WSLIntegrationScript(token, "SOPPTY_CD"); !strings.Contains(script, printed) {
 		t.Errorf("WSL integration does not print %q", printed)
 	}
 }
@@ -162,11 +162,11 @@ func TestProbeShellAnswersFromTheLoginShell(t *testing.T) {
 		path   string
 		want   shellkind.Kind
 	}{
-		"posix":      {"\x1emotty-shell:/bin/bash\x1f\nmotty-shell:\n", "/bin/bash", shellkind.POSIX},
-		"powershell": {"motty-shell:System.Management.Automation.PSVersionHashtable\r\n", "", shellkind.PowerShell},
-		"cmd":        {"\"motty-shell:$PSVersionTable$FISH_VERSION\"\r\n", "", shellkind.Cmd},
-		"nushell":    {"\x1emotty-shell:$SHELL\x1f\nmotty-shell:$PSVersionTable$FISH_VERSION\n", "$SHELL", shellkind.Nushell},
-		"fish":       {"\x1emotty-shell:/bin/bash\x1f\nmotty-shell:3.7.1\n", "/bin/bash", shellkind.Fish},
+		"posix":      {"\x1esoppty-shell:/bin/bash\x1f\nsoppty-shell:\n", "/bin/bash", shellkind.POSIX},
+		"powershell": {"soppty-shell:System.Management.Automation.PSVersionHashtable\r\n", "", shellkind.PowerShell},
+		"cmd":        {"\"soppty-shell:$PSVersionTable$FISH_VERSION\"\r\n", "", shellkind.Cmd},
+		"nushell":    {"\x1esoppty-shell:$SHELL\x1f\nsoppty-shell:$PSVersionTable$FISH_VERSION\n", "$SHELL", shellkind.Nushell},
+		"fish":       {"\x1esoppty-shell:/bin/bash\x1f\nsoppty-shell:3.7.1\n", "/bin/bash", shellkind.Fish},
 		"garbage":    {"unexpected", "", shellkind.Unknown},
 	}
 	for name, answer := range answers {
@@ -198,12 +198,12 @@ func TestProbeShellAnswersFromTheLoginShell(t *testing.T) {
 func TestIntegrationActivationStartsWithTheEchoTag(t *testing.T) {
 	const token = "echo-tag-token"
 	for _, name := range []string{"bash", "zsh"} {
-		line := integrationActivation(name, token, "/tmp/motty-shell.x/init", "/tmp/motty-shell.x")
+		line := integrationActivation(name, token, "/tmp/soppty-shell.x/init", "/tmp/soppty-shell.x")
 		if want := " " + string(IntegrationEchoTag(token)) + "; "; !strings.HasPrefix(line, want) {
 			t.Fatalf("%s activation = %q, want it to start with %q", name, line, want)
 		}
 	}
-	zshLine := integrationActivation("zsh", token, "/tmp/motty-shell.x/init", "/tmp/motty-shell.x")
+	zshLine := integrationActivation("zsh", token, "/tmp/soppty-shell.x/init", "/tmp/soppty-shell.x")
 	if !strings.Contains(zshLine, "[[ -n ${ZSH_VERSION-} ]] && printf") {
 		t.Fatalf("zsh activation must guard the ready marker on ZSH_VERSION, got %q", zshLine)
 	}

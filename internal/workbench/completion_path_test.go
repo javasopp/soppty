@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/completion"
+	"github.com/javasopp/soppty/internal/pathcomp"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/completion"
-	"motty/internal/pathcomp"
-	"motty/internal/sshconn"
 )
 
 // pathWorld is a live session with a trusted prompt, a known directory and a
@@ -461,7 +461,7 @@ func TestPathCompletionOnTheFirstInjectedPrompt(t *testing.T) {
 	terminal.injection = terminalInjection{phase: injectionSuppressing, token: token, marker: ready}
 	w.shell.say(folderSyncMarker(w.session, "C") + string(ready) +
 		folderSyncMarker(w.session, "A") +
-		"\x1b]777;motty-input;" + token + ";utf8;\x07\x1b]7;file://box/home/test\x07$ " +
+		"\x1b]777;soppty-input;" + token + ";utf8;\x07\x1b]7;file://box/home/test\x07$ " +
 		folderSyncMarker(w.session, "B"))
 	w.state.Wake()
 	w.type_("cd ")

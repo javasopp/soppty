@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/desktop"
+	"github.com/javasopp/soppty/internal/desktop"
 )
 
 // rsaIdentityPeer stops before encrypted authentication. It lets the session

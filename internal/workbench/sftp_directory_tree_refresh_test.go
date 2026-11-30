@@ -10,8 +10,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/app"
-	"motty/internal/sftpclient"
 )
 
 func enableRefreshTestTrees(t *testing.T, state *State, w *sftpWindow, remote *workbenchSFTPRemote, host *sftpNativeHost) {

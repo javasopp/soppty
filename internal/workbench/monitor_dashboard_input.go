@@ -3,9 +3,9 @@ package workbench
 import (
 	"strings"
 
+	"github.com/javasopp/soppty/internal/monitoring"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/monitoring"
 )
 
 func (s *State) restoreDashboard(panels []monitoring.Panel, active string) {

@@ -1,6 +1,6 @@
 # Host Filter Context Menus
 
-Issue: https://github.com/t8y2/motty/issues/428
+Issue: https://github.com/javasopp/soppty/issues/428
 Captured: 2026-11-04.
 
 These PNGs render the real workbench through Viva `headless.Open`, built with
@@ -23,14 +23,14 @@ presses, All/More exclusions, and normal left-click filter selection.
 Regenerate from the repository root:
 
 ```sh
-VIVA_HEADLESS=1 MOTTY_FILTER_CONTEXT_SCREENSHOTS="$PWD/artifacts/headless" \
+VIVA_HEADLESS=1 SOPPTY_FILTER_CONTEXT_SCREENSHOTS="$PWD/artifacts/headless" \
   go test -tags vivahead ./internal/workbench \
   -run '^TestHostFilterContextNative' -count=1
 ```
 
 ## Verification
 
-Motty base: `91fef607d7186c599f478592fa369950a42bad9c`.
+Soppty base: `91fef607d7186c599f478592fa369950a42bad9c`.
 Viva sibling dependency: `76cd6f82c7c948fd4dbec4f7cc8ef7aee1a2d119`.
 Local Go environment: `go1.26.3 darwin/amd64`.
 
@@ -43,7 +43,7 @@ cleanup.
 | Command | Result |
 | --- | --- |
 | `VIVA_HEADLESS=1 go test -tags vivahead ./... -count=1` | PASS; workbench 138.202s |
-| `VIVA_HEADLESS=1 go test -tags vivahead,dev ./cmd/motty ./internal/workbench -count=1` | PASS; workbench 137.447s |
+| `VIVA_HEADLESS=1 go test -tags vivahead,dev ./cmd/soppty ./internal/workbench -count=1` | PASS; workbench 137.447s |
 | `VIVA_HEADLESS=1 go test -race -tags vivahead ./internal/workbench -run '^Test(HostFilter\|HostGroup\|NestedHostGroup\|HostMenu\|HostCatalogTree)' -count=1` | PASS; 33.244s |
 | `go vet -tags vivahead,dev ./...` | PASS |
 | `git diff --check` | PASS |
@@ -54,13 +54,13 @@ performed.
 
 ## AI Assistant Wrapper Echo
 
-PR: https://github.com/t8y2/motty/pull/1782
+PR: https://github.com/javasopp/soppty/pull/1782
 Captured: 2026-11-28.
 
 These PNGs compare the terminal echo for the same assistant command before and
 after the wrapper display fix. They are manually captured desktop screenshots
 on Arch Linux with zsh 5.9 and zsh-syntax-highlighting; no application data
-outside the disposable `MOTTY_DATA_DIR` was used.
+outside the disposable `SOPPTY_DATA_DIR` was used.
 
 | File | State |
 | --- | --- |

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"slices"
 
-	"motty/internal/configstore"
+	"github.com/javasopp/soppty/internal/configstore"
 )
 
 func decodeNoteRecord(r configstore.Record) (savedNote, bool) {

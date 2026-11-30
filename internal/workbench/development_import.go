@@ -7,10 +7,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"motty/internal/backup"
-	"motty/internal/buildinfo"
-	"motty/internal/configstore"
-	"motty/internal/vault"
+	"github.com/javasopp/soppty/internal/backup"
+	"github.com/javasopp/soppty/internal/buildinfo"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/vault"
 
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"

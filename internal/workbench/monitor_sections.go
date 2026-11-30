@@ -5,9 +5,9 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
-	"motty/internal/workbench/icons"
 )
 
 const monitorInset = float32(12)

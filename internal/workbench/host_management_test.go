@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/configstore"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/configstore"
-	layoutcore "motty/internal/workspace"
 )
 
 func TestSelectedHostsOpenPreselectedTemporaryWorkspace(t *testing.T) {

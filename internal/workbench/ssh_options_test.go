@@ -8,10 +8,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/keyidentity"
+	"github.com/javasopp/soppty/internal/sshconfig"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
-	"motty/internal/keyidentity"
-	"motty/internal/sshconfig"
-	"motty/internal/sshconn"
 )
 
 func TestSSHConfigImportRetainsConnectionOptionsAcrossRestart(t *testing.T) {

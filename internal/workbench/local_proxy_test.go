@@ -14,13 +14,13 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/systemproxy"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
 	"github.com/vivaui/viva/text"
-	"motty/internal/configstore"
-	"motty/internal/sshconn"
-	"motty/internal/systemproxy"
 )
 
 type localProxyTestLender struct {

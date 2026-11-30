@@ -3,7 +3,7 @@ package workbench
 import (
 	"testing"
 
-	"motty/internal/i18n"
+	"github.com/javasopp/soppty/internal/i18n"
 )
 
 func withSystemLanguages(options Options, languages ...string) Options {

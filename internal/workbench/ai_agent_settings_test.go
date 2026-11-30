@@ -6,12 +6,12 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/ai/gate"
-	"motty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/store"
 )
 
-func TestAgentConfigurationStartsMottyMcpServeForEveryClient(t *testing.T) {
-	const exe = "/Applications/Motty.app/Contents/MacOS/motty"
+func TestAgentConfigurationStartsSopptyMcpServeForEveryClient(t *testing.T) {
+	const exe = "/Applications/Soppty.app/Contents/MacOS/soppty"
 	for index, name := range aiMCPClientNames {
 		client := aiMCPClient(index)
 		t.Run(name, func(t *testing.T) {
@@ -27,10 +27,10 @@ func TestAgentConfigurationStartsMottyMcpServeForEveryClient(t *testing.T) {
 			}
 		})
 	}
-	if got := aiAgentConfig(aiMCPClaude, exe); got != "claude mcp add motty-hosts -- "+exe+" mcp-serve" {
+	if got := aiAgentConfig(aiMCPClaude, exe); got != "claude mcp add soppty-hosts -- "+exe+" mcp-serve" {
 		t.Fatalf("Claude Code = %s", got)
 	}
-	if got := aiAgentConfig(aiMCPCodex, exe); got != "[mcp_servers.motty-hosts]\ncommand = \""+exe+"\"\nargs = [\"mcp-serve\"]" {
+	if got := aiAgentConfig(aiMCPCodex, exe); got != "[mcp_servers.soppty-hosts]\ncommand = \""+exe+"\"\nargs = [\"mcp-serve\"]" {
 		t.Fatalf("Codex = %s", got)
 	}
 	var vscode struct {
@@ -43,7 +43,7 @@ func TestAgentConfigurationStartsMottyMcpServeForEveryClient(t *testing.T) {
 	if err := json.Unmarshal([]byte(aiAgentConfig(aiMCPVSCode, exe)), &vscode); err != nil {
 		t.Fatal(err)
 	}
-	if server := vscode.Servers["motty-hosts"]; server.Type != "stdio" || server.Command != exe || len(server.Args) != 1 || server.Args[0] != "mcp-serve" {
+	if server := vscode.Servers["soppty-hosts"]; server.Type != "stdio" || server.Command != exe || len(server.Args) != 1 || server.Args[0] != "mcp-serve" {
 		t.Fatalf("VS Code = %+v", vscode)
 	}
 	var opencode struct {
@@ -55,27 +55,27 @@ func TestAgentConfigurationStartsMottyMcpServeForEveryClient(t *testing.T) {
 	if err := json.Unmarshal([]byte(aiAgentConfig(aiMCPOpenCode, exe)), &opencode); err != nil {
 		t.Fatal(err)
 	}
-	if server := opencode.MCP["motty-hosts"]; server.Type != "local" || len(server.Command) != 2 || server.Command[0] != exe {
+	if server := opencode.MCP["soppty-hosts"]; server.Type != "local" || len(server.Command) != 2 || server.Command[0] != exe {
 		t.Fatalf("OpenCode = %+v", opencode)
 	}
 }
 
 func TestAProgramPathWithASpaceSurvivesTheClientCommandLine(t *testing.T) {
-	if got := shellWord("/usr/local/bin/motty"); got != "/usr/local/bin/motty" {
+	if got := shellWord("/usr/local/bin/soppty"); got != "/usr/local/bin/soppty" {
 		t.Fatalf("a plain path was quoted: %s", got)
 	}
-	quoted := shellWord("/Users/a b/Motty.app/motty")
-	if quoted == "/Users/a b/Motty.app/motty" || !strings.Contains(quoted, "a b") {
+	quoted := shellWord("/Users/a b/Soppty.app/soppty")
+	if quoted == "/Users/a b/Soppty.app/soppty" || !strings.Contains(quoted, "a b") {
 		t.Fatalf("a path with a space is not quoted: %s", quoted)
 	}
-	if got := aiAgentConfig(aiMCPClaude, "/Users/a b/motty"); !strings.Contains(got, quoted[:1]+"/Users/a b/motty") {
+	if got := aiAgentConfig(aiMCPClaude, "/Users/a b/soppty"); !strings.Contains(got, quoted[:1]+"/Users/a b/soppty") {
 		t.Fatalf("the command does not quote the path: %s", got)
 	}
 }
 
 func TestAgentSettingsStoreTheModeCopyTheConfigurationAndShowAndClearTheActivity(t *testing.T) {
 	world := newSettingsWorldWith(t, newLister(), func(options *Options) {
-		options.Executable = func() (string, error) { return "/opt/motty/motty", nil }
+		options.Executable = func() (string, error) { return "/opt/soppty/soppty", nil }
 	})
 	state := world.state
 	state.selectSettingsCategory(settingsMCP)
@@ -105,12 +105,12 @@ func TestAgentSettingsStoreTheModeCopyTheConfigurationAndShowAndClearTheActivity
 	}
 
 	state.Click(hitAISetAgentCopy)
-	if got := world.clip[len(world.clip)-1]; !strings.HasPrefix(got, "claude mcp add motty-hosts -- /opt/motty/motty mcp-serve --data-dir ") {
+	if got := world.clip[len(world.clip)-1]; !strings.HasPrefix(got, "claude mcp add soppty-hosts -- /opt/soppty/soppty mcp-serve --data-dir ") {
 		t.Fatalf("copied %q", got)
 	}
 	chooseMCPClient(t, state, true, aiMCPCodex)
 	state.Click(hitAISetAgentCopy)
-	if got := world.clip[len(world.clip)-1]; !strings.HasPrefix(got, "[mcp_servers.motty-hosts]") {
+	if got := world.clip[len(world.clip)-1]; !strings.HasPrefix(got, "[mcp_servers.soppty-hosts]") {
 		t.Fatalf("the chosen client was not used: %q", got)
 	}
 
@@ -143,7 +143,7 @@ func TestAgentSettingsStoreTheModeCopyTheConfigurationAndShowAndClearTheActivity
 }
 
 func TestAgentConfigurationKeepsTheCurrentDataDirectoryForEveryClient(t *testing.T) {
-	const executable = "/Applications/Motty.app/Contents/MacOS/motty"
+	const executable = "/Applications/Soppty.app/Contents/MacOS/soppty"
 	const directory = "/home/test/profile with spaces"
 	for index, name := range aiMCPClientNames {
 		t.Run(name, func(t *testing.T) {

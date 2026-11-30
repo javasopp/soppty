@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/i18n"
 )
 
 var testFonts = []string{"Fira Code", "Iosevka", "JetBrains Mono", "Menlo"}

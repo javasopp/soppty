@@ -4,7 +4,7 @@ import (
 	"slices"
 	"time"
 
-	"motty/internal/sessionlog"
+	"github.com/javasopp/soppty/internal/sessionlog"
 )
 
 type savedSessionLogsView struct {

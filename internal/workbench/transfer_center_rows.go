@@ -1,10 +1,10 @@
 package workbench
 
 import (
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sftpclient"
-	"motty/internal/workbench/icons"
 )
 
 func (state *State) declareTransferRow(row ui.ListRow) {

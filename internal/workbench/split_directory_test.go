@@ -4,8 +4,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 // reportDirectory has the shell of a session report its prompt in directory, as

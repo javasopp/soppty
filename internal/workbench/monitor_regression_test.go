@@ -7,12 +7,12 @@ import (
 	"math"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/monitoring"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
 	"github.com/vivaui/viva/text"
-	"motty/internal/monitoring"
 )
 
 func canvasHitWhere(canvas *gfx.Canvas, match func(gfx.Hit) bool) (gfx.Hit, bool) {
@@ -551,7 +551,7 @@ func TestMonitorDrawerRectIsItsContent(t *testing.T) {
 // the page, as the hand-painted viewport did.
 func TestDashboardScrollKeepsKeyboardScrolling(t *testing.T) {
 	state := dashboardNativeFixture(t)
-	view, err := headless.Open(state.WindowConfig(app.Config{Title: "Motty", Width: 900, Height: 700, Tree: Tree(), Paint: state.Paint, OnPointer: state.Pointer, OnKey: state.Key, OnScroll: state.Scroll, OnResize: state.Resize}), nil, headless.Options{})
+	view, err := headless.Open(state.WindowConfig(app.Config{Title: "Soppty", Width: 900, Height: 700, Tree: Tree(), Paint: state.Paint, OnPointer: state.Pointer, OnKey: state.Key, OnScroll: state.Scroll, OnResize: state.Resize}), nil, headless.Options{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -575,7 +575,7 @@ func TestDashboardScrollKeepsKeyboardScrolling(t *testing.T) {
 // sections.
 func TestMonitorScrollKeepsKeyboardScrolling(t *testing.T) {
 	state, session := monitorFixture(t)
-	view, err := headless.Open(state.WindowConfig(app.Config{Title: "Motty", Width: 1280, Height: 900, Tree: Tree(), Paint: state.Paint, OnPointer: state.Pointer, OnKey: state.Key, OnScroll: state.Scroll, OnResize: state.Resize}), nil, headless.Options{})
+	view, err := headless.Open(state.WindowConfig(app.Config{Title: "Soppty", Width: 1280, Height: 900, Tree: Tree(), Paint: state.Paint, OnPointer: state.Pointer, OnKey: state.Key, OnScroll: state.Scroll, OnResize: state.Resize}), nil, headless.Options{})
 	if err != nil {
 		t.Fatal(err)
 	}

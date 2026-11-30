@@ -18,7 +18,7 @@ const wslPrefix = "wsl:"
 // WSLDirectoryVariable names the environment variable that carries the folder
 // a WSL shell starts in. It is handed over the environment, never the command
 // line, so no quoting of the path can go wrong.
-const WSLDirectoryVariable = "MOTTY_WSL_CD"
+const WSLDirectoryVariable = "SOPPTY_WSL_CD"
 
 // WSLShell is the Config.Shell value that runs distro.
 func WSLShell(distro string) string { return wslPrefix + distro }
@@ -202,7 +202,7 @@ func wslStartDirectory(dir, distro string) string {
 // distribution, besides the ones the user already shares.
 var wslEnvironmentVariables = []string{"TERM", "COLORTERM", WSLDirectoryVariable}
 
-// wslShared is WSLENV with the variables a Motty shell needs added, keeping
+// wslShared is WSLENV with the variables a Soppty shell needs added, keeping
 // whatever the user already shares and its translation flags.
 func wslShared(inherited string) string {
 	shared := map[string]bool{}
@@ -233,7 +233,7 @@ func wslCommandLine(script string) string {
 	// and no pathname expansion; the script itself starts by restoring both.
 	payload := "unset IFS\nset +f\n" + script
 	units := base64.StdEncoding.EncodeToString([]byte(payload))
-	return "_motty_script=$(printf %s " + units + "|base64 -d) || exec ${SHELL:-/bin/sh} -l; IFS=;set -f;eval $_motty_script"
+	return "_soppty_script=$(printf %s " + units + "|base64 -d) || exec ${SHELL:-/bin/sh} -l; IFS=;set -f;eval $_soppty_script"
 }
 
 // wslLaunch is how to start config's shell in distro through the wsl.exe at

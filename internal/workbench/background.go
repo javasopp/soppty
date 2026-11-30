@@ -12,11 +12,11 @@ import (
 	"strconv"
 	"sync/atomic"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/i18n"
 )
 
 // A picture behind the interface. The file is copied into the data folder (so

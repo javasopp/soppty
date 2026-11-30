@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/ai/llm"
-	"motty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/store"
 )
 
 func TestProbeEmbeddingUsesTheProviderProxy(t *testing.T) {

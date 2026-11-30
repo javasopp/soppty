@@ -3,8 +3,8 @@ package workbench
 import (
 	"fmt"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 // Preview geometry comes from the same layout tree as a launched workspace,

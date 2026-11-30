@@ -10,7 +10,7 @@ import (
 	"strings"
 	"sync"
 
-	"motty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sftpclient"
 )
 
 // Searching by name through the folders below the one on show (#323). With the

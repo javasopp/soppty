@@ -3,11 +3,11 @@ package workbench
 import (
 	"fmt"
 
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/base"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/workbench/icons"
 )
 
 // proxySectionUI is what the proxies page's declaration leaves for its paint.

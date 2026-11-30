@@ -8,13 +8,13 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/otp"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/vault"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/otp"
-	"motty/internal/sshconn"
-	"motty/internal/vault"
 )
 
 // Saved passwords. The vault package keeps them encrypted; this file is what the

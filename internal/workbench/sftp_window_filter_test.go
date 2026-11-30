@@ -10,12 +10,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/i18n"
-	"motty/internal/sftpclient"
 )
 
 func dualClickID(t *testing.T, view *headless.Session, id gfx.ID) {
@@ -362,7 +362,7 @@ func TestSFTPWindowFilterLayoutVariants(t *testing.T) {
 					if err := view.Rest(); err != nil {
 						t.Fatal(err)
 					}
-					if dir := os.Getenv("MOTTY_SFTP_WINDOW_SCREENSHOT_DIR"); dir != "" {
+					if dir := os.Getenv("SOPPTY_SFTP_WINDOW_SCREENSHOT_DIR"); dir != "" {
 						if err := os.MkdirAll(dir, 0700); err != nil {
 							t.Fatal(err)
 						}

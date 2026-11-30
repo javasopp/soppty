@@ -8,9 +8,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"motty/internal/sshconn"
-	"motty/internal/workbench/icons"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/workbench/icons"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"

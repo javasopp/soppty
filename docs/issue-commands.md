@@ -27,13 +27,13 @@ Rules:
 ## Bot identity
 
 By default the workflow uses `GITHUB_TOKEN`, which comments as
-`github-actions[bot]`. To comment as a Motty App instead, create a GitHub App
+`github-actions[bot]`. To comment as a Soppty App instead, create a GitHub App
 with *Issues: read and write* and *Pull requests: read*, install it on this
 repository, and set the variable and secret the workflow reads:
 
 ```sh
-gh variable set MOTTY_BOT_APP_ID --body <app id>
-gh secret set MOTTY_BOT_PRIVATE_KEY < private-key.pem
+gh variable set SOPPTY_BOT_APP_ID --body <app id>
+gh secret set SOPPTY_BOT_PRIVATE_KEY < private-key.pem
 ```
 
 The workflow mints an installation token for the App and uses it for the

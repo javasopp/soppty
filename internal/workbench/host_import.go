@@ -7,11 +7,11 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/keyidentity"
+	"github.com/javasopp/soppty/internal/sshconfig"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
-	"motty/internal/i18n"
-	"motty/internal/keyidentity"
-	"motty/internal/sshconfig"
-	"motty/internal/sshconn"
 )
 
 const maxVisibleHostImportWarnings = 7
@@ -182,7 +182,7 @@ func (builder *hostImportBuilder) addProxyCommand(source sshconfig.Host) {
 // importedProxyCommand is the proxy a host read from an SSH config gets for its
 // ProxyCommand, and the line that tells the user. The command would run here,
 // so it stays unconfirmed until the user saves it in the host's proxy dialog. A
-// command Motty cannot run is left out (nil) and the line says so.
+// command Soppty cannot run is left out (nil) and the line says so.
 func importedProxyCommand(m *i18n.Messages, source sshconfig.Host) (*outboundProxy, string) {
 	if sshconn.CheckProxyCommand(source.ProxyCommand) != nil {
 		return nil, fmt.Sprintf(m.SSHConfigWarningProxyCommandFmt, source.Alias)

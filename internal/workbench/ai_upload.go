@@ -9,12 +9,12 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/tools"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
 )
 
 type aiUploadFile struct {

@@ -1,9 +1,9 @@
 package workbench
 
 import (
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/workbench/icons"
 )
 
 // hitNoteSidebarSurface blocks presses on the panel's blank surface from

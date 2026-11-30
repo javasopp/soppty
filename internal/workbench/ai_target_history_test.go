@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/ai/agent"
 )
 
 func targetChanges(state *State) []string {

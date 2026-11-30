@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 func workspaceCommandSession(t *testing.T, login string, command WorkspaceCommand) (*State, *Session, *fakeShell, *time.Duration) {
@@ -21,7 +21,7 @@ func workspaceCommandSession(t *testing.T, login string, command WorkspaceComman
 
 func workspaceCommandPrompt(state *State, session *Session, shell *fakeShell) {
 	token := session.term.folderToken
-	shell.say("\x1b]133;C;motty=" + token + "\x07\x1b]133;A;motty=" + token + "\x07$ \x1b]133;B;motty=" + token + "\x07")
+	shell.say("\x1b]133;C;soppty=" + token + "\x07\x1b]133;A;soppty=" + token + "\x07$ \x1b]133;B;soppty=" + token + "\x07")
 	state.Wake()
 }
 

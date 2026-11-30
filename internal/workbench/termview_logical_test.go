@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/highlight"
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/highlight"
-	"motty/internal/term"
 )
 
 func TestWrappedHighlightKeepsLongURLContext(t *testing.T) {

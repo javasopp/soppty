@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/keyidentity"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/keyidentity"
 )
 
 // editKeyByHand does what the user does to edit the selected key: Edit Key, the
@@ -359,7 +359,7 @@ func TestCopyPrivateKeyPutsTheKeptTextOnTheClipboard(t *testing.T) {
 	}
 }
 
-// Edit Key and Copy Private Key wait for a key Motty keeps: both are off with
+// Edit Key and Copy Private Key wait for a key Soppty keeps: both are off with
 // nothing selected and on with a stored key.
 func TestEditAndCopyPrivateKeyWaitForAKeptKey(t *testing.T) {
 	state := newTestState(t, freshOptions(t))

@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/remotetools"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/remotetools"
 )
 
 func replaceRemoteQuery(t *testing.T, state *State, query string) {

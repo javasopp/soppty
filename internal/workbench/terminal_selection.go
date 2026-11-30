@@ -5,8 +5,8 @@ import (
 	"runtime"
 	"time"
 
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/term"
 )
 
 // terminalSelection is anchored to buffer lines, not view rows, so it stays on

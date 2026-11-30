@@ -11,9 +11,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
-	"motty/internal/i18n"
 )
 
 func TestFileFailuresUsePlainMessagesAndKeepDiagnostics(t *testing.T) {

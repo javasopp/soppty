@@ -18,7 +18,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"motty/internal/termsize"
+	"github.com/javasopp/soppty/internal/termsize"
 )
 
 // A jump host that only offers a shell, such as a bastion that has the user
@@ -96,7 +96,7 @@ func relayLine(command, nonce string) string {
 	return "stty raw -echo -iexten && printf '%s%s\\n' MOT TY" + nonce + " && exec " + command + "; exit"
 }
 
-const relayMarker = "MOTTY"
+const relayMarker = "SOPPTY"
 
 // dialRelay opens the connection to next through a relay run in a shell on
 // previous, and returns it once the next hop's SSH stream has begun.

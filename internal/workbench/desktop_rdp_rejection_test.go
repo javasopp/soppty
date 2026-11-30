@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/desktop/pins"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/desktop/pins"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 func TestRDPRejectedChangedCertificateCanBeForgottenFromFailurePage(t *testing.T) {

@@ -4,8 +4,8 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"github.com/javasopp/soppty/internal/ai/llm"
 	"io"
-	"motty/internal/ai/llm"
 	"os"
 	"os/exec"
 	"slices"
@@ -26,7 +26,7 @@ type command struct {
 	input     string
 }
 
-// PathEnv carries the user's login PATH into a process Motty starts on its own
+// PathEnv carries the user's login PATH into a process Soppty starts on its own
 // terminal, such as a CLI login. It is empty where the inherited PATH is already
 // the user's.
 func PathEnv() []string {

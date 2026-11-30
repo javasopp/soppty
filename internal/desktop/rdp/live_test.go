@@ -17,23 +17,23 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/desktop"
-	rdpcore "motty/internal/rdpcore"
+	"github.com/javasopp/soppty/internal/desktop"
+	rdpcore "github.com/javasopp/soppty/internal/rdpcore"
 )
 
 // The live tests talk to a real RDP server and are skipped without it:
 //
-//	MOTTY_RDP_ADDR      host:port of the server
-//	MOTTY_RDP_USER      account (MOTTY_RDP_DOMAIN: its domain, optional)
-//	MOTTY_RDP_PASSWORD  its password
-//	MOTTY_RDP_PNG       file name prefix for the pictures received (optional)
-//	MOTTY_RDP_PRESS     keys to press once the first picture is up, comma separated
+//	SOPPTY_RDP_ADDR      host:port of the server
+//	SOPPTY_RDP_USER      account (SOPPTY_RDP_DOMAIN: its domain, optional)
+//	SOPPTY_RDP_PASSWORD  its password
+//	SOPPTY_RDP_PNG       file name prefix for the pictures received (optional)
+//	SOPPTY_RDP_PRESS     keys to press once the first picture is up, comma separated
 //	                    (enter, left, tab, esc, win), to answer a question the
 //	                    server asks first (optional)
-//	MOTTY_RDP_CLICK     "x,y": a click there once the first picture is up, instead of keys
-//	MOTTY_RDP_PROMPT    seconds the certificate question takes to answer (optional)
-//	MOTTY_RDP_LEGACY    any value offers the legacy TLS suites too (optional)
-//	MOTTY_RDP_DEPTH     color depth to ask for: 16 or 24 (optional, default 32)
+//	SOPPTY_RDP_CLICK     "x,y": a click there once the first picture is up, instead of keys
+//	SOPPTY_RDP_PROMPT    seconds the certificate question takes to answer (optional)
+//	SOPPTY_RDP_LEGACY    any value offers the legacy TLS suites too (optional)
+//	SOPPTY_RDP_DEPTH     color depth to ask for: 16 or 24 (optional, default 32)
 //
 // See tools/live/rdp_live.sh and docs/remote-desktop.md.
 
@@ -45,12 +45,12 @@ type liveConfig struct {
 func liveEnv(t *testing.T) liveConfig {
 	t.Helper()
 	config := liveConfig{
-		address: os.Getenv("MOTTY_RDP_ADDR"), user: os.Getenv("MOTTY_RDP_USER"), domain: os.Getenv("MOTTY_RDP_DOMAIN"),
-		password: os.Getenv("MOTTY_RDP_PASSWORD"), png: os.Getenv("MOTTY_RDP_PNG"),
-		legacy: os.Getenv("MOTTY_RDP_LEGACY") != "",
+		address: os.Getenv("SOPPTY_RDP_ADDR"), user: os.Getenv("SOPPTY_RDP_USER"), domain: os.Getenv("SOPPTY_RDP_DOMAIN"),
+		password: os.Getenv("SOPPTY_RDP_PASSWORD"), png: os.Getenv("SOPPTY_RDP_PNG"),
+		legacy: os.Getenv("SOPPTY_RDP_LEGACY") != "",
 	}
 	if config.address == "" {
-		t.Skip("MOTTY_RDP_ADDR not set")
+		t.Skip("SOPPTY_RDP_ADDR not set")
 	}
 	return config
 }
@@ -168,8 +168,8 @@ func TestLiveSessionPaintsAndTakesInput(t *testing.T) {
 	config := liveEnv(t)
 	var pinned string
 	var verified atomic.Int32
-	prompt, _ := strconv.Atoi(os.Getenv("MOTTY_RDP_PROMPT"))
-	depth, _ := strconv.Atoi(os.Getenv("MOTTY_RDP_DEPTH"))
+	prompt, _ := strconv.Atoi(os.Getenv("SOPPTY_RDP_PROMPT"))
+	depth, _ := strconv.Atoi(os.Getenv("SOPPTY_RDP_DEPTH"))
 	opts := desktop.Options{
 		Username: config.user, Domain: config.domain, Password: config.password, Clipboard: true, LegacyTLS: config.legacy,
 		ColorDepth: depth,
@@ -256,7 +256,7 @@ func TestLiveSessionPaintsAndTakesInput(t *testing.T) {
 	if err := session.SendText("héllo 世界"); err != nil {
 		t.Errorf("send text: %v", err)
 	}
-	if err := session.SetClipboard("motty clipboard"); err != nil {
+	if err := session.SetClipboard("soppty clipboard"); err != nil {
 		t.Errorf("set clipboard: %v", err)
 	}
 	session.SetActive(false)
@@ -280,12 +280,12 @@ func TestLiveSessionPaintsAndTakesInput(t *testing.T) {
 
 // liveAnswerFirstPrompt answers a question the server asks before the desktop
 // (typically "the user is already signed in elsewhere; sign them out?") with
-// MOTTY_RDP_CLICK or MOTTY_RDP_PRESS, then waits for the desktop behind it. It
+// SOPPTY_RDP_CLICK or SOPPTY_RDP_PRESS, then waits for the desktop behind it. It
 // reports whether there was anything to answer; without either variable a
 // server that shows no such question continues unchanged.
 func liveAnswerFirstPrompt(t *testing.T, session *Session, view *screen, config liveConfig, save func(string)) bool {
 	t.Helper()
-	keys, click := os.Getenv("MOTTY_RDP_PRESS"), os.Getenv("MOTTY_RDP_CLICK")
+	keys, click := os.Getenv("SOPPTY_RDP_PRESS"), os.Getenv("SOPPTY_RDP_CLICK")
 	if keys == "" && click == "" {
 		return false
 	}
@@ -293,7 +293,7 @@ func liveAnswerFirstPrompt(t *testing.T, session *Session, view *screen, config 
 	if click != "" {
 		var x, y int
 		if _, err := fmt.Sscanf(click, "%d,%d", &x, &y); err != nil {
-			t.Fatalf("MOTTY_RDP_CLICK %q: %v", click, err)
+			t.Fatalf("SOPPTY_RDP_CLICK %q: %v", click, err)
 		}
 		for _, buttons := range []desktop.Buttons{0, desktop.ButtonLeft, 0} {
 			if err := session.SendPointer(x, y, buttons); err != nil {
@@ -338,12 +338,12 @@ func TestLiveRefusedCertificateStopsAtOnce(t *testing.T) {
 // layer offers no TLS. Without it the same server is refused before any
 // credential is sent.
 //
-// MOTTY_RDP_SECURITY=rdp says the server was started that way; see
+// SOPPTY_RDP_SECURITY=rdp says the server was started that way; see
 // tools/live/rdp_live.sh.
 func TestLiveStandardSecurity(t *testing.T) {
 	config := liveEnv(t)
-	if os.Getenv("MOTTY_RDP_SECURITY") != "rdp" {
-		t.Skip("MOTTY_RDP_SECURITY is not rdp: the server offers TLS")
+	if os.Getenv("SOPPTY_RDP_SECURITY") != "rdp" {
+		t.Skip("SOPPTY_RDP_SECURITY is not rdp: the server offers TLS")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()

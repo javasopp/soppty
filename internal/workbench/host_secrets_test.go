@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/text"
-	"motty/internal/sshconn"
 )
 
 // savedHostNamed finds a host of the state by its label.

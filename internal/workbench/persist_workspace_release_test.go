@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"motty/internal/configstore"
+	"github.com/javasopp/soppty/internal/configstore"
 )
 
 func TestReleaseRestoreIgnoresDevelopmentWorkspace(t *testing.T) {

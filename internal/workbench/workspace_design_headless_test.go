@@ -9,17 +9,17 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 // The opt-in captures use fake hosts and shells, never the user's saved data.
 func TestWorkspaceDesignCaptures(t *testing.T) {
-	dir := os.Getenv("MOTTY_WORKSPACE_SCREENSHOTS")
+	dir := os.Getenv("SOPPTY_WORKSPACE_SCREENSHOTS")
 	if dir == "" {
-		t.Skip("set MOTTY_WORKSPACE_SCREENSHOTS for rendered workspace captures")
+		t.Skip("set SOPPTY_WORKSPACE_SCREENSHOTS for rendered workspace captures")
 	}
 	for _, language := range []i18n.Language{i18n.Chinese, i18n.English} {
 		for _, light := range []bool{false, true} {
@@ -44,7 +44,7 @@ func TestWorkspaceDesignCaptures(t *testing.T) {
 						if width == MinimumWindowWidth {
 							height = MinimumWindowHeight
 						}
-						view, err := headless.Open(app.Config{Title: "Motty", Width: width, Height: height,
+						view, err := headless.Open(app.Config{Title: "Soppty", Width: width, Height: height,
 							Tree: Tree(), Paint: state.Paint, OnPointer: state.Pointer, OnKey: state.Key, OnScroll: state.Scroll,
 							TextInput: func(context app.TextInputContext) *app.TextInput {
 								if context.Terminal {

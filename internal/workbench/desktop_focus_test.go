@@ -4,8 +4,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/desktop"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/desktop"
 )
 
 // keyRecorder is a remote desktop that records the keys it is sent.
@@ -30,11 +30,11 @@ func (r *keyRecorder) take() []desktop.KeyEvent {
 	return keys
 }
 
-// While a remote desktop holds the keyboard, Alt+Tab belongs to it wherever in Motty's window the
+// While a remote desktop holds the keyboard, Alt+Tab belongs to it wherever in Soppty's window the
 // user last clicked: a click on a tab, a toolbar button or bare ground used to move the focus off
-// the picture, which turned Alt+Tab into a Tab through Motty's own controls and kept the keys from
+// the picture, which turned Alt+Tab into a Tab through Soppty's own controls and kept the keys from
 // the remote.
-func TestAltTabStaysWithTheDesktopAfterClickingMottysControls(t *testing.T) {
+func TestAltTabStaysWithTheDesktopAfterClickingSopptysControls(t *testing.T) {
 	state := newTestState(t, testOptions(t))
 	openHost(state)
 	state.sessions[0].term.live = true

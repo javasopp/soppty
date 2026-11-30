@@ -10,13 +10,13 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/attach"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/store"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/attach"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/store"
 )
 
 // Files and pictures dropped on the assistant, or chosen with its paperclip, wait

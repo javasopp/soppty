@@ -4,8 +4,8 @@ import (
 	"math"
 	"time"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 var hitSettingsOutputAlerts = tree.ID(settingsHits, "background-output-alerts")

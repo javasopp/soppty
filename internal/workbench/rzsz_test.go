@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/ai/gate"
-	"motty/internal/ai/tools"
-	"motty/internal/shellkind"
-	"motty/internal/zmodem"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/zmodem"
 )
 
 // zrinit is the header lrzsz rz sends while it waits for a file.
@@ -123,7 +123,7 @@ func TestRZSZUploadAndDownloadRoundTrip(t *testing.T) {
 	if err != nil || !bytes.Equal(got, payload) {
 		t.Fatalf("downloaded %q, %v", got, err)
 	}
-	if _, err := os.Stat(filepath.Join(destDir, "note.txt.motty-partial")); !os.IsNotExist(err) {
+	if _, err := os.Stat(filepath.Join(destDir, "note.txt.soppty-partial")); !os.IsNotExist(err) {
 		t.Fatal("partial file was left behind")
 	}
 }

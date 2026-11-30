@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/sshconn"
 )
 
 func addTestProxyRoute(t testing.TB, state *State) proxyRecord {

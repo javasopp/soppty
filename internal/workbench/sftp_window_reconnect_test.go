@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
 )
 
 func sftpWindowRefreshHit(w *sftpWindow) (gfx.Hit, bool) {
@@ -190,7 +190,7 @@ func TestSFTPWindowBorrowedSudoDisconnectRecoversOnReconnect(t *testing.T) {
 func TestSFTPWindowBorrowedReconnectResumesInterruptedUpload(t *testing.T) {
 	state, source, w, remote, localDir := openSFTPTabFixture(t)
 	state.hideFilesPanel(source)
-	payload := bytes.Repeat([]byte("motty window resume "), 1<<15)
+	payload := bytes.Repeat([]byte("soppty window resume "), 1<<15)
 	local := filepath.Join(localDir, "payload.bin")
 	if err := os.WriteFile(local, payload, 0o600); err != nil {
 		t.Fatal(err)

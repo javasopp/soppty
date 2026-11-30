@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Build, sign and launch one Motty development build. The default watch mode
+# Build, sign and launch one Soppty development build. The default watch mode
 # rebuilds and restarts it whenever a Go file here or in ../viva changes.
 set -u
 cd "$(dirname "$0")/.."
 . tools/dev_launch.sh
 . tools/macos_dev_signing.sh
 
-bin=${MOTTY_DEV_BIN:-/tmp/motty-dev}
-launch_log=${MOTTY_DEV_LOG:-/tmp/motty-dev.log}
+bin=${SOPPTY_DEV_BIN:-/tmp/soppty-dev}
+launch_log=${SOPPTY_DEV_LOG:-/tmp/soppty-dev.log}
 
 # Colour only a terminal: a redirected log or NO_COLOR stays plain.
 use_color=0
@@ -40,14 +40,14 @@ stop() {
 }
 
 build_sign_launch() {
-	say building "building motty-dev from $PWD"
+	say building "building soppty-dev from $PWD"
 	SECONDS=0
-	if ! go build -tags dev -o "$bin" ./cmd/motty; then {
+	if ! go build -tags dev -o "$bin" ./cmd/soppty; then {
 		say fail "build failed" >&2
 		return 1
 	}; fi
 	say ok "build finished in ${SECONDS}s"
-	if ! macos_dev_signing_sign "$bin" "${MOTTY_DEV_SIGN_IDENTITY:-}"; then {
+	if ! macos_dev_signing_sign "$bin" "${SOPPTY_DEV_SIGN_IDENTITY:-}"; then {
 		say fail "development signing failed; the build was not launched" >&2
 		return 1
 	}; fi
@@ -55,10 +55,10 @@ build_sign_launch() {
 	dev_launch "$bin" "$launch_log"
 	case "$DEV_LAUNCH_RESULT" in
 	started)
-		if [ -n "${MOTTY_DATA_DIR:-}" ]; then
-			say ok "motty-dev reported a window; pid $DEV_LAUNCH_PID (data: $MOTTY_DATA_DIR)"
+		if [ -n "${SOPPTY_DATA_DIR:-}" ]; then
+			say ok "soppty-dev reported a window; pid $DEV_LAUNCH_PID (data: $SOPPTY_DATA_DIR)"
 		else
-			say ok "motty-dev reported a window; pid $DEV_LAUNCH_PID (data: default)"
+			say ok "soppty-dev reported a window; pid $DEV_LAUNCH_PID (data: default)"
 		fi
 		;;
 	handoff)
@@ -66,7 +66,7 @@ build_sign_launch() {
 		say dim "quit the running copy before retrying"
 		;;
 	*)
-		say fail "motty-dev failed to start; see $launch_log" >&2
+		say fail "soppty-dev failed to start; see $launch_log" >&2
 		return 1
 		;;
 	esac

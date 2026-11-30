@@ -5,8 +5,8 @@ import (
 	"slices"
 	"time"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 // A non-nil object, including an empty one, marks the per-workspace format.

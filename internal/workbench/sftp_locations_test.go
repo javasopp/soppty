@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/configstore"
-	"motty/internal/i18n"
 )
 
 func TestSFTPDirectoryFavoritesAndProfilesPersistIndependently(t *testing.T) {
@@ -147,7 +147,7 @@ func TestSFTPLocalPlacesLayoutAtDifferentScales(t *testing.T) {
 				}
 				seen[hit.ID] = true
 			}
-			if screenshotDir := os.Getenv("MOTTY_PLACES_SCREENSHOTS"); screenshotDir != "" && scale == 1 {
+			if screenshotDir := os.Getenv("SOPPTY_PLACES_SCREENSHOTS"); screenshotDir != "" && scale == 1 {
 				if err := os.MkdirAll(screenshotDir, 0700); err != nil {
 					t.Fatal(err)
 				}

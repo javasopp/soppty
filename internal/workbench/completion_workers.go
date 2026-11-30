@@ -3,7 +3,7 @@ package workbench
 import (
 	"context"
 
-	"motty/internal/cmdhistory"
+	"github.com/javasopp/soppty/internal/cmdhistory"
 )
 
 func (state *State) completionContext() context.Context {

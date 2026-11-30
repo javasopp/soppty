@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	layoutcore "motty/internal/workspace"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 type gridRect struct {

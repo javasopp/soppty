@@ -1,7 +1,7 @@
 package workbench
 
 import (
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 // terminalCursorStyle is the shape of the terminal's cursor before a program

@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
 )
 
 // slowConn is a connection whose shell takes as long as the test says, as one

@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/workbench/icons"
 )
 
 // terminalRailSpec is the catalog row of one terminal rail tool.

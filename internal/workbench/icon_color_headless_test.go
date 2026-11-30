@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 func TestLogoColorSelectionThroughDriver(t *testing.T) {
@@ -43,7 +43,7 @@ func TestLogoColorSelectionThroughDriver(t *testing.T) {
 				}
 				shot := func(name string) {
 					t.Helper()
-					if dir := os.Getenv("MOTTY_ICON_COLOR_SCREENSHOTS"); dir != "" && language == i18n.Chinese {
+					if dir := os.Getenv("SOPPTY_ICON_COLOR_SCREENSHOTS"); dir != "" && language == i18n.Chinese {
 						if err := view.Wait(250 * time.Millisecond); err != nil {
 							t.Fatal(err)
 						}

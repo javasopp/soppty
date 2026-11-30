@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/term"
 )
 
 func openFindForTest(t testing.TB, state *State) (*Session, *terminalFind) {

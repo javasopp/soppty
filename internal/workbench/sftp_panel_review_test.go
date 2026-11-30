@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/sftpclient"
-	layoutcore "motty/internal/workspace"
 )
 
 func TestSFTPPanelStartupDefaultsOverrideEachWorkspaceWithoutChangingWidths(t *testing.T) {

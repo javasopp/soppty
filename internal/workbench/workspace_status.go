@@ -1,8 +1,8 @@
 package workbench
 
 import (
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 type workspacePaneState uint8

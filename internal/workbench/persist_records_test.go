@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/configstore"
-	"motty/internal/monitoring"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/monitoring"
 )
 
 // Every field of the saved state is either shared between devices or belongs to

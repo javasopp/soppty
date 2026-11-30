@@ -8,11 +8,11 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
-	layoutcore "motty/internal/workspace"
 )
 
 func TestSFTPPanelPlacesNativeNavigationMatchesDetachedFavorites(t *testing.T) {
@@ -68,7 +68,7 @@ func TestSFTPPanelPlacesNativeNavigationMatchesDetachedFavorites(t *testing.T) {
 				if err := preview.Rest(); err != nil {
 					t.Fatal(err)
 				}
-				if output := os.Getenv("MOTTY_PANEL_PLACES_SCREENSHOTS"); output != "" && scale == 1 {
+				if output := os.Getenv("SOPPTY_PANEL_PLACES_SCREENSHOTS"); output != "" && scale == 1 {
 					if err := os.MkdirAll(output, 0700); err != nil {
 						t.Fatal(err)
 					}

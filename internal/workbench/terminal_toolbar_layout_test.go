@@ -7,11 +7,11 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/term"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
-	"motty/internal/term"
-	layoutcore "motty/internal/workspace"
 )
 
 func TestSharedTerminalToolbarStaysAtWorkspaceOuterEdge(t *testing.T) {

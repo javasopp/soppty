@@ -4,11 +4,11 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/javasopp/soppty/internal/sshbrowser"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sshbrowser"
-	"motty/internal/sshconn"
-	"motty/internal/workbench/icons"
 )
 
 // startSSHBrowser launches the isolated browser the tab menu opens. Tests

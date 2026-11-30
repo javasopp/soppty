@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/risk"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/risk"
 )
 
 func TestApprovalExtrasTinyBudget(t *testing.T) {

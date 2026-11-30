@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 func TestLocalProxyListenerInspection(t *testing.T) {

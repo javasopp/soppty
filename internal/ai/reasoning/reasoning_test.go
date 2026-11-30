@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"motty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/store"
 )
 
 func TestReasoningLevels(t *testing.T) {

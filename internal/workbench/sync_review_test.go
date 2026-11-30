@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/ai/store"
-	"motty/internal/backup"
-	"motty/internal/configstore"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/backup"
+	"github.com/javasopp/soppty/internal/configstore"
 )
 
-const davBackupPath = "/dav/motty/backup.mottybak"
+const davBackupPath = "/dav/soppty/backup.sopptybak"
 
 func serverDocument(t *testing.T, dav *fakeDAV) backup.Document {
 	t.Helper()

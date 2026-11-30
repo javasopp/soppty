@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/localshell"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/localshell"
 )
 
 // withShellChoices makes the state offer these shells, as a Windows computer

@@ -9,10 +9,10 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/workbench/icons"
 )
 
 // On this computer an application bundle shows the icon its own program has, as

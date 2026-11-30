@@ -12,11 +12,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/desktop"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/desktop"
-	"motty/internal/sshconn"
 )
 
 // fileDesktop is a desktop whose protocol takes files: it records what it was

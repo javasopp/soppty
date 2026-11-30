@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/update"
 	"github.com/vivaui/viva/app/proxy"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
-	"motty/internal/update"
 )
 
 func TestLaunchTextReadsWhatPeopleTypeAtACommandLine(t *testing.T) {

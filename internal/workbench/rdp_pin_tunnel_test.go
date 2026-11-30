@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	rdpcore "motty/internal/rdpcore"
+	rdpcore "github.com/javasopp/soppty/internal/rdpcore"
 )
 
 func TestRDPTunnelVerifiesTheTypedServerBeforeAuthentication(t *testing.T) {

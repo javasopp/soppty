@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/i18n"
 )
 
 func TestLocalShellSettingVisibilityAndPosition(t *testing.T) {

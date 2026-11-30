@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"motty/internal/remotetools"
+	"github.com/javasopp/soppty/internal/remotetools"
 )
 
 func (state *State) cancelRemoteProcessCommand() {

@@ -10,16 +10,16 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/term"
+	"github.com/javasopp/soppty/internal/update"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
-	"motty/internal/term"
-	"motty/internal/update"
-	layoutcore "motty/internal/workspace"
 )
 
 // What the file panel does beyond listing, moving and editing: links, bookmarks,

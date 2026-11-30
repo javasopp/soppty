@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/i18n"
 )
 
 // settingsChoiceIn finds a page Choice's segment by its label: the rows of the

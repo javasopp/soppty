@@ -13,7 +13,7 @@ import (
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/crypto/ssh/agent"
 
-	"motty/internal/keyidentity"
+	"github.com/javasopp/soppty/internal/keyidentity"
 )
 
 // defaultIdentities are the private keys OpenSSH tries without configuration.

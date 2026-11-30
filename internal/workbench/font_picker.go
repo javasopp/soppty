@@ -7,11 +7,11 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/i18n"
 )
 
 // The terminal's font. The two built-in faces are always there; any installed

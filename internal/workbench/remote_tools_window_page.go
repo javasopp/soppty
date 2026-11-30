@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"sync/atomic"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/i18n"
-	"motty/internal/sshconn"
 )
 
 // remoteToolsWindowPageSeq names each tools window's page root: every window

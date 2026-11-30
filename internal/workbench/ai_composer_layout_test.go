@@ -6,13 +6,13 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/reasoning"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/reasoning"
-	"motty/internal/ai/store"
-	"motty/internal/i18n"
 )
 
 func TestAIComposerControlsStayInsideTheMessageBox(t *testing.T) {
@@ -131,7 +131,7 @@ func TestAIComposerNarrowPanelTakesPointerClicks(t *testing.T) {
 			if err := view.Rest(); err != nil {
 				t.Fatal(err)
 			}
-			if dir := os.Getenv("MOTTY_AI_COMPOSER_SCREENSHOTS"); dir != "" {
+			if dir := os.Getenv("SOPPTY_AI_COMPOSER_SCREENSHOTS"); dir != "" {
 				if err := os.MkdirAll(dir, 0700); err != nil {
 					t.Fatal(err)
 				}

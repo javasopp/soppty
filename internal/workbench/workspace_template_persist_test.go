@@ -2,14 +2,14 @@ package workbench
 
 import (
 	"encoding/json"
-	layoutcore "motty/internal/workspace"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"os"
 	"path/filepath"
 	"reflect"
 	"slices"
 	"testing"
 
-	"motty/internal/configstore"
+	"github.com/javasopp/soppty/internal/configstore"
 )
 
 func TestWorkspaceTemplatesRoundTripInStableOrder(t *testing.T) {

@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 // The snippets directory-tree and inline editor must lay out cleanly without

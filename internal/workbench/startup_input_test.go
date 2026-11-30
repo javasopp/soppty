@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
 )
 
 func startupInputSession(t *testing.T) (*State, *Session) {

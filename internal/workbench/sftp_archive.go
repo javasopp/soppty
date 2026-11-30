@@ -7,15 +7,15 @@ import (
 	"path"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/text"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
 )
 
 const (
-	archiveMissingTool = "MOTTY_ARCHIVE_MISSING_TOOL:"
-	archiveExists      = "MOTTY_ARCHIVE_DESTINATION_EXISTS"
+	archiveMissingTool = "SOPPTY_ARCHIVE_MISSING_TOOL:"
+	archiveExists      = "SOPPTY_ARCHIVE_DESTINATION_EXISTS"
 )
 
 type archiveResult struct {
@@ -77,7 +77,7 @@ func compressCommand(source, destination string) string {
 	parent := path.Dir(destination)
 	return "( " + tools + archiveToolCheck("mktemp") + archiveToolCheck("ln") +
 		archiveDestinationCheck(destination) + "stage=$(mktemp -d -- " +
-		shellQuote(path.Join(parent, ".motty-compress.XXXXXXXX")) + ") || exit; " +
+		shellQuote(path.Join(parent, ".soppty-compress.XXXXXXXX")) + ") || exit; " +
 		"trap 'rm -rf -- \"$stage\"' 0; " +
 		"cd -- " + shellQuote(path.Dir(source)) + " || exit; " + pack + " || exit; " +
 		"if ! ln -- \"$stage/" + payload + "\" " + shellQuote(destination) + "; then " +

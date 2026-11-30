@@ -6,8 +6,8 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/javasopp/soppty/internal/cmdhistory"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/cmdhistory"
 )
 
 // maxLoginCommand bounds the command text a host types after login.
@@ -149,7 +149,7 @@ const (
 
 // A host's login command is typed into each new shell when the shell is ready
 // for input, one line at a time in order. Readiness is the end of a prompt that
-// Motty's shell integration reported; where that never comes (a shell the
+// Soppty's shell integration reported; where that never comes (a shell the
 // integration does not start, or a server that keeps it from running) the shell
 // is taken as ready once its output has been quiet for a while. The line is
 // typed like the user would, but it is not the user's own input: it stays out
@@ -401,7 +401,7 @@ func (t *terminal) sayAbovePrompt(style, line string) {
 		t.write([]byte("\r\x1b[2K"))
 		t.say(style, line)
 		if t.folderIntegrationSeen && t.folderToken != "" {
-			t.write([]byte("\x1b]133;A;motty=" + t.folderToken + "\x07" + string(prefix) + "\x1b]133;B;motty=" + t.folderToken + "\x07"))
+			t.write([]byte("\x1b]133;A;soppty=" + t.folderToken + "\x07" + string(prefix) + "\x1b]133;B;soppty=" + t.folderToken + "\x07"))
 		} else {
 			t.write(prefix)
 		}

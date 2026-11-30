@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	layoutcore "motty/internal/workspace"
 )
 
 func launchTemporaryWorkspace(t testing.TB, state *State, hostIndexes ...int) layoutcore.WorkspaceID {

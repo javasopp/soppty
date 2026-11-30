@@ -3,7 +3,7 @@ package rdp
 import (
 	"testing"
 
-	"motty/internal/desktop"
+	"github.com/javasopp/soppty/internal/desktop"
 )
 
 // A session can give the remote the picture on this computer's clipboard; a host

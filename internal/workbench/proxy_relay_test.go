@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/text"
-	"motty/internal/sshconn"
 )
 
 func relayRouteState(t *testing.T) (*State, *world, Options) {

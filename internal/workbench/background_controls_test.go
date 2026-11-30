@@ -3,8 +3,8 @@ package workbench
 import (
 	"testing"
 
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/term"
 )
 
 // 隐藏索引色和真彩色底色时，仍保留光标、反显和文字。

@@ -8,13 +8,13 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/javasopp/soppty/internal/configformat"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/text/find"
-	"motty/internal/configformat"
-	"motty/internal/i18n"
 )
 
 // The code editor of the file window. The reusable parts, the grid, the line

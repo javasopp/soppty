@@ -18,8 +18,8 @@ import (
 
 	"github.com/vivaui/viva/audio"
 
-	"motty/internal/desktop"
-	rdpcore "motty/internal/rdpcore"
+	"github.com/javasopp/soppty/internal/desktop"
+	rdpcore "github.com/javasopp/soppty/internal/rdpcore"
 )
 
 // ErrAuthFailed is returned by Open when the server refused the account or the

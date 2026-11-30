@@ -6,9 +6,9 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/javasopp/soppty/internal/trzsz"
+	"github.com/javasopp/soppty/internal/zmodem"
 	"github.com/vivaui/viva/app"
-	"motty/internal/trzsz"
-	"motty/internal/zmodem"
 )
 
 // TRZSZ. The remote program (trz or tsz) announces itself and then waits, so

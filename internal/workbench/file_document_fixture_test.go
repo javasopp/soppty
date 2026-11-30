@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/filecontent"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/filecontent"
-	"motty/internal/i18n"
 )
 
 func documentFixture(t *testing.T) *fileDocument {

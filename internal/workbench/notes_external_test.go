@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/ai/mcp"
-	"motty/internal/ai/store"
-	"motty/internal/ai/tools"
-	"motty/internal/configstore"
+	"github.com/javasopp/soppty/internal/ai/mcp"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/configstore"
 )
 
 // seedNoteLibrary writes notes and folders to a configuration store the way a

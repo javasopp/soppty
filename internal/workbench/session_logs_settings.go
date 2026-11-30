@@ -3,9 +3,9 @@ package workbench
 import (
 	"fmt"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/sessionlog"
 	"github.com/vivaui/viva/components"
-	"motty/internal/i18n"
-	"motty/internal/sessionlog"
 )
 
 // The session journal's rows in Settings > Security. Their hit ids live in the

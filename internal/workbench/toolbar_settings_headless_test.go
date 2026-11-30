@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 // toolbarRowHit is the bounds of the editor's row for the entry key of group, which the
@@ -71,7 +71,7 @@ func TestToolbarSettingsNativeControlsDragKeyboardAndSwitchAcrossScales(t *testi
 			}
 			shot := func(name string) {
 				t.Helper()
-				if dir := os.Getenv("MOTTY_TOOLBAR_SCREENSHOT_DIR"); dir != "" {
+				if dir := os.Getenv("SOPPTY_TOOLBAR_SCREENSHOT_DIR"); dir != "" {
 					if err := os.MkdirAll(dir, 0700); err != nil {
 						t.Fatal(err)
 					}
@@ -291,7 +291,7 @@ func TestToolbarSettingsScrollReachesTheWholeLastRow(t *testing.T) {
 	if !state.toolbarEditor.rows.AtEnd() {
 		t.Fatal("the list did not report its end after scrolling to the bottom")
 	}
-	if dir := os.Getenv("MOTTY_TOOLBAR_SCREENSHOT_DIR"); dir != "" {
+	if dir := os.Getenv("SOPPTY_TOOLBAR_SCREENSHOT_DIR"); dir != "" {
 		if err := os.MkdirAll(dir, 0700); err != nil {
 			t.Fatal(err)
 		}

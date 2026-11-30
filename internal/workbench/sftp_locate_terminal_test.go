@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/shellkind"
-	"motty/internal/sshconn"
 )
 
 func TestLocateTerminalToolbarUsesDisplayedDirectoryOnce(t *testing.T) {

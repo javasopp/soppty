@@ -11,13 +11,13 @@ import (
 	"sync"
 	"time"
 
-	"motty/internal/desktop"
-	"motty/internal/desktop/pins"
-	"motty/internal/desktop/rdp"
-	"motty/internal/desktop/vnc"
-	"motty/internal/rfb"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/desktop"
+	"github.com/javasopp/soppty/internal/desktop/pins"
+	"github.com/javasopp/soppty/internal/desktop/rdp"
+	"github.com/javasopp/soppty/internal/desktop/vnc"
+	"github.com/javasopp/soppty/internal/rfb"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // vncAccount is the name under which a VNC password is asked for and kept in the

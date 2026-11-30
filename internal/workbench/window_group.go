@@ -5,9 +5,9 @@ import (
 	"slices"
 	"sync"
 
+	"github.com/javasopp/soppty/internal/completion"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/completion"
-	layoutcore "motty/internal/workspace"
 )
 
 // Windows of one process that let a tab move between them. A Group is created

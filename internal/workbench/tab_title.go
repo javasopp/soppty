@@ -4,8 +4,8 @@ import (
 	"os"
 	"strings"
 
-	"motty/internal/localshell"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/localshell"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 type tabTitleMode string

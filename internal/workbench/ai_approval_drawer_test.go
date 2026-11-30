@@ -5,9 +5,9 @@ package workbench
 import (
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/llm"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/llm"
 )
 
 // A question the assistant raises on its own must not stack its drawer over the

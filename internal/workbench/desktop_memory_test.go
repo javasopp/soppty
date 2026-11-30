@@ -3,7 +3,7 @@ package workbench
 import (
 	"testing"
 
-	"motty/internal/memlimit"
+	"github.com/javasopp/soppty/internal/memlimit"
 )
 
 // TestDesktopPicturesSetTheHeapLimit checks the wiring: an open picture sets the

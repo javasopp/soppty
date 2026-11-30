@@ -1,6 +1,6 @@
 # Third-party notices
 
-Motty is distributed under the Apache License 2.0; see `LICENSE`. It includes
+Soppty is distributed under the Apache License 2.0; see `LICENSE`. It includes
 the following third-party assets.
 
 ## Symbols Nerd Font Mono

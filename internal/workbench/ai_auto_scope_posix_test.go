@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/ai/agent"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/risk"
-	"motty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/risk"
+	"github.com/javasopp/soppty/internal/ai/tools"
 )
 
 // The commands in this test run in a real POSIX shell (assistantSession), as

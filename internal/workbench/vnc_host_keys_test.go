@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/desktop"
+	"github.com/javasopp/soppty/internal/desktop/pins"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/text"
-	"motty/internal/desktop"
-	"motty/internal/desktop/pins"
-	"motty/internal/sshconn"
 )
 
 func TestVNCIdentityAndAccountPasswordSurviveRestartOutsideHostRecord(t *testing.T) {

@@ -5,12 +5,12 @@ import (
 	"net"
 	"strconv"
 
+	"github.com/javasopp/soppty/internal/monitoring"
+	"github.com/javasopp/soppty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/monitoring"
-	"motty/internal/remotestats"
-	"motty/internal/sshconn"
-	"motty/internal/workbench/icons"
 )
 
 func (s *State) dashboardLiveColor(running bool) gfx.Color {

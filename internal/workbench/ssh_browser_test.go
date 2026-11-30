@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/portforward"
+	"github.com/javasopp/soppty/internal/sshbrowser"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/portforward"
-	"motty/internal/sshbrowser"
-	"motty/internal/sshconn"
 )
 
 func TestTabMenuOffersSSHBrowserOnlyWhileConnected(t *testing.T) {

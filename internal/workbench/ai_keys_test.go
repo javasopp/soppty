@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"motty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/store"
 
 	_ "modernc.org/sqlite"
 )

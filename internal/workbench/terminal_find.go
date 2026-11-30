@@ -5,12 +5,12 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/term"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/i18n"
-	"motty/internal/term"
-	layoutcore "motty/internal/workspace"
 )
 
 // terminalFindHits is the place of the controls this file paints.

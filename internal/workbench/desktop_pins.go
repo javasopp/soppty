@@ -5,9 +5,9 @@ import (
 	"net"
 	"strconv"
 
+	"github.com/javasopp/soppty/internal/desktop/pins"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/components"
-	"motty/internal/desktop/pins"
-	"motty/internal/sshconn"
 )
 
 func canForgetServerIdentity(session *Session) bool {

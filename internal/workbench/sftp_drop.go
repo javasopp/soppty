@@ -9,11 +9,11 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/localshell"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
 )
 
 // paintSFTPDropOverlay is presentation only: it declares no hits, so the file

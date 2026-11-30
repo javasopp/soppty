@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // A mosh host's remote shell is this terminal: mosh-server receives the same

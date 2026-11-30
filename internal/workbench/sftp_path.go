@@ -6,11 +6,11 @@ import (
 	"path"
 	"path/filepath"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/sftpclient"
-	layoutcore "motty/internal/workspace"
 )
 
 var (

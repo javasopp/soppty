@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/desktop"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/desktop"
-	"motty/internal/sshconn"
 )
 
 func proxyWorld(t testing.TB) (*world, Options) {

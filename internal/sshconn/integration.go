@@ -6,16 +6,16 @@ import (
 	"path"
 	"strings"
 
-	"motty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/shellkind"
 )
 
-const shellIntegrationProbe = `printf '\036motty-shell:%s\037\n' "$SHELL"`
+const shellIntegrationProbe = `printf '\036soppty-shell:%s\037\n' "$SHELL"`
 
 // shellProbe asks the login shell what it is: its path for the integration
 // script, and the family for callers that type commands into it. It runs on a
 // command session opened after the interactive shell, never before it.
 const shellProbe = shellIntegrationProbe + `
-echo "motty-shell:$PSVersionTable$FISH_VERSION"`
+echo "soppty-shell:$PSVersionTable$FISH_VERSION"`
 
 // ProbeShell learns the server's login shell over a command session. It must be
 // called only after the interactive shell session is open: on the first session
@@ -34,7 +34,7 @@ func (conn *Conn) ProbeShell(ctx context.Context) (path string, kind shellkind.K
 		return "", shellkind.Unknown
 	}
 	kind = shellkind.ParseProbe(string(data))
-	_, value, ok := strings.Cut(string(data), "\x1emotty-shell:")
+	_, value, ok := strings.Cut(string(data), "\x1esoppty-shell:")
 	if !ok {
 		return "", kind
 	}
@@ -60,12 +60,12 @@ func IntegrationArgs(shell, token string) []string {
 // OSC string: the terminal drops it while the script's echo is hidden, and
 // nothing else interprets it.
 func IntegrationReadyMarker(token string) []byte {
-	return []byte("\x1b]7777;motty-ready;" + token + "\x07")
+	return []byte("\x1b]7777;soppty-ready;" + token + "\x07")
 }
 
 // integrationSuffix binds an OSC 133 report to the shell this connection
 // started. The terminal parser accepts a report only with this suffix.
-const integrationSuffix = ";motty="
+const integrationSuffix = ";soppty="
 
 // IntegrationCommandStartMarker reports the start of a command line, as the
 // injected Bash and Zsh integration scripts print it. The token binds the
@@ -98,16 +98,16 @@ func (conn *Conn) UploadIntegration(ctx context.Context, shellPath, token, direc
 	}
 	var body string
 	if name == "bash" {
-		body = "_motty_runtime=$(mktemp -d \"${TMPDIR:-/tmp}/motty-inject.XXXXXXXX\") || _motty_runtime=\n" +
+		body = "_soppty_runtime=$(mktemp -d \"${TMPDIR:-/tmp}/soppty-inject.XXXXXXXX\") || _soppty_runtime=\n" +
 			start + bashHooks(directoryReportFunction, false) + "\n" + firstPromptEraseBash + "\n"
 	} else {
 		body = start + zshIntegration(directoryReportFunction) + "\n" + firstPromptEraseZsh + "\n"
 	}
-	body = strings.ReplaceAll(body, "__MOTTY_INPUT_TOKEN__", token)
-	body = strings.ReplaceAll(body, "__MOTTY_SUFFIX__", integrationSuffix+token)
+	body = strings.ReplaceAll(body, "__SOPPTY_INPUT_TOKEN__", token)
+	body = strings.ReplaceAll(body, "__SOPPTY_SUFFIX__", integrationSuffix+token)
 	// One command: create a private directory, print its path, and write the
 	// script from stdin. The path is the only output.
-	upload := `d=$(mktemp -d "${TMPDIR:-/tmp}/motty-shell.XXXXXXXX") || exit 1; chmod 700 "$d"; printf '%s\n' "$d"; umask 077; cat > "$d/init"`
+	upload := `d=$(mktemp -d "${TMPDIR:-/tmp}/soppty-shell.XXXXXXXX") || exit 1; chmod 700 "$d"; printf '%s\n' "$d"; umask 077; cat > "$d/init"`
 	probes := conn.probeState()
 	probes.begin()
 	output, err := conn.RunCommandInput(ctx, upload, []byte(body), 4096)
@@ -126,7 +126,7 @@ func (conn *Conn) UploadIntegration(ctx context.Context, shellPath, token, direc
 // terminal matches it when the line's echo arrives only after its hidden window
 // has closed (a link that delivered the line past the window's deadline), so
 // the echo is still recognized as ours and not shown.
-const integrationEchoTag = ": motty-"
+const integrationEchoTag = ": soppty-"
 
 // IntegrationEchoTag identifies the activation line's echo: the same token
 // binds it to this shell, as the ready marker does. A shell echoes the tag as
@@ -140,7 +140,7 @@ func IntegrationEchoTag(token string) []byte { return []byte(integrationEchoTag 
 // function named rm would otherwise stand in for deleting the private
 // directory (issue #1814).
 func integrationActivation(name, token, file, dir string) string {
-	ready := "printf '\\033]7777;motty-ready;" + token + "\\007'"
+	ready := "printf '\\033]7777;soppty-ready;" + token + "\\007'"
 	// One line, read while history is off: sourcing, cleanup, dropping the one
 	// guard line the shell recorded, restoring the user's history, and the ready
 	// marker. Bash may prompt between physical lines, so keeping the install on
@@ -154,9 +154,9 @@ func integrationActivation(name, token, file, dir string) string {
 		// The first line turns history off; the shell records it before it
 		// runs. The last entry is deleted only when it is that line, so a shell
 		// that never recorded it (HISTCONTROL=ignorespace) keeps its history.
-		prune := `_motty_hist=$(HISTTIMEFORMAT= history 1); case $_motty_hist in *"_motty_hist_on="*) history -d "$(printf '%s\n' "$_motty_hist" | awk '{print $1}')" 2>/dev/null ;; esac; set -o history; unset _motty_hist`
-		return " " + tag + "_motty_hist_on=; if [[ -o history ]]; then _motty_hist_on=1; set +o history; fi\n" +
-			install + "; if [[ -n ${_motty_hist_on-} ]]; then " + prune + "; fi; unset _motty_hist_on; " + ready + "\n"
+		prune := `_soppty_hist=$(HISTTIMEFORMAT= history 1); case $_soppty_hist in *"_soppty_hist_on="*) history -d "$(printf '%s\n' "$_soppty_hist" | awk '{print $1}')" 2>/dev/null ;; esac; set -o history; unset _soppty_hist`
+		return " " + tag + "_soppty_hist_on=; if [[ -o history ]]; then _soppty_hist_on=1; set +o history; fi\n" +
+			install + "; if [[ -n ${_soppty_hist_on-} ]]; then " + prune + "; fi; unset _soppty_hist_on; " + ready + "\n"
 	case "zsh":
 		// The leading space lets a shell with HIST_IGNORE_SPACE keep the one
 		// line it records out of its history; Zsh offers no entry deletion.
@@ -232,62 +232,62 @@ func validIntegrationToken(token string) bool {
 // that sources the user's own files and then reports through report.
 func startScript(name, report, suffix string, forceTrap bool) string {
 	script := `if [ -n "${2-}" ]; then cd -- "$2" 2>/dev/null; fi
-_motty_umask=$(umask)
+_soppty_umask=$(umask)
 umask 077
-_motty_dir=$(mktemp -d "${TMPDIR:-/tmp}/motty-shell.XXXXXXXX") || { umask "$_motty_umask"; exec "$1" -l; }
+_soppty_dir=$(mktemp -d "${TMPDIR:-/tmp}/soppty-shell.XXXXXXXX") || { umask "$_soppty_umask"; exec "$1" -l; }
 # command: this shell inherits the user's exported rm function, if any.
-trap 'command rm -rf -- "$_motty_dir"' 0
+trap 'command rm -rf -- "$_soppty_dir"' 0
 trap 'exit 129' HUP
 trap 'exit 143' TERM
 `
 	if name == "bash" {
-		script += "cat > \"$_motty_dir/bashrc\" <<'MOTTY_BASH'\n" + bashIntegration(report, forceTrap) + "\nMOTTY_BASH\n" +
-			`umask "$_motty_umask"
-MOTTY_SHELL_DIR=$_motty_dir "$1" --rcfile "$_motty_dir/bashrc" -i
+		script += "cat > \"$_soppty_dir/bashrc\" <<'SOPPTY_BASH'\n" + bashIntegration(report, forceTrap) + "\nSOPPTY_BASH\n" +
+			`umask "$_soppty_umask"
+SOPPTY_SHELL_DIR=$_soppty_dir "$1" --rcfile "$_soppty_dir/bashrc" -i
 `
 	} else {
-		script += `cat > "$_motty_dir/.zshenv" <<'MOTTY_ENV'
-_motty_runtime=$ZDOTDIR
-_motty_user_zdotdir=$MOTTY_USER_ZDOTDIR
-_motty_user_zdotdir_set=$MOTTY_USER_ZDOTDIR_SET
-unset MOTTY_USER_ZDOTDIR MOTTY_USER_ZDOTDIR_SET
-ZDOTDIR=$_motty_user_zdotdir
+		script += `cat > "$_soppty_dir/.zshenv" <<'SOPPTY_ENV'
+_soppty_runtime=$ZDOTDIR
+_soppty_user_zdotdir=$SOPPTY_USER_ZDOTDIR
+_soppty_user_zdotdir_set=$SOPPTY_USER_ZDOTDIR_SET
+unset SOPPTY_USER_ZDOTDIR SOPPTY_USER_ZDOTDIR_SET
+ZDOTDIR=$_soppty_user_zdotdir
 [[ -r "$ZDOTDIR/.zshenv" ]] && source "$ZDOTDIR/.zshenv"
-_motty_user_zdotdir=${ZDOTDIR-$HOME}
-ZDOTDIR=$_motty_runtime
-MOTTY_ENV
-for _motty_file in .zprofile .zshrc .zlogin; do
-cat > "$_motty_dir/$_motty_file" <<'MOTTY_START'
-ZDOTDIR=$_motty_user_zdotdir
+_soppty_user_zdotdir=${ZDOTDIR-$HOME}
+ZDOTDIR=$_soppty_runtime
+SOPPTY_ENV
+for _soppty_file in .zprofile .zshrc .zlogin; do
+cat > "$_soppty_dir/$_soppty_file" <<'SOPPTY_START'
+ZDOTDIR=$_soppty_user_zdotdir
 # /etc/zshrc can derive HISTFILE from the private ZDOTDIR. Repair that default
 # before the user's startup files choose their own history path.
-if [[ ${HISTFILE-} == "$_motty_runtime/.zsh_history" ]]; then
+if [[ ${HISTFILE-} == "$_soppty_runtime/.zsh_history" ]]; then
     HISTFILE=$ZDOTDIR/.zsh_history
 fi
-MOTTY_START
-printf '[[ -r "$ZDOTDIR/%s" ]] && source "$ZDOTDIR/%s"\n' "$_motty_file" "$_motty_file" >> "$_motty_dir/$_motty_file"
-if [ "$_motty_file" != .zlogin ]; then
-cat >> "$_motty_dir/$_motty_file" <<'MOTTY_NEXT'
-_motty_user_zdotdir=${ZDOTDIR-$HOME}
-ZDOTDIR=$_motty_runtime
-MOTTY_NEXT
+SOPPTY_START
+printf '[[ -r "$ZDOTDIR/%s" ]] && source "$ZDOTDIR/%s"\n' "$_soppty_file" "$_soppty_file" >> "$_soppty_dir/$_soppty_file"
+if [ "$_soppty_file" != .zlogin ]; then
+cat >> "$_soppty_dir/$_soppty_file" <<'SOPPTY_NEXT'
+_soppty_user_zdotdir=${ZDOTDIR-$HOME}
+ZDOTDIR=$_soppty_runtime
+SOPPTY_NEXT
 fi
 done
-cat >> "$_motty_dir/.zlogin" <<'MOTTY_ZSH'
+cat >> "$_soppty_dir/.zlogin" <<'SOPPTY_ZSH'
 ` + zshIntegration(report) + `
 ` + firstPromptSPOffZsh + `
-if [[ -z $_motty_user_zdotdir_set && $ZDOTDIR == $HOME ]]; then unset ZDOTDIR; fi
+if [[ -z $_soppty_user_zdotdir_set && $ZDOTDIR == $HOME ]]; then unset ZDOTDIR; fi
 # command: the user's .zshrc may define an rm alias or function.
-command rm -rf -- "$_motty_runtime"
-unset _motty_runtime _motty_user_zdotdir _motty_user_zdotdir_set
-MOTTY_ZSH
-umask "$_motty_umask"
-MOTTY_USER_ZDOTDIR=${ZDOTDIR-$HOME} MOTTY_USER_ZDOTDIR_SET=${ZDOTDIR+x} ZDOTDIR=$_motty_dir "$1" -l
+command rm -rf -- "$_soppty_runtime"
+unset _soppty_runtime _soppty_user_zdotdir _soppty_user_zdotdir_set
+SOPPTY_ZSH
+umask "$_soppty_umask"
+SOPPTY_USER_ZDOTDIR=${ZDOTDIR-$HOME} SOPPTY_USER_ZDOTDIR_SET=${ZDOTDIR+x} ZDOTDIR=$_soppty_dir "$1" -l
 `
 	}
-	script += "_motty_status=$?\nexit \"$_motty_status\"\n"
-	script = strings.ReplaceAll(script, "__MOTTY_INPUT_TOKEN__", strings.TrimPrefix(suffix, integrationSuffix))
-	return strings.ReplaceAll(script, "__MOTTY_SUFFIX__", suffix)
+	script += "_soppty_status=$?\nexit \"$_soppty_status\"\n"
+	script = strings.ReplaceAll(script, "__SOPPTY_INPUT_TOKEN__", strings.TrimPrefix(suffix, integrationSuffix))
+	return strings.ReplaceAll(script, "__SOPPTY_SUFFIX__", suffix)
 }
 
 // WSLIntegrationScript is the sh program a WSL distribution runs to start its
@@ -303,27 +303,27 @@ func WSLIntegrationScript(token, startDirectory string) string {
 		return ""
 	}
 	suffix := integrationSuffix + token
-	return `_motty_cd=${` + startDirectory + `-}
+	return `_soppty_cd=${` + startDirectory + `-}
 unset ` + startDirectory + `
-if [ -n "$_motty_cd" ]; then
-    case $_motty_cd in
+if [ -n "$_soppty_cd" ]; then
+    case $_soppty_cd in
         /*) ;;
-        *) _motty_cd=$(wslpath -u "$_motty_cd" 2>/dev/null) ;;
+        *) _soppty_cd=$(wslpath -u "$_soppty_cd" 2>/dev/null) ;;
     esac
-    if [ -n "$_motty_cd" ]; then cd -- "$_motty_cd" 2>/dev/null; fi
+    if [ -n "$_soppty_cd" ]; then cd -- "$_soppty_cd" 2>/dev/null; fi
 fi
-unset _motty_cd
-_motty_shell=$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f7)
-[ -x "$_motty_shell" ] || _motty_shell=${SHELL-}
-[ -x "$_motty_shell" ] || _motty_shell=/bin/sh
-set -- "$_motty_shell"
-case ${_motty_shell##*/} in
+unset _soppty_cd
+_soppty_shell=$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f7)
+[ -x "$_soppty_shell" ] || _soppty_shell=${SHELL-}
+[ -x "$_soppty_shell" ] || _soppty_shell=/bin/sh
+set -- "$_soppty_shell"
+case ${_soppty_shell##*/} in
 bash)
 ` + startScript("bash", wslReportFunction, suffix, false) + `;;
 zsh)
 ` + startScript("zsh", wslReportFunction, suffix, false) + `;;
 *)
-    exec "$_motty_shell" -l
+    exec "$_soppty_shell" -l
     ;;
 esac
 `
@@ -346,49 +346,49 @@ func validVariableName(name string) bool {
 // process, so it runs only when the folder has changed. A path with a control
 // character is not reported at all: it could end the report early and have the
 // rest read as terminal output.
-const wslReportFunction = `__motty_report() {
-    local _motty_status=$?
-    __motty_input_report
-    if [[ $PWD != "${_motty_wsl_pwd-}" ]]; then
-        _motty_wsl_pwd=$PWD
-        _motty_wsl_dir=$(wslpath -w "$PWD" 2>/dev/null)
-        case $_motty_wsl_dir in
-            *[[:cntrl:]]*) _motty_wsl_dir= ;;
+const wslReportFunction = `__soppty_report() {
+    local _soppty_status=$?
+    __soppty_input_report
+    if [[ $PWD != "${_soppty_wsl_pwd-}" ]]; then
+        _soppty_wsl_pwd=$PWD
+        _soppty_wsl_dir=$(wslpath -w "$PWD" 2>/dev/null)
+        case $_soppty_wsl_dir in
+            *[[:cntrl:]]*) _soppty_wsl_dir= ;;
         esac
     fi
-    if [[ ${_motty_wsl_home_source-} != "$HOME" ]]; then
-        _motty_wsl_home_source=$HOME
-        _motty_wsl_home=$(wslpath -w "$HOME" 2>/dev/null)
+    if [[ ${_soppty_wsl_home_source-} != "$HOME" ]]; then
+        _soppty_wsl_home_source=$HOME
+        _soppty_wsl_home=$(wslpath -w "$HOME" 2>/dev/null)
     fi
-    printf '\033]133;A__MOTTY_SUFFIX__\007'
-    __motty_home_report "${_motty_wsl_home-}"
-    if [[ -n ${_motty_wsl_dir-} ]]; then
-        printf '\033]9;9;%s\007' "$_motty_wsl_dir"
+    printf '\033]133;A__SOPPTY_SUFFIX__\007'
+    __soppty_home_report "${_soppty_wsl_home-}"
+    if [[ -n ${_soppty_wsl_dir-} ]]; then
+        printf '\033]9;9;%s\007' "$_soppty_wsl_dir"
     fi
     case $PS1 in
-        *"$_motty_prompt_marker") ;;
-        *) PS1=$PS1$_motty_prompt_marker ;;
+        *"$_soppty_prompt_marker") ;;
+        *) PS1=$PS1$_soppty_prompt_marker ;;
     esac
-    return "$_motty_status"
+    return "$_soppty_status"
 }`
 
 // Share the byte encoder between cwd and token-bound home metadata, including
 // Windows paths produced by wslpath. Neither value is evaluated as shell code.
-const homeReportFunction = `__motty_encode_path() {
-    local LC_ALL=C _motty_char _motty_hex _motty_i
-    for ((_motty_i=0; _motty_i<${#1}; _motty_i++)); do
-        _motty_char=${1:_motty_i:1}
-        case $_motty_char in
-            [a-zA-Z0-9/._~-]) _motty_path=$_motty_path$_motty_char ;;
-            *) printf -v _motty_hex '%%%02X' "'$_motty_char"; _motty_path=$_motty_path%${_motty_hex: -2} ;;
+const homeReportFunction = `__soppty_encode_path() {
+    local LC_ALL=C _soppty_char _soppty_hex _soppty_i
+    for ((_soppty_i=0; _soppty_i<${#1}; _soppty_i++)); do
+        _soppty_char=${1:_soppty_i:1}
+        case $_soppty_char in
+            [a-zA-Z0-9/._~-]) _soppty_path=$_soppty_path$_soppty_char ;;
+            *) printf -v _soppty_hex '%%%02X' "'$_soppty_char"; _soppty_path=$_soppty_path%${_soppty_hex: -2} ;;
         esac
     done
 }
-__motty_home_report() {
-    [[ -n '__MOTTY_INPUT_TOKEN__' ]] || return 0
-    local _motty_path=
-    __motty_encode_path "$1"
-    printf '\033]777;motty-home;__MOTTY_INPUT_TOKEN__;%s\007' "$_motty_path"
+__soppty_home_report() {
+    [[ -n '__SOPPTY_INPUT_TOKEN__' ]] || return 0
+    local _soppty_path=
+    __soppty_encode_path "$1"
+    printf '\033]777;soppty-home;__SOPPTY_INPUT_TOKEN__;%s\007' "$_soppty_path"
 }
 `
 
@@ -422,40 +422,40 @@ __motty_home_report() {
 // spaces wrap and the redrawn prompt lands on the next row, leaving the old
 // one behind. The option is put back before the prompt after it.
 const (
-	firstPromptEraseBash = `_motty_first_prompt_erase='\[\e]7777;motty-first-prompt\a\r\e[2K\]'; _motty_first_prompt=1`
-	firstPromptEraseZsh  = `_motty_first_prompt_erase=$'%{\e]7777;motty-first-prompt\a\r\033[2K%}'; _motty_first_prompt=1; ` + firstPromptSPOffZsh
+	firstPromptEraseBash = `_soppty_first_prompt_erase='\[\e]7777;soppty-first-prompt\a\r\e[2K\]'; _soppty_first_prompt=1`
+	firstPromptEraseZsh  = `_soppty_first_prompt_erase=$'%{\e]7777;soppty-first-prompt\a\r\033[2K%}'; _soppty_first_prompt=1; ` + firstPromptSPOffZsh
 )
 
 // firstPromptSPOffZsh keeps PROMPT_SP off for the next prompt only; the
-// __motty_prompt_sp precmd hook puts the user's setting back after it. A shell
+// __soppty_prompt_sp precmd hook puts the user's setting back after it. A shell
 // the integration starts itself prints that prompt on a fresh line, so the mark
 // has nothing to protect, and it is not safe to print: it is a row of spaces
 // sized by the width the shell started with, and a terminal that is narrower by
 // the time they arrive (the pane is still being laid out) wraps them and leaves
 // a stray reverse-video % above the prompt.
-const firstPromptSPOffZsh = `_motty_prompt_sp_was=; [[ -o prompt_sp ]] && _motty_prompt_sp_was=1; unsetopt prompt_sp; _motty_prompt_sp_hold=1`
+const firstPromptSPOffZsh = `_soppty_prompt_sp_was=; [[ -o prompt_sp ]] && _soppty_prompt_sp_was=1; unsetopt prompt_sp; _soppty_prompt_sp_hold=1`
 
 // Encode bytes, not characters: file URI reserved characters and non-ASCII
 // paths must round-trip through the terminal parser without shell evaluation.
-const directoryReportFunction = `__motty_report() {
-    local _motty_status=$?
-    __motty_input_report
-    local _motty_path=
-    __motty_encode_path "$PWD"
-    printf '\033]133;A__MOTTY_SUFFIX__\007'
-    __motty_home_report "$HOME"
-    printf '\033]7;file://%s%s\007' "${HOSTNAME:-${HOST:-}}" "$_motty_path"
-    if [[ -n ${_motty_first_prompt-} ]]; then
-        PS1=$_motty_first_prompt_erase$PS1
-        unset _motty_first_prompt
-    elif [[ -n ${_motty_first_prompt_erase-} ]]; then
-        PS1=${PS1/"$_motty_first_prompt_erase"/}
+const directoryReportFunction = `__soppty_report() {
+    local _soppty_status=$?
+    __soppty_input_report
+    local _soppty_path=
+    __soppty_encode_path "$PWD"
+    printf '\033]133;A__SOPPTY_SUFFIX__\007'
+    __soppty_home_report "$HOME"
+    printf '\033]7;file://%s%s\007' "${HOSTNAME:-${HOST:-}}" "$_soppty_path"
+    if [[ -n ${_soppty_first_prompt-} ]]; then
+        PS1=$_soppty_first_prompt_erase$PS1
+        unset _soppty_first_prompt
+    elif [[ -n ${_soppty_first_prompt_erase-} ]]; then
+        PS1=${PS1/"$_soppty_first_prompt_erase"/}
     fi
     case $PS1 in
-        *"$_motty_prompt_marker") ;;
-        *) PS1=$PS1$_motty_prompt_marker ;;
+        *"$_soppty_prompt_marker") ;;
+        *) PS1=$PS1$_soppty_prompt_marker ;;
     esac
-    return "$_motty_status"
+    return "$_soppty_status"
 }`
 
 func bashIntegration(report string, forceTrap bool) string {
@@ -471,67 +471,67 @@ func bashHooks(report string, forceTrap bool) string {
 	if forceTrap {
 		force = "1"
 	}
-	return inputEnvironmentFunction + homeReportFunction + commandFinishedFunction + report + strings.ReplaceAll(bashIntegrationTail, "__MOTTY_FORCE__", force)
+	return inputEnvironmentFunction + homeReportFunction + commandFinishedFunction + report + strings.ReplaceAll(bashIntegrationTail, "__SOPPTY_FORCE__", force)
 }
 
-const bashIntegrationHead = `_motty_runtime=$MOTTY_SHELL_DIR
-unset MOTTY_SHELL_DIR
+const bashIntegrationHead = `_soppty_runtime=$SOPPTY_SHELL_DIR
+unset SOPPTY_SHELL_DIR
 # A login shell reads /etc/profile and the first of these login profiles, and
 # ~/.bashrc only when that profile sources it. Sourcing ~/.bashrc here as well
 # would run the user's interactive startup twice.
 [[ -r /etc/profile ]] && source /etc/profile
-for _motty_profile in "$HOME/.bash_profile" "$HOME/.bash_login" "$HOME/.profile"; do
-    if [[ -r $_motty_profile ]]; then source "$_motty_profile"; break; fi
+for _soppty_profile in "$HOME/.bash_profile" "$HOME/.bash_login" "$HOME/.profile"; do
+    if [[ -r $_soppty_profile ]]; then source "$_soppty_profile"; break; fi
 done
 `
 
 // Run before user prompt hooks, which may replace the command's exit status.
 // Return that status unchanged so the user's first hook still sees it.
-const commandFinishedFunction = `__motty_command_finished() {
-    local _motty_status=$?
-    printf '\033]133;D;%s__MOTTY_SUFFIX__\007' "$_motty_status"
-    return "$_motty_status"
+const commandFinishedFunction = `__soppty_command_finished() {
+    local _soppty_status=$?
+    printf '\033]133;D;%s__SOPPTY_SUFFIX__\007' "$_soppty_status"
+    return "$_soppty_status"
 }
 `
 
 const bashIntegrationTail = `
-_motty_prompt_marker='\[\e]133;B__MOTTY_SUFFIX__\a\]'
+_soppty_prompt_marker='\[\e]133;B__SOPPTY_SUFFIX__\a\]'
 # An exported PROMPT_COMMAND survives su/sudo into a shell that has none of
 # these functions. Gate each injected entry on a non-exported flag so an
 # inherited value expands to nothing there (no "command not found", $? and the
 # user's own entries untouched) while this shell expands it to the real hook.
-_motty_active=1
+_soppty_active=1
 # set -a (allexport) exports every assignment, including this flag; with it
 # exported, su's shell would inherit the gate switched on and the wrapped
 # entries would run again. Keep it local whatever the profile asked for.
-export -n _motty_active
+export -n _soppty_active
 # A site audit hook can make PROMPT_COMMAND readonly, and assigning to it then
 # fails whatever the profile asked for. The reports move into PS1's own command
 # substitution, which Bash expands for every prompt: it runs in a subshell, so it
 # can print the reports but keep no state between prompts. Command-start reports
 # need that state on Bash before 4.4, so only the prompt and folder are reported
 # there; PS0 still reports command starts where it exists.
-_motty_pc_flags=$(declare -p PROMPT_COMMAND 2>/dev/null)
-_motty_pc_flags=${_motty_pc_flags#declare -}
-_motty_pc_flags=${_motty_pc_flags%% *}
-_motty_ps1_flags=$(declare -p PS1 2>/dev/null)
-_motty_ps1_flags=${_motty_ps1_flags#declare -}
-_motty_ps1_flags=${_motty_ps1_flags%% *}
-if [[ $_motty_pc_flags == *r* ]]; then
-    if [[ $_motty_ps1_flags != *r* ]]; then
+_soppty_pc_flags=$(declare -p PROMPT_COMMAND 2>/dev/null)
+_soppty_pc_flags=${_soppty_pc_flags#declare -}
+_soppty_pc_flags=${_soppty_pc_flags%% *}
+_soppty_ps1_flags=$(declare -p PS1 2>/dev/null)
+_soppty_ps1_flags=${_soppty_ps1_flags#declare -}
+_soppty_ps1_flags=${_soppty_ps1_flags%% *}
+if [[ $_soppty_pc_flags == *r* ]]; then
+    if [[ $_soppty_ps1_flags != *r* ]]; then
         shopt -s promptvars
-        PS1='\[$(__motty_command_finished; __motty_report)\]'$PS1$_motty_prompt_marker
+        PS1='\[$(__soppty_command_finished; __soppty_report)\]'$PS1$_soppty_prompt_marker
     fi
 else
     case $(declare -p PROMPT_COMMAND 2>/dev/null) in
-        'declare -a '*) PROMPT_COMMAND=('${_motty_active:+__motty_command_finished}' "${PROMPT_COMMAND[@]}" '${_motty_active:+__motty_report}') ;;
-        *) PROMPT_COMMAND='${_motty_active:+__motty_command_finished}'$'\n'${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}'${_motty_active:+__motty_report}' ;;
+        'declare -a '*) PROMPT_COMMAND=('${_soppty_active:+__soppty_command_finished}' "${PROMPT_COMMAND[@]}" '${_soppty_active:+__soppty_report}') ;;
+        *) PROMPT_COMMAND='${_soppty_active:+__soppty_command_finished}'$'\n'${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}'${_soppty_active:+__soppty_report}' ;;
     esac
 fi
-if (( __MOTTY_FORCE__ == 0 && (BASH_VERSINFO[0] > 4 || (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] >= 4)) )); then
-    PS0=$'\e]133;C__MOTTY_SUFFIX__\a'${PS0-}
-    printf '\033]133;C__MOTTY_SUFFIX__\007'
-elif [[ $_motty_pc_flags != *r* ]]; then
+if (( __SOPPTY_FORCE__ == 0 && (BASH_VERSINFO[0] > 4 || (BASH_VERSINFO[0] == 4 && BASH_VERSINFO[1] >= 4)) )); then
+    PS0=$'\e]133;C__SOPPTY_SUFFIX__\a'${PS0-}
+    printf '\033]133;C__SOPPTY_SUFFIX__\007'
+elif [[ $_soppty_pc_flags != *r* ]]; then
     # No PS0 before Bash 4.4: report the start of a command line from a DEBUG
     # trap, which runs before every simple command. PROMPT_COMMAND ends by
     # arming it, and the first command after that reports once and disarms.
@@ -541,70 +541,70 @@ elif [[ $_motty_pc_flags != *r* ]]; then
     case $(declare -p PROMPT_COMMAND 2>/dev/null) in
         'declare -a '*) ;;
         *)
-            __motty_disarm() { local _motty_status=$?; _motty_armed=0; return "$_motty_status"; }
-            __motty_arm() { _motty_armed=1; }
-            __motty_debug() {
-                [[ ${_motty_armed-} == 1 && $BASH_COMMAND != *__motty_disarm* && -z ${COMP_POINT-} ]] || return 0
-                _motty_armed=0
-                printf '\033]133;C__MOTTY_SUFFIX__\007'
+            __soppty_disarm() { local _soppty_status=$?; _soppty_armed=0; return "$_soppty_status"; }
+            __soppty_arm() { _soppty_armed=1; }
+            __soppty_debug() {
+                [[ ${_soppty_armed-} == 1 && $BASH_COMMAND != *__soppty_disarm* && -z ${COMP_POINT-} ]] || return 0
+                _soppty_armed=0
+                printf '\033]133;C__SOPPTY_SUFFIX__\007'
             }
-            _motty_armed=0
-            PROMPT_COMMAND='${_motty_active:+__motty_disarm}'$'\n'${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}'${_motty_active:+__motty_arm}'
+            _soppty_armed=0
+            PROMPT_COMMAND='${_soppty_active:+__soppty_disarm}'$'\n'${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}'${_soppty_active:+__soppty_arm}'
             # Keep the user's own DEBUG trap and run it first, so that it sees
             # the same $?, $_ and BASH_COMMAND as without us. trap -p is read
             # through a file because a command substitution is a subshell.
-            trap -p DEBUG > "$_motty_runtime/debug-trap"
-            _motty_trap=$(<"$_motty_runtime/debug-trap")
-            __motty_unquote() { eval "set -- ${1#trap -- }"; _motty_trap=$1; }
-            if [[ -n $_motty_trap ]]; then
-                __motty_unquote "$_motty_trap"
-                trap -- "$_motty_trap"$'\n''__motty_debug' DEBUG
+            trap -p DEBUG > "$_soppty_runtime/debug-trap"
+            _soppty_trap=$(<"$_soppty_runtime/debug-trap")
+            __soppty_unquote() { eval "set -- ${1#trap -- }"; _soppty_trap=$1; }
+            if [[ -n $_soppty_trap ]]; then
+                __soppty_unquote "$_soppty_trap"
+                trap -- "$_soppty_trap"$'\n''__soppty_debug' DEBUG
             else
-                trap -- '__motty_debug' DEBUG
+                trap -- '__soppty_debug' DEBUG
             fi
-            unset -f __motty_unquote
-            unset _motty_trap
-            printf '\033]133;C__MOTTY_SUFFIX__\007'
+            unset -f __soppty_unquote
+            unset _soppty_trap
+            printf '\033]133;C__SOPPTY_SUFFIX__\007'
             ;;
     esac
 fi
 # command: the user's startup files may define an rm alias or function.
-command rm -rf -- "$_motty_runtime"
-unset _motty_runtime _motty_profile _motty_pc_flags _motty_ps1_flags`
+command rm -rf -- "$_soppty_runtime"
+unset _soppty_runtime _soppty_profile _soppty_pc_flags _soppty_ps1_flags`
 
 func zshIntegration(report string) string {
 	return inputEnvironmentFunction + homeReportFunction + commandFinishedFunction + report + zshIntegrationTail
 }
 
 const zshIntegrationTail = `
-_motty_prompt_marker=$'%{\e]133;B__MOTTY_SUFFIX__\a%}'
+_soppty_prompt_marker=$'%{\e]133;B__SOPPTY_SUFFIX__\a%}'
 typeset -ga precmd_functions
 if (( $+functions[precmd] )); then
     # Copy the hook with its function flags, under a name the wrapper can call:
     # assigning the body alone loses flags and changes the $0 a hook sees.
-    functions -c precmd __motty_user_precmd
-    precmd() { __motty_command_finished; __motty_user_precmd; }
+    functions -c precmd __soppty_user_precmd
+    precmd() { __soppty_command_finished; __soppty_user_precmd; }
 else
-    precmd() { __motty_command_finished; return 0; }
+    precmd() { __soppty_command_finished; return 0; }
 fi
-precmd_functions+=(__motty_report)
+precmd_functions+=(__soppty_report)
 # The injection hides the activation line, so the first prompt is drawn with
 # the cursor still after the first one. PROMPT_SP would mark that partial line
 # with a full row of spaces, which wraps from there and leaves the old prompt
 # on its own row, so it stays off for that one prompt and the user's setting
 # comes back before the prompt after it.
-__motty_prompt_sp() {
-    if [[ -n ${_motty_prompt_sp_hold-} ]]; then
-        unset _motty_prompt_sp_hold
-        _motty_prompt_sp_restore=1
-    elif [[ -n ${_motty_prompt_sp_restore-} ]]; then
-        unset _motty_prompt_sp_restore
-        [[ -n ${_motty_prompt_sp_was-} ]] && setopt PROMPT_SP
-        unset _motty_prompt_sp_was
+__soppty_prompt_sp() {
+    if [[ -n ${_soppty_prompt_sp_hold-} ]]; then
+        unset _soppty_prompt_sp_hold
+        _soppty_prompt_sp_restore=1
+    elif [[ -n ${_soppty_prompt_sp_restore-} ]]; then
+        unset _soppty_prompt_sp_restore
+        [[ -n ${_soppty_prompt_sp_was-} ]] && setopt PROMPT_SP
+        unset _soppty_prompt_sp_was
     fi
 }
-precmd_functions+=(__motty_prompt_sp)
-__motty_command_start() { printf '\033]133;C__MOTTY_SUFFIX__\007'; }
+precmd_functions+=(__soppty_prompt_sp)
+__soppty_command_start() { printf '\033]133;C__SOPPTY_SUFFIX__\007'; }
 typeset -ga preexec_functions
-preexec_functions=(__motty_command_start "${preexec_functions[@]}")
-__motty_command_start`
+preexec_functions=(__soppty_command_start "${preexec_functions[@]}")
+__soppty_command_start`

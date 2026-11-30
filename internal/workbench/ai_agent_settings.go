@@ -13,15 +13,15 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/store"
-	"motty/internal/i18n"
 )
 
-// The settings of the MCP server that works without the window (`motty
+// The settings of the MCP server that works without the window (`soppty
 // mcp-serve`, see agent_mcp.go): what agents may do, which hosts they have, the
 // client configuration that starts it, and what they did.
 
@@ -149,7 +149,7 @@ func (state *State) applyAIAgentMode(mode gate.Mode) {
 func (state *State) agentExecutable() string {
 	path, err := state.options.Executable()
 	if err != nil {
-		return "motty"
+		return "soppty"
 	}
 	if resolved, err := filepath.EvalSymlinks(path); err == nil {
 		path = resolved
@@ -269,7 +269,7 @@ func (state *State) aiAgentPreview() string {
 	if cfg.agentPreviewConfig == "" || cfg.agentPreviewClient != cfg.agentClient {
 		program := cfg.agentProgram
 		if program == "" {
-			program = "motty"
+			program = "soppty"
 		}
 		cfg.agentPreviewClient = cfg.agentClient
 		cfg.agentPreviewConfig = aiAgentConfigForDataDir(cfg.agentClient, program, cfg.agentDataDir)
@@ -310,7 +310,7 @@ func (state *State) aiCopyText(target gfx.ID, value string) {
 	cfg.copied = aiCopyDone
 }
 
-// aiAgentConfig is what a client needs to start `motty mcp-serve` itself: the
+// aiAgentConfig is what a client needs to start `soppty mcp-serve` itself: the
 // program and its one argument. There is no address and no token. The forms
 // follow each client's own way of naming a program to start; clients whose
 // stdio form is not documented get the common mcpServers entry.
@@ -319,7 +319,7 @@ func aiAgentConfig(client aiMCPClient, executable string) string {
 }
 
 func aiAgentConfigForDataDir(client aiMCPClient, executable, dataDir string) string {
-	const name = "motty-hosts"
+	const name = "soppty-hosts"
 	args := []string{"mcp-serve"}
 	if dataDir != "" {
 		args = append(args, "--data-dir", dataDir)

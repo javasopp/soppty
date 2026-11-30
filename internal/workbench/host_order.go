@@ -5,11 +5,11 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text/collation"
 	"github.com/vivaui/viva/ui"
 	textlanguage "golang.org/x/text/language"
-	"motty/internal/i18n"
 )
 
 type hostOrderMode uint8

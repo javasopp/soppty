@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sftpclient"
 )
 
 func TestTransferConflictPromptIsFiniteAndScopedToItsConnection(t *testing.T) {

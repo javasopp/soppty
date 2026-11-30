@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/sshconn"
 )
 
 func TestSFTPReconnectHeadlessRestoresBrowsedPath(t *testing.T) {
@@ -47,7 +47,7 @@ func TestSFTPReconnectHeadlessRestoresBrowsedPath(t *testing.T) {
 	if err := preview.Rest(); err != nil {
 		t.Fatal(err)
 	}
-	if output := os.Getenv("MOTTY_SFTP_RECONNECT_EVIDENCE"); output != "" {
+	if output := os.Getenv("SOPPTY_SFTP_RECONNECT_EVIDENCE"); output != "" {
 		if err := preview.Screenshot(filepath.Join(output, "847-reconnected.png")); err != nil {
 			t.Fatal(err)
 		}

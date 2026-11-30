@@ -3,7 +3,7 @@ package workbench
 import (
 	"testing"
 
-	layoutcore "motty/internal/workspace"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 func TestSessionNamesMatchTabsAndMentions(t *testing.T) {

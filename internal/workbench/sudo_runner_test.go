@@ -7,8 +7,8 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
 )
 
 type sudoRunnerTestConn struct {

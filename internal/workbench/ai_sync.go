@@ -3,7 +3,7 @@ package workbench
 import (
 	"encoding/json"
 
-	"motty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/store"
 )
 
 // The assistant's providers are shared between computers like the hosts are: the

@@ -1,6 +1,6 @@
 # Qoder CLI Provider Preset
 
-Issue: https://github.com/t8y2/motty/issues/773
+Issue: https://github.com/javasopp/soppty/issues/773
 Captured: 2026-11-15.
 
 These PNGs render the real AI settings page through the Viva headless build
@@ -16,7 +16,7 @@ model requests were not used.
 Regenerate from the repository root with a headless build and the line protocol:
 
 ```sh
-go build -tags vivahead,dev -o /tmp/motty-head ./cmd/motty
+go build -tags vivahead,dev -o /tmp/soppty-head ./cmd/soppty
 cat > /tmp/qoder-shot.txt <<'EOF'
 # lang: zh-CN
 click "设置"
@@ -32,7 +32,7 @@ click "Qoder CLI"
 wait 400
 shot artifacts/headless/773-qoder-form.png
 EOF
-MOTTY_HEAD=/tmp/motty-head python3 tools/headless_drive.py /tmp/motty-home /tmp/qoder-shot.txt
+SOPPTY_HEAD=/tmp/soppty-head python3 tools/headless_drive.py /tmp/soppty-home /tmp/qoder-shot.txt
 ```
 
 The fixture `qoder` executable was placed on `PATH` for the automatic lookup.

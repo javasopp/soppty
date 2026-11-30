@@ -4,11 +4,11 @@ import (
 	"errors"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/i18n"
-	"motty/internal/term"
 )
 
 func TestTerminalLinkUsesConfiguredExternalOpenerAndReportsFailure(t *testing.T) {

@@ -20,7 +20,7 @@ type probeFixture struct {
 }
 
 func TestProbeCLIHelper(t *testing.T) {
-	raw := os.Getenv("MOTTY_TEST_PROBE")
+	raw := os.Getenv("SOPPTY_TEST_PROBE")
 	if raw == "" {
 		return
 	}
@@ -79,7 +79,7 @@ func probeCommand(t *testing.T, fixture probeFixture) command {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return command{program: exe, args: []string{"-test.run=^TestProbeCLIHelper$", "--"}, env: []string{"MOTTY_TEST_PROBE=" + string(raw)}, dir: t.TempDir()}
+	return command{program: exe, args: []string{"-test.run=^TestProbeCLIHelper$", "--"}, env: []string{"SOPPTY_TEST_PROBE=" + string(raw)}, dir: t.TempDir()}
 }
 
 func probeFixtureError(t *testing.T, kind string, fixture probeFixture) error {
@@ -164,10 +164,10 @@ func TestProbeStillRequiresOpenCodeAppliedPermission(t *testing.T) {
 	}
 }
 
-const openCodeV2AgentRules = `[{"id":"motty_probe","permissions":[` +
+const openCodeV2AgentRules = `[{"id":"soppty_probe","permissions":[` +
 	`{"action":"*","resource":"*","effect":"allow"},` +
 	`{"action":"*","resource":"*","effect":"deny"},` +
-	`{"action":"motty_probe_allow","resource":"*","effect":"allow"}]}]`
+	`{"action":"soppty_probe_allow","resource":"*","effect":"allow"}]}]`
 
 func openCodeV2Fixture(agents string) probeFixture {
 	return probeFixture{
@@ -223,13 +223,13 @@ func TestProbeRejectsOpenCodeV2WithoutAppliedPermissions(t *testing.T) {
 	for _, tc := range []struct {
 		name, agents, want string
 	}{
-		{"missing agent", `[]`, "agent=motty_probe"},
-		{"builtin allowed", `[{"id":"motty_probe","permissions":[` +
+		{"missing agent", `[]`, "agent=soppty_probe"},
+		{"builtin allowed", `[{"id":"soppty_probe","permissions":[` +
 			`{"action":"*","resource":"*","effect":"deny"},` +
 			`{"action":"read","resource":"*","effect":"allow"},` +
-			`{"action":"motty_probe_allow","resource":"*","effect":"allow"}]}]`, "read=deny"},
-		{"allow rule not applied", `[{"id":"motty_probe","permissions":[` +
-			`{"action":"*","resource":"*","effect":"deny"}]}]`, "motty_probe_allow=allow"},
+			`{"action":"soppty_probe_allow","resource":"*","effect":"allow"}]}]`, "read=deny"},
+		{"allow rule not applied", `[{"id":"soppty_probe","permissions":[` +
+			`{"action":"*","resource":"*","effect":"deny"}]}]`, "soppty_probe_allow=allow"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			err := probeFixtureError(t, "opencode-cli", openCodeV2Fixture(tc.agents))
@@ -279,14 +279,14 @@ func TestOpenCodePermissionRulesUseLastMatch(t *testing.T) {
 	rules := []openCodePermissionRule{
 		{Action: "*", Resource: "*", Effect: "allow"},
 		{Action: "*", Resource: "*", Effect: "deny"},
-		{Action: "motty_*", Resource: "*", Effect: "allow"},
-		{Action: "motty_secret", Resource: "*", Effect: "deny"},
+		{Action: "soppty_*", Resource: "*", Effect: "allow"},
+		{Action: "soppty_secret", Resource: "*", Effect: "deny"},
 	}
 	for _, tc := range []struct{ action, want string }{
 		{"read", "deny"},
 		{"shell", "deny"},
-		{"motty_search", "allow"},
-		{"motty_secret", "deny"},
+		{"soppty_search", "allow"},
+		{"soppty_secret", "deny"},
 	} {
 		if got := openCodePermissionEffect(rules, tc.action, "*"); got != tc.want {
 			t.Errorf("%s: effect=%q want %q", tc.action, got, tc.want)
@@ -298,9 +298,9 @@ func TestOpenCodePermissionRulesUseLastMatch(t *testing.T) {
 	}{
 		{"*", "read", true},
 		{"*", "a/b", true},
-		{"motty_*", "motty_x", true},
-		{"motty_?", "motty_x", true},
-		{"motty_?", "motty_xy", false},
+		{"soppty_*", "soppty_x", true},
+		{"soppty_?", "soppty_x", true},
+		{"soppty_?", "soppty_xy", false},
 		{"read", "write", false},
 	} {
 		if got := openCodeWildcard(tc.pattern, tc.value); got != tc.want {

@@ -10,10 +10,10 @@ import (
 	"path/filepath"
 	"testing"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	layoutcore "motty/internal/workspace"
 )
 
 func TestSFTPPanelBackgroundMenuOpensNewFolder(t *testing.T) {
@@ -90,7 +90,7 @@ func TestSFTPPanelTitleOffersTheFileManager(t *testing.T) {
 			t.Fatal(err)
 		}
 		snapshot := preview.Snapshot()
-		if dir := os.Getenv("MOTTY_SFTP_SCREENSHOT_DIR"); dir != "" {
+		if dir := os.Getenv("SOPPTY_SFTP_SCREENSHOT_DIR"); dir != "" {
 			if err := os.MkdirAll(dir, 0o755); err != nil {
 				t.Fatal(err)
 			}

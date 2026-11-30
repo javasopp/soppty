@@ -3,7 +3,7 @@ package cli
 import (
 	"encoding/json"
 	"errors"
-	"motty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/llm"
 	"strings"
 )
 

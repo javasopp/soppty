@@ -3,8 +3,8 @@ package workbench
 import (
 	"slices"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 func (state *State) workspaceCardsPointer(event gfx.PointerEvent) (gfx.EventResult, bool) {

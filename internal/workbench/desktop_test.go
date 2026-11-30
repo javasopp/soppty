@@ -14,10 +14,10 @@ import (
 	"time"
 	"unicode"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
 )
 
 // vncFixture is a loopback server that speaks RFB 3.8 with a password, draws a
@@ -292,7 +292,7 @@ func TestHeldKeysStayDownOnTheRemoteUntilTheyComeUp(t *testing.T) {
 	send(gfx.KeyEvent{Text: "a", Typed: "A", Modifiers: gfx.ModifierShift, Repeat: true})
 	send(gfx.KeyEvent{Text: "a", Modifiers: gfx.ModifierShift, Release: true})
 	send(gfx.KeyEvent{Key: gfx.KeyShiftLeft, Release: true})
-	// A key held when the keyboard goes to Motty is let go, and its own release
+	// A key held when the keyboard goes to Soppty is let go, and its own release
 	// afterwards is not sent a second time.
 	send(gfx.KeyEvent{Key: gfx.KeyControlLeft, Modifiers: gfx.ModifierControl})
 	state.toggleCapture(session.desk)
@@ -326,18 +326,18 @@ func TestWrongPasswordAsksAgainOnANewConnection(t *testing.T) {
 	waitUntil(t, state, "the picture", func() bool { return session.desk != nil && session.desk.width == 200 })
 }
 
-func TestKeyboardCaptureStopsMottyShortcutsUntilTheEscapeChordReleasesIt(t *testing.T) {
+func TestKeyboardCaptureStopsSopptyShortcutsUntilTheEscapeChordReleasesIt(t *testing.T) {
 	fixture := startVNCFixture(t, "secret")
 	state, session := vncState(t, fixture)
 	connectDesktop(t, state, session, "secret")
 	paintDesk(state)
 	hit := hitTerminalList.At(int(session.ID))
-	// Motty's own new-tab chord, whichever it is on this platform.
+	// Soppty's own new-tab chord, whichever it is on this platform.
 	chord := state.shortcuts.chords.Chord(shortcutNewTab)
 	newTab := gfx.KeyEvent{Modifiers: chord.Modifiers, Text: string(rune(chord.Char)), Target: hit}
 
 	if result := state.Shortcut(newTab); result.Handled || state.modal != modalNone || state.activeSection != sectionTerminal {
-		t.Fatalf("Motty took Cmd+T while the remote desktop had the keyboard: %+v, modal %v", result, state.modal)
+		t.Fatalf("Soppty took Cmd+T while the remote desktop had the keyboard: %+v, modal %v", result, state.modal)
 	}
 	// The chord then goes to the remote as the keys it is: its modifiers, then
 	// the letter, all down.
@@ -367,7 +367,7 @@ func TestKeyboardCaptureStopsMottyShortcutsUntilTheEscapeChordReleasesIt(t *test
 	if result := state.Shortcut(escape); !result.Handled || !session.desk.released {
 		t.Fatal("the escape chord did not release the keyboard")
 	}
-	// Giving the keyboard to Motty lets go of the chord still held there.
+	// Giving the keyboard to Soppty lets go of the chord still held there.
 	waitUntil(t, state, "the chord to be released", func() bool { return len(keySyms(fixture.got())) >= 2*len(want) })
 	before := len(fixture.got())
 	state.Key(gfx.KeyEvent{Key: gfx.KeyEnter, Target: hit})
@@ -377,7 +377,7 @@ func TestKeyboardCaptureStopsMottyShortcutsUntilTheEscapeChordReleasesIt(t *test
 		t.Fatal("keys went to the remote desktop after the keyboard was released")
 	}
 	if result := state.Shortcut(newTab); !result.Handled {
-		t.Fatal("Motty's shortcuts did not come back after the release")
+		t.Fatal("Soppty's shortcuts did not come back after the release")
 	}
 	state.modal = modalNone // the new-tab picker that shortcut opened
 	state.Shortcut(escape)

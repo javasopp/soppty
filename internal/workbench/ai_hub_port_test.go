@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/store"
 )
 
 // A copy of the application that remembers no port must try the default every

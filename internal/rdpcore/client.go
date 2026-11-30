@@ -44,30 +44,30 @@ import (
 
 	utls "github.com/refraction-networking/utls"
 
-	"motty/internal/rdpcore/protocol/audin"
-	"motty/internal/rdpcore/protocol/ber"
-	"motty/internal/rdpcore/protocol/caps"
-	"motty/internal/rdpcore/protocol/clearcodec"
-	"motty/internal/rdpcore/protocol/cliprdr"
-	"motty/internal/rdpcore/protocol/disp"
-	"motty/internal/rdpcore/protocol/dvc"
-	"motty/internal/rdpcore/protocol/egfx"
-	"motty/internal/rdpcore/protocol/fastpath"
-	"motty/internal/rdpcore/protocol/lic"
-	"motty/internal/rdpcore/protocol/mcs"
-	"motty/internal/rdpcore/protocol/mppc"
-	"motty/internal/rdpcore/protocol/nla"
-	"motty/internal/rdpcore/protocol/nscodec"
-	"motty/internal/rdpcore/protocol/orders"
-	"motty/internal/rdpcore/protocol/pdu"
-	"motty/internal/rdpcore/protocol/pointer"
-	"motty/internal/rdpcore/protocol/rdpsnd"
-	"motty/internal/rdpcore/protocol/rdstls"
-	"motty/internal/rdpcore/protocol/rle"
-	"motty/internal/rdpcore/protocol/sec"
-	"motty/internal/rdpcore/protocol/tpkt"
-	"motty/internal/rdpcore/protocol/x224"
-	"motty/internal/rdpcore/util"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/audin"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/ber"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/caps"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/clearcodec"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/cliprdr"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/disp"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/dvc"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/egfx"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/fastpath"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/lic"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/mcs"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/mppc"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/nla"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/nscodec"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/orders"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/pdu"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/pointer"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/rdpsnd"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/rdstls"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/rle"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/sec"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/tpkt"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/x224"
+	"github.com/javasopp/soppty/internal/rdpcore/util"
 )
 
 // ConnectionState represents the current state of the RDP connection
@@ -233,7 +233,7 @@ type Client struct {
 	serverCaps uint32 // bitfield of cap types advertised by server (bit N = type N)
 	serverBpp  int    // server's advertised color depth (15, 16, 24, 32)
 
-	// certErr is why Options.VerifyCertificate refused the server (Motty addition).
+	// certErr is why Options.VerifyCertificate refused the server (Soppty addition).
 	certErr error
 
 	// redirection is the Server Redirection PDU the connection being
@@ -354,7 +354,7 @@ func NewClient(opts *Options) (*Client, error) {
 	}, nil
 }
 
-// dialConn opens the transport with Options.Dial (Motty divergence), or TCP.
+// dialConn opens the transport with Options.Dial (Soppty divergence), or TCP.
 func (c *Client) dialConn(addr string) (net.Conn, error) {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
@@ -949,7 +949,7 @@ func (c *Client) upgradeTLS() error {
 		tlsConfig := &tls.Config{
 			// RDP servers use self-signed certificates, so the chain is not checked;
 			// the caller pins the certificate itself through Options.VerifyCertificate
-			// (Motty divergence: upstream accepted anything).
+			// (Soppty divergence: upstream accepted anything).
 			InsecureSkipVerify: true,
 			ServerName:         c.targetHost(),
 			MinVersion:         minVersion,
@@ -967,7 +967,7 @@ func (c *Client) upgradeTLS() error {
 	}
 	if err != nil {
 		if c.certErr != nil {
-			// Motty divergence: a certificate the caller refused ends the attempt;
+			// Soppty divergence: a certificate the caller refused ends the attempt;
 			// it is not a reason to try another protocol version.
 			return fmt.Errorf("%w: %w", ErrCertificateRejected, c.certErr)
 		}
@@ -1047,7 +1047,7 @@ func (c *Client) tryCredSSP() error {
 	if c.rawNTLM || !errors.Is(err, nla.ErrNegotiateToken) {
 		return err
 	}
-	// Motty compatibility: WinPR 2.x treats SPNEGO as an NTLM header. Retry
+	// Soppty compatibility: WinPR 2.x treats SPNEGO as an NTLM header. Retry
 	// with raw NTLM on a fresh NLA/TLS connection, only before credentials
 	// were sent.
 	c.rawNTLM = true
@@ -1108,7 +1108,7 @@ func (c *Client) credsspAuth() error {
 	}
 	domain, username, password := c.credentials()
 	if err := authenticate(c.tlsConn, c.tlsCert, c.logNla, c.targetHost(), domain, username, password, ver); err != nil {
-		// Motty divergence: %w, so that nla.ErrCredentialsFatal survives and the
+		// Soppty divergence: %w, so that nla.ErrCredentialsFatal survives and the
 		// caller stops at the first refusal. Upstream wrapped with %v, which hid it
 		// and made one wrong password into 14 logon attempts (an account lockout
 		// threshold of 10 is common).
@@ -2648,7 +2648,7 @@ func (c *Client) receiveLoop() {
 			close(c.receiveLoopDone)
 		}
 	}()
-	// Motty addition: whatever the server sends, a bug in a decoder ends this
+	// Soppty addition: whatever the server sends, a bug in a decoder ends this
 	// connection and not the application. The decoders are fuzzed, but they are
 	// 25,000 lines of code that read hostile bytes.
 	defer func() {
@@ -6033,7 +6033,7 @@ func (c *Client) SendKeyboard(scancode uint16, pressed, repeat bool) error {
 	} else if repeat {
 		flags |= pdu.KbdFlagsDown
 	}
-	// Motty divergence: a scancode of the form 0xE0xx is the extended key xx
+	// Soppty divergence: a scancode of the form 0xE0xx is the extended key xx
 	// (arrows, Home, the Windows key); upstream dropped the extended flag.
 	if scancode&0xFF00 == 0xE000 {
 		flags |= pdu.KbdFlagsExtended
@@ -6359,7 +6359,7 @@ func (c *Client) FramebufferWriteTopDown(dst []byte) (int, int) {
 // ReadRectBGRA reads the screen rectangle (x, y, w, h), clipped to the screen,
 // band by band, and hands each band to emit as top-down BGRA rows stride bytes
 // apart (fourth byte 0xFF). The framebuffer is held still for the whole
-// rectangle, so a decoder cannot write into it between bands. Motty addition.
+// rectangle, so a decoder cannot write into it between bands. Soppty addition.
 //
 // buffer is the caller's reusable scratch and must hold width*bandRows*4 bytes.
 // emit's pixels are valid only during the call.
@@ -6400,7 +6400,7 @@ func (c *Client) ReadRectBGRA(buffer []byte, x, y, w, h, bandRows int, emit func
 // SetOutputSuppressed asks the server to stop (or resume) sending screen
 // updates, as a minimized window does (MS-RDPBCGR 2.2.11.3). Resuming makes the
 // server repaint the whole desktop. While updates are suppressed the heartbeat
-// waits instead of reading the expected silence as a dead link. Motty addition.
+// waits instead of reading the expected silence as a dead link. Soppty addition.
 func (c *Client) SetOutputSuppressed(suppressed bool) error {
 	if c.State() != StateConnected {
 		return ErrNotConnected

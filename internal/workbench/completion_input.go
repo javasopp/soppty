@@ -5,9 +5,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"motty/internal/cmdhistory"
-	"motty/internal/completion"
-	"motty/internal/pathcomp"
+	"github.com/javasopp/soppty/internal/cmdhistory"
+	"github.com/javasopp/soppty/internal/completion"
+	"github.com/javasopp/soppty/internal/pathcomp"
 )
 
 // A suggestion is proof about one echoed line, not permission to type into a

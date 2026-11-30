@@ -142,7 +142,7 @@ func TestDraggingAPanelRowOutOfTheWindowPromisesIt(t *testing.T) {
 }
 
 // TestOwnWindowAtKnowsTheProcessWindows keeps an OS drag from starting merely
-// because the pointer is over another Motty window with no drop target: the
+// because the pointer is over another Soppty window with no drop target: the
 // panes own that gesture.
 func TestOwnWindowAtKnowsTheProcessWindows(t *testing.T) {
 	state, _, _, _ := openTestSFTP(t)

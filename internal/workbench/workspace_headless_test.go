@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/sshconn"
 )
 
 func TestHeadlessIdleMultiPaneWorkspaceDoesNotRepaint(t *testing.T) {

@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/sessionlog"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/i18n"
-	"motty/internal/sessionlog"
 )
 
 // The session-log page's state and paint tests. The page is fed by a real

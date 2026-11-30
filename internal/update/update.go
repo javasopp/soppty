@@ -23,28 +23,28 @@ import (
 
 	vivaupdate "github.com/vivaui/viva/update"
 
-	"motty/internal/netclient"
+	"github.com/javasopp/soppty/internal/netclient"
 )
 
 // Current is the version of this build. A test keeps it equal to viva.toml's.
-const Current = "0.4.42"
+const Current = "0.1.0"
 
 // Feed is the GitHub release the project publishes its builds to.
-const Feed = "https://api.github.com/repos/t8y2/motty/releases/latest"
+const Feed = "https://api.github.com/repos/javasopp/soppty/releases/latest"
 
 // MirrorFeed is the copy of the newest release on the download host. Unlike
 // Feed it names every file with its size and SHA-256, which is what a download
 // is checked against.
-const MirrorFeed = "https://dl.motty.page/latest.json"
+const MirrorFeed = "https://github.com/javasopp/soppty/releases/latest/download/latest.json"
 
 // VivaFeed is the signed Ed25519 feed an installed copy moves to: the same
 // release data as MirrorFeed, in the format github.com/vivaui/viva/update
 // reads, with a patch per asset. It is published beside MirrorFeed while old
 // versions still read that one; see the update ADR.
-const VivaFeed = "https://dl.motty.page/viva/latest.json"
+const VivaFeed = "https://github.com/javasopp/soppty/releases/latest/download/viva-latest.json"
 
 // VivaPublicKey is the base64 Ed25519 public key that signs VivaFeed. Its
-// private half is MOTTY_VIVA_UPDATE_KEY in CI, never in the repository.
+// private half is SOPPTY_VIVA_UPDATE_KEY in CI, never in the repository.
 const VivaPublicKey = "nmgLeV6s/EOjzzDOC7G59NotyGPqjTY4/6Ejd4KpcbY="
 
 // ErrNoRelease means the feed has no published release, which is also what a
@@ -139,7 +139,7 @@ func Latest(ctx context.Context, client *http.Client, feed string) (Release, err
 		return Release{}, err
 	}
 	request.Header.Set("Accept", "application/vnd.github+json")
-	request.Header.Set("User-Agent", "motty/"+Current)
+	request.Header.Set("User-Agent", "github.com/javasopp/soppty/"+Current)
 	response, err := client.Do(request)
 	if err != nil {
 		return Release{}, err
@@ -232,10 +232,10 @@ func ParseSource(value string) Source {
 // CNBFeed is the signed Viva feed published beside the packages on CNB. It is
 // the newest release's asset under CNB's "latest" alias, so a check from that
 // source never touches the official host.
-const CNBFeed = "https://cnb.cool/dbxio.com/motty/-/releases/latest/download/latest.json"
+const CNBFeed = "https://cnb.cool/dbxio.com/soppty/-/releases/latest/download/latest.json"
 
 // cnbReleases is the directory CNB serves a release's assets from.
-const cnbReleases = "https://cnb.cool/dbxio.com/motty/-/releases/download/"
+const cnbReleases = "https://cnb.cool/dbxio.com/soppty/-/releases/download/"
 
 // CheckPackage selects the package matching the installation on this machine.
 // It prefers the signed Viva feed, which is where patches and the one trust
@@ -328,9 +328,9 @@ func cnbAssetName(version, goos, goarch string, pkg Package) string {
 		return ""
 	}
 	if pkg == PackageDeb {
-		return "motty_" + version + "_" + goarch + ".deb"
+		return "soppty_" + version + "_" + goarch + ".deb"
 	}
-	return strings.Replace(stable, "motty-", "motty-"+version+"-", 1)
+	return strings.Replace(stable, "soppty-", "soppty-"+version+"-", 1)
 }
 
 // checkVivaPackageAt reads a Viva feed. The feed URL and keys are parameters so
@@ -380,7 +380,7 @@ func checkVivaPackageAt(ctx context.Context, client *http.Client, feedURL string
 		},
 	}
 	if release.URL == "" {
-		release.URL = "https://github.com/t8y2/motty/releases/tag/v" + feed.Latest.Version
+		release.URL = "https://github.com/javasopp/soppty/releases/tag/v" + feed.Latest.Version
 	}
 	return release, nil
 }
@@ -413,7 +413,7 @@ func mapVivaPatches(patches []vivaupdate.Patch) []Patch {
 }
 
 // AppID is the application identifier the update feed names.
-const AppID = "dev.motty.app"
+const AppID = "dev.soppty.app"
 
 // DownloadPatch fetches a delta listed by the signed feed and verifies its size
 // and digest. The caller applies it with ApplyPatch.
@@ -471,7 +471,7 @@ var fetchReleaseNotes = releaseNotes
 // and falls back to the GitHub release body. A failed lookup leaves the dialog
 // saying there are no notes.
 func releaseNotes(ctx context.Context, client *http.Client, version string) string {
-	githubURL := "https://api.github.com/repos/t8y2/motty/releases/tags/v" + version
+	githubURL := "https://api.github.com/repos/javasopp/soppty/releases/tags/v" + version
 	return releaseNotesFrom(ctx, client, MirrorFeed, githubURL, version)
 }
 
@@ -493,7 +493,7 @@ func mirrorNotes(ctx context.Context, client *http.Client, feedURL, version stri
 	if err != nil {
 		return ""
 	}
-	request.Header.Set("User-Agent", "motty/"+Current)
+	request.Header.Set("User-Agent", "github.com/javasopp/soppty/"+Current)
 	response, err := client.Do(request)
 	if err != nil {
 		return ""
@@ -524,7 +524,7 @@ func githubNotes(ctx context.Context, client *http.Client, url string) string {
 		return ""
 	}
 	request.Header.Set("Accept", "application/vnd.github+json")
-	request.Header.Set("User-Agent", "motty/"+Current)
+	request.Header.Set("User-Agent", "github.com/javasopp/soppty/"+Current)
 	response, err := client.Do(request)
 	if err != nil {
 		return ""
@@ -570,11 +570,11 @@ func checkFeedsPackage(ctx context.Context, client *http.Client, mirrorFeed, git
 func StableName(goos, goarch string) string {
 	switch {
 	case goos == "darwin" && (goarch == "arm64" || goarch == "amd64"):
-		return "motty-darwin-" + goarch + ".zip"
+		return "soppty-darwin-" + goarch + ".zip"
 	case goos == "linux" && (goarch == "arm64" || goarch == "amd64"):
-		return "motty-linux-" + goarch + ".tar.gz"
+		return "soppty-linux-" + goarch + ".tar.gz"
 	case goos == "windows" && (goarch == "arm64" || goarch == "amd64"):
-		return "motty-windows-" + goarch + "-setup.exe"
+		return "soppty-windows-" + goarch + "-setup.exe"
 	}
 	return ""
 }
@@ -583,13 +583,13 @@ func StableName(goos, goarch string) string {
 func StableNamePackage(goos, goarch string, pkg Package) string {
 	if pkg == PackagePortable {
 		if goos == "windows" && (goarch == "arm64" || goarch == "amd64") {
-			return "motty-windows-" + goarch + ".zip"
+			return "soppty-windows-" + goarch + ".zip"
 		}
 		return ""
 	}
 	if pkg == PackageDeb {
 		if goos == "linux" && (goarch == "arm64" || goarch == "amd64") {
-			return "motty_" + goarch + ".deb"
+			return "soppty_" + goarch + ".deb"
 		}
 		return ""
 	}
@@ -622,7 +622,7 @@ func latestMirrorPackage(ctx context.Context, client *http.Client, feed, goos, g
 	if err != nil {
 		return Release{}, err
 	}
-	request.Header.Set("User-Agent", "motty/"+Current)
+	request.Header.Set("User-Agent", "github.com/javasopp/soppty/"+Current)
 	response, err := client.Do(request)
 	if err != nil {
 		return Release{}, err
@@ -669,9 +669,9 @@ func latestMirrorPackage(ctx context.Context, client *http.Client, feed, goos, g
 			release.PlatformPackageChecked = false
 			break
 		}
-		name := strings.Replace(stable, "motty-", "motty-"+body.Version+"-", 1)
+		name := strings.Replace(stable, "soppty-", "soppty-"+body.Version+"-", 1)
 		if pkg == PackageDeb {
-			name = "motty_" + body.Version + "_" + goarch + ".deb"
+			name = "soppty_" + body.Version + "_" + goarch + ".deb"
 		}
 		pinned := url.URL{Scheme: "https", Host: base.Host, Path: "/releases/" + body.Tag + "/" + name}
 		release.Asset = Asset{Name: name, URL: pinned.String(), SHA256: file.SHA256, Size: file.Size, Signature: validSignature(file.Signature)}

@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 func TestConnectionColorSelectionThroughDriver(t *testing.T) {
@@ -33,7 +33,7 @@ func TestConnectionColorSelectionThroughDriver(t *testing.T) {
 	if err = preview.Wait(300 * time.Millisecond); err != nil {
 		t.Fatal(err)
 	}
-	shots := os.Getenv("MOTTY_COLOR_SCREENSHOTS")
+	shots := os.Getenv("SOPPTY_COLOR_SCREENSHOTS")
 	if shots != "" {
 		if err = preview.Screenshot(filepath.Join(shots, "connection-color-dialog.png")); err != nil {
 			t.Fatal(err)
@@ -132,7 +132,7 @@ func TestConnectionColorChromeAtDifferentScales(t *testing.T) {
 					if err := view.Driver().Advance(300 * time.Millisecond); err != nil {
 						t.Fatal(err)
 					}
-					if dir := os.Getenv("MOTTY_COLOR_CHROME_SCREENSHOTS"); dir != "" {
+					if dir := os.Getenv("SOPPTY_COLOR_CHROME_SCREENSHOTS"); dir != "" {
 						if err := view.Screenshot(filepath.Join(dir, fmt.Sprintf("connection-%s-light-%v-scale-%g.png", page, light, scale))); err != nil {
 							t.Fatal(err)
 						}

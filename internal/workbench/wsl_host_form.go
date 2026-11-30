@@ -3,8 +3,8 @@ package workbench
 import (
 	"slices"
 
+	"github.com/javasopp/soppty/internal/localshell"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/localshell"
 )
 
 var (

@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"testing"
 
-	"motty/internal/rdpcore/protocol/fastpath"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/fastpath"
 )
 
 var discardLogger = slog.New(slog.DiscardHandler)

@@ -1,4 +1,4 @@
-# Releasing Motty
+# Releasing Soppty
 
 A release is a version tag. The commit the tag points at carries the version bump
 and the release notes in `docs/releases/<version>.md`; the tag's body is those
@@ -19,8 +19,8 @@ git push origin main
 git tag -a --cleanup=verbatim v0.1.7 -F docs/releases/0.1.7.md
 git push origin refs/tags/v0.1.7
 # 3. create the draft the workflow is waiting for, from the same notes:
-gh release create v0.1.7 --repo t8y2/motty --draft --verify-tag \
-  --title "Motty v0.1.7" --notes-file docs/releases/0.1.7.md
+gh release create v0.1.7 --repo javasopp/soppty --draft --verify-tag \
+  --title "Soppty v0.1.7" --notes-file docs/releases/0.1.7.md
 # 4. when the workflow is green the packages are on the mirror, the release is
 #    public and the update feed names it; check it end to end:
 go run ./tools/releaseverify -tag v0.1.7
@@ -85,14 +85,14 @@ are not code-signed.
 
 Every release publishes two update feeds during the migration:
 
-- `https://dl.motty.page/latest.json`, the existing one read by installed
+- `https://github.com/javasopp/soppty/releases/latest/download/latest.json`, the existing one read by installed
   versions, with a minisign signature per package;
-- `https://dl.motty.page/viva/latest.json`, the signed Ed25519 feed
+- `https://github.com/javasopp/soppty/releases/latest/download/viva-latest.json`, the signed Ed25519 feed
   `github.com/vivaui/viva/update` reads, with a patch per asset for the previous
   release (macOS zip, Linux tar.gz, Windows portable zip).
 
 `tools/mirror-release.sh --announce` writes the second one when
-`MOTTY_VIVA_UPDATE_KEY` is set. The key is the base64 64-byte Ed25519 private
+`SOPPTY_VIVA_UPDATE_KEY` is set. The key is the base64 64-byte Ed25519 private
 key (`viva update-keygen`); its public half is `VivaPublicKey` in
 `internal/update`. The private key lives only in CI secrets and the owner's
 offline copy. Without the secret only the existing feed is written, which is
@@ -102,7 +102,7 @@ The Viva feed names the release's own assets and patches at
 `releases/<tag>/`, so a patch URL is immutable. Patches are made from the
 previous published release's matching archives; a first release, or a failed
 download, simply has none and clients download the full archive. The Windows
-portable zip's `motty-data` folder is excluded from its patch, because it is
+portable zip's `soppty-data` folder is excluded from its patch, because it is
 the user's data.
 
 Both feeds are published for 12 months after the first version that reads the
@@ -120,7 +120,7 @@ the release unless
 - `SHA256SUMS` lists every package and matches the uploaded bytes;
 - `SIGNATURES` has one line per package and each signature verifies against the
   key compiled into the app, bound to that file name and version;
-- the title is `Motty <tag>` and the notes name the Viva commit that was built;
+- the title is `Soppty <tag>` and the notes name the Viva commit that was built;
 - the release is still a draft (a published release is never rewritten).
 
 `--verify TAG --expect-viva SHA` runs the same checks on a release without
@@ -153,7 +153,7 @@ README carry that). The notes in the update dialog are the `notes` field of
 
 ## The framework commit
 
-Motty is built against the sibling Viva checkout, so a release has to name which
+Soppty is built against the sibling Viva checkout, so a release has to name which
 frame it was built on. The *Pin viva* job runs first and asks GitHub for
 `vivaui/viva` main's commit; both build jobs then check out that exact commit and
 pass it to `tools/release.sh --viva-ref`, and the checksums job writes a
@@ -182,7 +182,7 @@ Secrets and variables > Actions*, or with `gh secret set NAME`.
 
 | Secret | What |
 | --- | --- |
-| `MOTTY_UPDATE_SIGNING_KEY` | the contents of the file `tools/updatesign generate` writes (for example `~/.motty/updater-signing.key`), a minisign private key. The matching public key is compiled into `internal/updatesign` |
+| `SOPPTY_UPDATE_SIGNING_KEY` | the contents of the file `tools/updatesign generate` writes (for example `~/.soppty/updater-signing.key`), a minisign private key. The matching public key is compiled into `internal/updatesign` |
 
 Keep the private key in a password manager or on an offline medium as well as in
 the secret. It is the trust root for every 0.1.2-or-later installation: if it is
@@ -244,7 +244,7 @@ DigiCert's server unless `WINDOWS_TIMESTAMP_URL` says otherwise.
 
 **Viva**
 
-Motty builds against the `main` branch of `vivaui/viva`, checked out beside it. If that
+Soppty builds against the `main` branch of `vivaui/viva`, checked out beside it. If that
 repository is private, add `REED_REPO_TOKEN`, a token that can read it. Because
 `main` moves, a rebuild of an old tag can differ from the original build; tag only
 when Viva's `main` is what you want to ship.
@@ -253,7 +253,7 @@ when Viva's `main` is what you want to ship.
 
 | Secret | What |
 | --- | --- |
-| `CNB_TOKEN` | a CNB access token with write access to `dbxio.com/motty`, used by the code and release mirrors |
+| `CNB_TOKEN` | a CNB access token with write access to `dbxio.com/soppty`, used by the code and release mirrors |
 
 Optional: a release without it skips the CNB copy with a notice. The code mirror
 and the repair workflow fail instead, because they exist only to mirror.
@@ -264,7 +264,7 @@ and the repair workflow fail instead, because they exist only to mirror.
 tools/release.sh                       # everything this machine can build, in build/release-<version>
 tools/release.sh --platforms linux,windows --out /tmp/out
 APPLE_SIGNING_IDENTITY="Developer ID Application: Name (TEAMID)" \
-APPLE_NOTARY_PROFILE=motty tools/release.sh --platforms mac
+APPLE_NOTARY_PROFILE=soppty tools/release.sh --platforms mac
 ```
 
 A by-hand run only ever leaves a draft. Sign and verify it with
@@ -273,7 +273,7 @@ uploaded, and check a release at any time — including one that shipped — wit
 `tools/release.sh --verify v<version> --expect-viva <sha>`.
 
 On a Mac that is signed in to a keychain with the certificate, `APPLE_SIGNING_IDENTITY`
-and a profile made once with `xcrun notarytool store-credentials motty` are enough;
+and a profile made once with `xcrun notarytool store-credentials soppty` are enough;
 no `.p12` is needed. See `viva help package` for every variable.
 
 ## The changelog page
@@ -291,12 +291,12 @@ in English and is used for the English page; without it that page shows the
 Chinese notes. Write it in the release commit when the English changelog should
 read as English — there is no post-release website commit either way.
 
-The release title carries the tag as-is (`Motty v0.1.2`, not `Motty 0.1.2`), so
+The release title carries the tag as-is (`Soppty v0.1.2`, not `Soppty 0.1.2`), so
 the version on GitHub reads the same as in the app and in the changelog.
 
 ## The Cloudflare mirror
 
-The *Publish* job is what puts a release on the `motty` R2 bucket on Cloudflare,
+The *Publish* job is what puts a release on the `soppty` R2 bucket on Cloudflare,
 in three steps: `--copy` uploads every asset while the release is still a draft,
 then the draft is published, then `--announce` writes `latest.json`. Splitting it
 that way is what keeps the public release page, the website's download links and
@@ -305,7 +305,7 @@ keeps the feed — the one thing installed copies act on — as the last thing t
 changes. `--announce` also refuses unless the copied bytes are on the mirror: the
 versioned URL has to answer with the size the file has locally.
 
-The bucket answers on `https://dl.motty.page`; the GitHub release stays the source
+The bucket answers on `https://dl.github.com/javasopp/soppty`; the GitHub release stays the source
 of record and the copy is only a faster path to the same bytes. `.github/workflows/mirror.yml`
 is the repair path, not the trigger: *Actions → Mirror release → Run workflow*
 with the tag does the copy and the announce again for a release that is already
@@ -326,7 +326,7 @@ Object layout:
 | --- | --- | --- |
 | `latest.json` | five minutes | version, tag, and every file's name, size and SHA-256; the only file at the bucket root besides `robots.txt` |
 | `releases/<tag>/<asset>` | a year, immutable | the exact release asset |
-| `releases/latest/<stable>` | five minutes | the same bytes, version out of the name (`motty-0.1.2-darwin-arm64.dmg` → `motty-darwin-arm64.dmg`) |
+| `releases/latest/<stable>` | five minutes | the same bytes, version out of the name (`soppty-0.1.2-darwin-arm64.dmg` → `soppty-darwin-arm64.dmg`) |
 
 Everything a release is made of lives under `releases/`; the root only carries
 the feed and `robots.txt`. `releases/latest` is not a tag: it is the projection
@@ -347,14 +347,14 @@ Pages token from docs/website.md covers the site only) and `CLOUDFLARE_ACCOUNT_I
 
 ## The CNB mirror
 
-`https://cnb.cool/dbxio.com/motty` is a copy of this repository for readers in
+`https://cnb.cool/dbxio.com/soppty` is a copy of this repository for readers in
 mainland China. GitHub stays the source of record; the copy only makes the code
 reachable from a faster link. `.github/workflows/sync-cnb.yml` force-pushes every
 branch and tag on each push to `main`, on a tag or a deleted ref, and on a
 three-times-daily schedule that repairs a missed run. A branch or tag deleted on
 GitHub is deleted on the mirror too.
 
-`https://atomgit.com/t8y2/motty` is the same kind of copy of the code only,
+`https://atomgit.com/javasopp/soppty` is the same kind of copy of the code only,
 kept by `.github/workflows/sync-atomgit.yml` on the same triggers. It needs the
 `ATOMGIT_TOKEN` secret and does not carry release packages.
 
@@ -362,7 +362,7 @@ The CNB host also mirrors release packages: the *Copy the release to CNB* job ru
 after *Publish*, and `tools/sync-cnb-release.mjs` copies the GitHub release's
 metadata and every asset to CNB Releases, skipping files that are already there.
 An asset is then downloadable at
-`https://cnb.cool/dbxio.com/motty/-/releases/download/<tag>/<asset>`. The job also
+`https://cnb.cool/dbxio.com/soppty/-/releases/download/<tag>/<asset>`. The job also
 attaches the signed Viva feed as `latest.json` and `latest.json.sig`, marks the
 release as CNB's latest, and that alias is what the app's CNB update source
 reads. The *Mirror release to CNB* workflow is the repair path: run it with the
@@ -371,7 +371,7 @@ It only uploads what CNB does not already hold, and only attaches the feed when
 the tag is the one the feed announces.
 
 Both workflows need `CNB_TOKEN` as a repository secret: a CNB access token with
-write access to `dbxio.com/motty`. The release job reports a missing token as a
+write access to `dbxio.com/soppty`. The release job reports a missing token as a
 notice and skips the copy so a release does not depend on the mirror being set
 up; the repair workflow fails instead, because nothing was mirrored. `CNB_TOKEN`
 is not needed by the app or the R2 mirror. Without the token the code workflow
@@ -380,7 +380,7 @@ the workflows, and the jobs refuse to run from a fork.
 
 ## In-app updates
 
-The app updates itself from the mirror: it reads `https://dl.motty.page/latest.json`
+The app updates itself from the mirror: it reads `https://github.com/javasopp/soppty/releases/latest/download/latest.json`
 (GitHub's latest release is only the fallback, and carries no checksums, so it can
 send the user to the page but cannot install). The release notes in the update
 dialog are the `notes` field of that file, which `tools/mirror-release.sh` copies
@@ -389,7 +389,7 @@ from the GitHub release body.
 The *Update source* choice on About and in the update dialog says where the
 check and the download go. **Official mirror** is the path above. **CNB** reads
 the same signed feed from
-`https://cnb.cool/dbxio.com/motty/-/releases/latest/download/latest.json`,
+`https://cnb.cool/dbxio.com/soppty/-/releases/latest/download/latest.json`,
 verifies it with the same key, and downloads the package from the CNB copy of
 that release. The signed size and SHA-256 still hold the bytes, so only the host
 changes. The delta patches the feed lists are on CNB too: the release jobs fetch
@@ -411,11 +411,11 @@ anything and refuses a release without a signature.
 
 What the app downloads is chosen by name, so these must stay as they are:
 
-- the stable asset names in `update.StableNamePackage` (`motty-darwin-<arch>.zip`,
-  `motty-linux-<arch>.tar.gz`, `motty_<arch>.deb`,
-  `motty-windows-<arch>-setup.exe`, `motty-windows-<arch>.zip`) match what
+- the stable asset names in `update.StableNamePackage` (`soppty-darwin-<arch>.zip`,
+  `soppty-linux-<arch>.tar.gz`, `soppty_<arch>.deb`,
+  `soppty-windows-<arch>-setup.exe`, `soppty-windows-<arch>.zip`) match what
   `viva package` produces, after the mirror takes the version out;
-- each Linux architecture also carries `motty-<version>-linux-<arch>.PKGBUILD`
+- each Linux architecture also carries `soppty-<version>-linux-<arch>.PKGBUILD`
   and `.SRCINFO`, which install the released `tar.gz` under `/opt` and link it
   into `/usr/bin`; they are release assets, not packages the app downloads;
 - `latest.json` keeps `version`, `tag` (`v` plus the version) and, per file, `name`,
@@ -434,22 +434,22 @@ Only a user-owned installation replaces its own files (an app bundle in a writab
 the per-user Windows installer, a self-managed portable ZIP, a Linux `install.sh` prefix). On Windows, custom
 directories are recognised from the application's per-user uninstall registration
 and still require the uninstaller and write access. The helper passes that exact
-directory to the installer. A dpkg-registered `/usr/bin/motty` selects the signed
+directory to the installer. A dpkg-registered `/usr/bin/soppty` selects the signed
 DEB for the installed architecture. After checksum and release-signature checks,
-Motty quits and its unprivileged helper requests administrator authorization via
-`pkexec /usr/bin/motty install-deb`. The privileged entrypoint copies the user-owned
+Soppty quits and its unprivileged helper requests administrator authorization via
+`pkexec /usr/bin/soppty install-deb`. The privileged entrypoint copies the user-owned
 package to a private root-owned directory and verifies the copy against the embedded
-release key before invoking `dpkg --install`. The helper starts Motty again as the
+release key before invoking `dpkg --install`. The helper starts Soppty again as the
 original user, even after authorization is cancelled or installation fails. Failed
 attempts keep the downloaded package for a checked retry. This does not make dpkg
 transactional: a failure during package unpacking or maintainer scripts may require
 repair with the system package manager. Missing Polkit, unregistered system installs,
 Snap, Flatpak, and all-users Windows installations use the manual update path.
-An unregistered writable Windows copy with a writable `motty-data` marker selects
+An unregistered writable Windows copy with a writable `soppty-data` marker selects
 the signed portable ZIP. The updater extracts and checks its executable before
-the helper replaces `motty.exe` and the `conpty` runtime folder; the data folder,
+the helper replaces `soppty.exe` and the `conpty` runtime folder; the data folder,
 vault key and every other file are untouched.
-Scoop's version directories remain externally managed and use `scoop update motty`.
+Scoop's version directories remain externally managed and use `scoop update soppty`.
 
 The replacement is made by a helper that outlives the app and waits for the
 desktop process to exit. On Windows, stdio MCP servers may still be using the
@@ -488,12 +488,12 @@ notarized and stapled separately, because the system judges the image itself
 when it is opened.
 
 The Windows `.zip` is the portable copy, made by `tools/portablezip` from the same
-signed program the installer carries: `motty.exe` beside the `conpty` runtime
-folder and a `motty-data` folder, which is what switches Motty to keeping its data
+signed program the installer carries: `soppty.exe` beside the `conpty` runtime
+folder and a `soppty-data` folder, which is what switches Soppty to keeping its data
 next to itself (`internal/datadir`). The `conpty` folder is the Windows local
 terminal's ConPTY pair; the installer carries the same tree.
 Self-managed copies can update in place using this signed ZIP, without overwriting
-their data. Scoop-managed copies must use `scoop update motty`; read-only or otherwise
+their data. Scoop-managed copies must use `scoop update soppty`; read-only or otherwise
 unsupported copies still go to the download page.
 
 A signed release also carries `SIGNATURES`, the minisign signature of every

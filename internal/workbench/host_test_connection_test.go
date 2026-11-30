@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // openTestableHostForm opens the New Host form with an address, an account and a

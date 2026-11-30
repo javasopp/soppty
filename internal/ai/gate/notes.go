@@ -3,7 +3,7 @@ package gate
 import (
 	"context"
 	"encoding/json"
-	"motty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/ai/tools"
 )
 
 // NotesBackend is optional: a backend that has no note library (or was not

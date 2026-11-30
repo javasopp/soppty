@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/configstore"
-	"motty/internal/sessionlog"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/sessionlog"
 )
 
 func TestSessionLogsViewPreferencesAreDeviceLocal(t *testing.T) {

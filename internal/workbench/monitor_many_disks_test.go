@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/remotestats"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/remotestats"
 )
 
 func dockerDiskFixture(count int) []remotestats.Disk {

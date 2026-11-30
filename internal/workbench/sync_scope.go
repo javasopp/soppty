@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strings"
 
-	"motty/internal/configstore"
-	"motty/internal/vault"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/vault"
 )
 
 // A syncCategory is one kind of content cloud sync exchanges. The values are

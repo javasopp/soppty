@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/tools"
-	"motty/internal/i18n"
-	"motty/internal/sftpclient"
 )
 
 // countingRemote is an SFTP connection a test can watch being closed by the

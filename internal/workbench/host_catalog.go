@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/text/collation"
-	"motty/internal/sshconn"
 )
 
 const (
@@ -19,7 +19,7 @@ const (
 	maxHostTagRunes          = 32
 )
 
-const hostCatalogFormat = "motty-host-catalog"
+const hostCatalogFormat = "soppty-host-catalog"
 
 type hostIcon uint8
 

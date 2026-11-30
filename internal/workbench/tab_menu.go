@@ -1,11 +1,11 @@
 package workbench
 
 import (
+	"github.com/javasopp/soppty/internal/desktop"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/desktop"
-	layoutcore "motty/internal/workspace"
 )
 
 // tabMenuHits is the place of the controls this file paints.

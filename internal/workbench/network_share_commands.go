@@ -14,16 +14,16 @@ func localProxyEnableCommand(port uint16) string {
 		return ""
 	}
 	var b strings.Builder
-	b.WriteString("if [ \"${MOTTY_PROXY_ACTIVE-}\" != 1 ] && [ \"${MOTTY_PROXY_ACTIVE+x}")
+	b.WriteString("if [ \"${SOPPTY_PROXY_ACTIVE-}\" != 1 ] && [ \"${SOPPTY_PROXY_ACTIVE+x}")
 	for _, name := range localProxyVariables {
-		fmt.Fprintf(&b, "${MOTTY_PROXY_%s_SET+x}${MOTTY_PROXY_%s_VALUE+x}", name, name)
+		fmt.Fprintf(&b, "${SOPPTY_PROXY_%s_SET+x}${SOPPTY_PROXY_%s_VALUE+x}", name, name)
 	}
 	b.WriteString("\" = '' ]; then\n")
 	for _, name := range localProxyVariables {
-		fmt.Fprintf(&b, "MOTTY_PROXY_%s_SET=${%s+x}; MOTTY_PROXY_%s_VALUE=${%s-}\n", name, name, name, name)
+		fmt.Fprintf(&b, "SOPPTY_PROXY_%s_SET=${%s+x}; SOPPTY_PROXY_%s_VALUE=${%s-}\n", name, name, name, name)
 	}
-	b.WriteString("MOTTY_PROXY_ACTIVE=1\nelse\n  printf '%s\\n' 'Motty proxy backup already exists; settings unchanged.' >&2\nfi\n")
-	b.WriteString("if [ \"${MOTTY_PROXY_ACTIVE-}\" = 1 ]; then\n")
+	b.WriteString("SOPPTY_PROXY_ACTIVE=1\nelse\n  printf '%s\\n' 'Soppty proxy backup already exists; settings unchanged.' >&2\nfi\n")
+	b.WriteString("if [ \"${SOPPTY_PROXY_ACTIVE-}\" = 1 ]; then\n")
 	for _, name := range localProxyVariables {
 		fmt.Fprintf(&b, "export %s='http://127.0.0.1:%d'\n", name, port)
 	}
@@ -33,11 +33,11 @@ func localProxyEnableCommand(port uint16) string {
 
 func localProxyDisableCommand() string {
 	var b strings.Builder
-	b.WriteString("if [ \"${MOTTY_PROXY_ACTIVE-}\" = 1 ]; then\n")
+	b.WriteString("if [ \"${SOPPTY_PROXY_ACTIVE-}\" = 1 ]; then\n")
 	for _, name := range localProxyVariables {
-		fmt.Fprintf(&b, "if [ \"${MOTTY_PROXY_%s_SET-}\" = x ]; then export %s=\"${MOTTY_PROXY_%s_VALUE-}\"; else unset %s; fi\n", name, name, name, name)
-		fmt.Fprintf(&b, "unset MOTTY_PROXY_%s_SET MOTTY_PROXY_%s_VALUE\n", name, name)
+		fmt.Fprintf(&b, "if [ \"${SOPPTY_PROXY_%s_SET-}\" = x ]; then export %s=\"${SOPPTY_PROXY_%s_VALUE-}\"; else unset %s; fi\n", name, name, name, name)
+		fmt.Fprintf(&b, "unset SOPPTY_PROXY_%s_SET SOPPTY_PROXY_%s_VALUE\n", name, name)
 	}
-	b.WriteString("unset MOTTY_PROXY_ACTIVE\nfi")
+	b.WriteString("unset SOPPTY_PROXY_ACTIVE\nfi")
 	return b.String()
 }

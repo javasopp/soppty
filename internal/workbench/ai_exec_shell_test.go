@@ -5,11 +5,11 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/ai/agent"
-	"motty/internal/ai/capture"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/tools"
-	"motty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/capture"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/shellkind"
 )
 
 // kindShell is a shell that says which family it is, as real shells do.

@@ -7,9 +7,9 @@ import (
 
 	"github.com/vivaui/viva/gfx"
 
-	"motty/internal/shellkind"
-	"motty/internal/sshconn"
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 // Shell integration over SSH is installed after the shell starts, not by

@@ -10,11 +10,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/knownhosts"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"golang.org/x/crypto/ssh"
 	sshknownhosts "golang.org/x/crypto/ssh/knownhosts"
-	"motty/internal/knownhosts"
 )
 
 func TestKnownHostsWorkspacePaintsEntriesAndInteractiveHits(t *testing.T) {

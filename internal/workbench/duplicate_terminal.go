@@ -1,8 +1,8 @@
 package workbench
 
 import (
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 // duplicateTerminal 在聚焦终端后插入副本，保留自定义布局和显示模式。

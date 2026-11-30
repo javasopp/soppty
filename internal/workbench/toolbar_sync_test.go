@@ -10,9 +10,9 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/backup"
-	"motty/internal/configstore"
-	"motty/internal/i18n"
+	"github.com/javasopp/soppty/internal/backup"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/i18n"
 )
 
 func customSyncToolbars() toolbarPreferences {

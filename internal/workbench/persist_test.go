@@ -3,7 +3,7 @@ package workbench
 import (
 	"bytes"
 	"encoding/binary"
-	"motty/internal/configstore"
+	"github.com/javasopp/soppty/internal/configstore"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -12,11 +12,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/sshbrowser"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/i18n"
-	"motty/internal/sshbrowser"
-	"motty/internal/sshconn"
 )
 
 // requirePrivateFile checks that a file is readable by its owner alone. Windows

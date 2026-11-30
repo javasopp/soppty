@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sessionlog"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
-	"motty/internal/sessionlog"
-	"motty/internal/sshconn"
 )
 
 // sessionLogTestOptions is newWorld with a fixed wall clock and a controllable

@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/cmdhistory"
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/cmdhistory"
-	"motty/internal/term"
 )
 
 func TestConsoleInputKeepsWireBytesSeparateFromLogicalInput(t *testing.T) {
@@ -212,7 +212,7 @@ func TestCompletionRegressionStaticGhostDrainsBeforeAccepting(t *testing.T) {
 		t.Fatalf("no expected ghost: %q %v", rest, ok)
 	}
 	before := w.shell.typed()
-	w.shell.say("\x1b]133;C;motty=" + w.session.term.folderToken + "\x07")
+	w.shell.say("\x1b]133;C;soppty=" + w.session.term.folderToken + "\x07")
 	w.state.Key(gfx.KeyEvent{Key: gfx.KeyRight, Target: terminalHit(w.state, 0)})
 	if got := w.shell.typed(); got != before {
 		t.Fatalf("stale static suffix reached running program: %q", got[len(before):])

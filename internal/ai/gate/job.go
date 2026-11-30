@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"motty/internal/ai/risk"
-	"motty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/ai/risk"
+	"github.com/javasopp/soppty/internal/ai/tools"
 )
 
 // JobState is where a terminal job stands.

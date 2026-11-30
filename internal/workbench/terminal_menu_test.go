@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/term"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/localshell"
-	"motty/internal/shellkind"
-	"motty/internal/term"
-	layoutcore "motty/internal/workspace"
 )
 
 func rightClick(state *State, session *Session, x, y float32) gfx.EventResult {

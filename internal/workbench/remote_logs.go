@@ -10,8 +10,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"motty/internal/configstore"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/sshconn"
 
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"

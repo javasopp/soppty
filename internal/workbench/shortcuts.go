@@ -6,11 +6,11 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
 	"github.com/vivaui/viva/text"
-	"motty/internal/term"
 )
 
 type shortcutAction uint8
@@ -59,7 +59,7 @@ const (
 // shortcutMap is the shortcut table: the chords of each action, and the label
 // settings shows for it. keymap.Table holds each action's first chord and
 // refuses one two actions would share; what an action means and how the digit
-// row is read are Motty's.
+// row is read are Soppty's.
 //
 // An action may answer to more than one chord: one Windows user gives Copy both
 // Ctrl+C and Alt+C to keep a Mac's hand. The first is the primary, the one the
@@ -789,7 +789,7 @@ func (state *State) shortcut(event gfx.KeyEvent, chord keymap.Chord) gfx.EventRe
 		return gfx.EventResult{}
 	}
 	if _, view := state.focusedDesktop(event.Target); view != nil && (isEscapeChord(event) || !view.released) {
-		// The keyboard belongs to the remote desktop: none of Motty's shortcuts run.
+		// The keyboard belongs to the remote desktop: none of Soppty's shortcuts run.
 		return state.desktopShortcut(view, event)
 	}
 	if result, handled := state.sftpTabShortcut(event); handled {

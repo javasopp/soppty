@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/configstore"
 	"github.com/vivaui/viva/app"
-	"motty/internal/configstore"
 )
 
 // linkedFixture is a state with one Markdown file linked as a note.

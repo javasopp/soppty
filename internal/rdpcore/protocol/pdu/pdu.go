@@ -6,7 +6,7 @@ import (
 	"encoding/binary"
 	"log/slog"
 
-	"motty/internal/rdpcore/util"
+	"github.com/javasopp/soppty/internal/rdpcore/util"
 )
 
 // Share Control PDU types (low 4 bits of pduType field)

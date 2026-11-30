@@ -6,8 +6,8 @@ import (
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
 
-	"motty/internal/desktop"
-	"motty/internal/i18n"
+	"github.com/javasopp/soppty/internal/desktop"
+	"github.com/javasopp/soppty/internal/i18n"
 )
 
 // A remote desktop host chooses how much bandwidth its picture may use: the

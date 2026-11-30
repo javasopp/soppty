@@ -4,8 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/store"
 	"os"
 	"path/filepath"
 	"sort"
@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-// Disable complete non-Motty execution channels while retaining the CLI's own
+// Disable complete non-Soppty execution channels while retaining the CLI's own
 // authentication and provider routing. No credential-bearing config is copied.
 var codexControls = []string{
 	`features.goals=false`,
@@ -31,8 +31,8 @@ const (
 	openCodeV1 = "v1"
 	openCodeV2 = "v2"
 
-	openCodeProbeAgent = "motty_probe"
-	openCodeProbeAllow = "motty_probe_allow"
+	openCodeProbeAgent = "soppty_probe"
+	openCodeProbeAllow = "soppty_probe_allow"
 )
 
 // OpenCode 2 removed --pure, replaced the V1 permission map with ordered
@@ -80,8 +80,8 @@ var adapters = map[string]adapter{
 		alternate: &openCodeV2Adapter,
 	},
 	// Pi's built-in read, bash, edit, and write tools run with the permissions of
-	// its own process, and its user-level MCP servers would bypass Motty's gate.
-	// Both are removed; only the built-in MCP extension stays, pointed at Motty's
+	// its own process, and its user-level MCP servers would bypass Soppty's gate.
+	// Both are removed; only the built-in MCP extension stays, pointed at Soppty's
 	// server by the private agent directory.
 	store.KindPiCLI: {
 		program: "pi",
@@ -257,7 +257,7 @@ func openCodeV2ProbeConfig() map[string]any {
 	return map[string]any{
 		"permissions": []any{deny},
 		"agents": map[string]any{openCodeProbeAgent: map[string]any{
-			"description": "Motty capability probe",
+			"description": "Soppty capability probe",
 			"mode":        "primary",
 			"permissions": []any{
 				deny,
@@ -522,7 +522,7 @@ func buildCommand(kind string, c command, req llm.Request, dir, url, token strin
 		for _, n := range foreign {
 			entries = append(entries, strconv.Quote(n)+"={enabled=false}")
 		}
-		entries = append(entries, strconv.Quote(server)+"={url="+strconv.Quote(url)+`,bearer_token_env_var="MOTTY_CLI_TOKEN",required=true,default_tools_approval_mode="approve",enabled_tools=`+jsonString(names)+",tool_timeout_sec=900}")
+		entries = append(entries, strconv.Quote(server)+"={url="+strconv.Quote(url)+`,bearer_token_env_var="SOPPTY_CLI_TOKEN",required=true,default_tools_approval_mode="approve",enabled_tools=`+jsonString(names)+",tool_timeout_sec=900}")
 		c.args = append(c.args, "exec", "--json", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only")
 		c.args = withOverrides(c.args, append(append([]string{}, codexControls...), "mcp_servers={"+strings.Join(entries, ",")+"}"))
 		// --image takes any number of values, so each is joined to its flag and
@@ -530,7 +530,7 @@ func buildCommand(kind string, c command, req llm.Request, dir, url, token strin
 		for _, file := range images {
 			c.args = append(c.args, "--image="+file)
 		}
-		c.env = append(c.env, "MOTTY_CLI_TOKEN="+token)
+		c.env = append(c.env, "SOPPTY_CLI_TOKEN="+token)
 		if req.Model != "" && req.Model != "default" {
 			c.args = append(c.args, "--model", req.Model)
 		}
@@ -554,7 +554,7 @@ func buildCommand(kind string, c command, req llm.Request, dir, url, token strin
 			config := map[string]any{
 				"permissions": []any{map[string]any{"action": "*", "resource": "*", "effect": "deny"}},
 				"agents": map[string]any{server: map[string]any{
-					"description": "Motty scoped assistant",
+					"description": "Soppty scoped assistant",
 					"mode":        "primary",
 					"permissions": permissions,
 				}},
@@ -564,7 +564,7 @@ func buildCommand(kind string, c command, req llm.Request, dir, url, token strin
 			// The private server keeps a running shared daemon from supplying
 			// its own config and database; --title skips the title agent's
 			// extra model call.
-			c.args = append(c.args, "--standalone", "run", "--format", "json", "--agent", server, "--title", "motty", "--thinking")
+			c.args = append(c.args, "--standalone", "run", "--format", "json", "--agent", server, "--title", "soppty", "--thinking")
 			if req.Model != "" && req.Model != "default" {
 				c.args = append(c.args, "--model", req.Model)
 			}
@@ -587,7 +587,7 @@ func buildCommand(kind string, c command, req llm.Request, dir, url, token strin
 			permission[server+"_"+n] = "allow"
 			tools[server+"_"+n] = true
 		}
-		config := map[string]any{"permission": "deny", "mcp": mcps, "agent": map[string]any{server: map[string]any{"description": "Motty scoped assistant", "mode": "primary", "permission": permission, "tools": tools}}}
+		config := map[string]any{"permission": "deny", "mcp": mcps, "agent": map[string]any{server: map[string]any{"description": "Soppty scoped assistant", "mode": "primary", "permission": permission, "tools": tools}}}
 		c.env = append(c.env, openCodeEnv(config)...)
 		c.args = append(c.args, "run", "--format", "json", "--pure", "--agent", server)
 		if req.Model != "" && req.Model != "default" {

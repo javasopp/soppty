@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"motty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sftpclient"
 )
 
 func TestSFTPLinkDestination(t *testing.T) {

@@ -5,7 +5,7 @@ import (
 
 	"github.com/vivaui/viva/gfx"
 
-	"motty/internal/termsize"
+	"github.com/javasopp/soppty/internal/termsize"
 )
 
 // The spacing between terminal rows: how tall each line is drawn relative to the

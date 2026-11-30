@@ -3,8 +3,8 @@ package workbench
 import (
 	"fmt"
 
+	"github.com/javasopp/soppty/internal/remotetools"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/remotetools"
 )
 
 var hitRemoteSnapshotStatus = tree.ID(remoteToolsHits, "snapshot-status")

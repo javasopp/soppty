@@ -4,10 +4,10 @@ import (
 	"math"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/i18n"
-	layoutcore "motty/internal/workspace"
 )
 
 func TestTabColorChangesOnlyTargetAndPersists(t *testing.T) {

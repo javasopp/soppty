@@ -6,10 +6,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/llm"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/llm"
 )
 
 // The whole path through the window's entry points: type, Enter, a tool card,

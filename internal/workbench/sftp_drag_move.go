@@ -10,10 +10,10 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sftpclient"
 )
 
 type sftpMoveTargetKind uint8
@@ -344,7 +344,7 @@ func (state *State) ensureSFTPPanelDrag(view *sftpView) *sftpPanelDrag {
 }
 
 // sftpPanelDragMoved lets a drag of a row leave the application: once the
-// pointer is outside every Motty window, the desktop takes the gesture and the
+// pointer is outside every Soppty window, the desktop takes the gesture and the
 // files are offered to it. Until then the panel keeps its own move targets.
 func (state *State) sftpPanelDragMoved(view *sftpView, event gfx.PointerEvent) {
 	if event.Kind != gfx.PointerMove || !pointOutsideViewport(event) || !view.panelDrag.state.Dragging() {

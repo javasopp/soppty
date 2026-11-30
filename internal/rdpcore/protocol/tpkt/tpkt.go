@@ -23,7 +23,7 @@ import (
 	"log/slog"
 	"net"
 
-	"motty/internal/rdpcore/util"
+	"github.com/javasopp/soppty/internal/rdpcore/util"
 )
 
 const (

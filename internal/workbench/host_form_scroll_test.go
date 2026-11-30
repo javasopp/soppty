@@ -8,10 +8,10 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 func TestHostFormScrollKeepsFooterAndReachesEveryField(t *testing.T) {
@@ -141,7 +141,7 @@ func TestHostFormRoomierLayoutAndReset(t *testing.T) {
 	if state.editor.form.offset != 0 {
 		t.Fatal("new form inherited scroll position")
 	}
-	if dir := os.Getenv("MOTTY_SPACING_SCREENSHOTS"); dir != "" {
+	if dir := os.Getenv("SOPPTY_SPACING_SCREENSHOTS"); dir != "" {
 		view, err := headless.Open(app.Config{Width: 1100, Height: 900, Tree: Tree(), Paint: state.Paint, OnResize: state.Resize}, nil, headless.Options{Scale: 1.25})
 		if err != nil {
 			t.Fatal(err)

@@ -1,7 +1,7 @@
 package workbench
 
 import (
-	layoutcore "motty/internal/workspace"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"net/http"
 	"net/http/httptest"
 	"strings"

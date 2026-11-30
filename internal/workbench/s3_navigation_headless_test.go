@@ -8,9 +8,9 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 func TestS3NavigationNativeInput(test *testing.T) {
@@ -70,7 +70,7 @@ func TestS3NavigationNativeInput(test *testing.T) {
 				}
 				screenshot := func(name string) {
 					test.Helper()
-					if directory := os.Getenv("MOTTY_S3_NAV_SCREENSHOTS"); directory != "" && language == i18n.Chinese && scale == 1 {
+					if directory := os.Getenv("SOPPTY_S3_NAV_SCREENSHOTS"); directory != "" && language == i18n.Chinese && scale == 1 {
 						must(os.MkdirAll(directory, 0o755))
 						must(view.Rest())
 						must(view.Screenshot(filepath.Join(directory, name+".png")))

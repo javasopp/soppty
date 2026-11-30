@@ -3,9 +3,9 @@ package workbench
 import (
 	"fmt"
 
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/term"
 )
 
 func (state *State) openTerminalLink(target string) {

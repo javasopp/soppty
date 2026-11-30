@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/keyidentity"
 	"github.com/vivaui/viva/app"
 	"golang.org/x/crypto/ssh"
-	"motty/internal/keyidentity"
 )
 
 // writeWorkbenchCertificate signs the key at identity with a fresh CA and writes

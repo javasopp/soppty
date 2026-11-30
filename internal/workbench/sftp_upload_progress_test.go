@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sftpclient"
 )
 
 type progressUploadRemote struct {

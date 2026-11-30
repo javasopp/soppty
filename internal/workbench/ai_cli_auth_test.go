@@ -2,12 +2,12 @@ package workbench
 
 import (
 	"errors"
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/cli"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/localshell"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/cli"
-	"motty/internal/ai/store"
-	"motty/internal/localshell"
 	"os"
 	"strings"
 	"testing"

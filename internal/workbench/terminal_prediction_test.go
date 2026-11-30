@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/term"
 )
 
 // echoed plays what a server does with typed text: it arrives after delay, is

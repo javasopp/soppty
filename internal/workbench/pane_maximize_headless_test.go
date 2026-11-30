@@ -1,8 +1,8 @@
 package workbench
 
 import (
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 	"reflect"
 	"testing"
 )

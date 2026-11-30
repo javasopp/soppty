@@ -9,12 +9,12 @@ import (
 	"slices"
 	"strings"
 
-	"motty/internal/keyidentity"
-	"motty/internal/sshconn"
-	"motty/internal/vault"
+	"github.com/javasopp/soppty/internal/keyidentity"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/vault"
 )
 
-// A stored key is a private key that is not a file: one pasted into Motty or made
+// A stored key is a private key that is not a file: one pasted into Soppty or made
 // by it. The vault keeps it, sealed like a password, under a random reference
 // that begins sshconn.StoredKeyPrefix. The reference is what the identity lists
 // and the passphrase secrets name it by where a file's path would stand, so a
@@ -77,7 +77,7 @@ func readStoredKeyRecord(source passwordReader, ref string) (storedKey, error) {
 	case err != nil:
 		return storedKey{}, err
 	case !found:
-		return storedKey{}, errors.New("it is no longer saved in Motty")
+		return storedKey{}, errors.New("it is no longer saved in Soppty")
 	}
 	return unmarshalStoredKey(value)
 }

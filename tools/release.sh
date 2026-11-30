@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build the release packages of Motty from a clean checkout, checksum them, and
+# Build the release packages of Soppty from a clean checkout, checksum them, and
 # optionally upload them to a GitHub release.
 #
 #   tools/release.sh [--ref REF] [--out DIR] [--platforms mac,linux,windows]
@@ -13,7 +13,7 @@
 # it signs the whole matrix, writes SHA256SUMS, and then refuses the release
 # unless it carries exactly the eighteen assets of the matrix, SHA256SUMS matches
 # the files, every signature verifies against the key compiled into the app, the
-# title is "Motty <tag>", the release is still a draft, and its notes name the
+# title is "Soppty <tag>", the release is still a draft, and its notes name the
 # expected Viva commit. --verify runs the same checks on a release without
 # touching it, which is what the workflow runs before it publishes. --check-dir
 # runs the file checks on a directory, for tests and for looking at a build
@@ -44,7 +44,7 @@
 # after --sums has verified the release.
 #
 # The packages of a release are signed with the update key in
-# MOTTY_UPDATE_SIGNING_KEY (the minisign private key itself, not a path), and the
+# SOPPTY_UPDATE_SIGNING_KEY (the minisign private key itself, not a path), and the
 # signatures are uploaded as SIGNATURES. The signatures for a whole release are
 # written by --sums, not by the jobs that build it: a job sees only its own
 # platform's packages, so a manifest it uploaded would be replaced by the next
@@ -87,7 +87,7 @@ while [ $# -gt 0 ]; do
 done
 
 sums() { if command -v sha256sum >/dev/null 2>&1; then sha256sum "$@"; else shasum -a 256 "$@"; fi; }
-sums_packages() { if [ -f SIGNATURES ]; then sums motty* SIGNATURES; else sums motty*; fi; }
+sums_packages() { if [ -f SIGNATURES ]; then sums soppty* SIGNATURES; else sums soppty*; fi; }
 
 manifest_version() { sed -n 's/^version *= *"\([^"]*\)".*/\1/p' "$here/viva.toml" | head -1; }
 
@@ -96,22 +96,22 @@ manifest_version() { sed -n 's/^version *= *"\([^"]*\)".*/\1/p' "$here/viva.toml
 # platforms they were asked for.
 release_assets() {
 	cat <<-EOF
-	motty-$1-darwin-arm64.dmg
-	motty-$1-darwin-amd64.dmg
-	motty-$1-darwin-arm64.zip
-	motty-$1-darwin-amd64.zip
-	motty-$1-linux-arm64.tar.gz
-	motty-$1-linux-amd64.tar.gz
-	motty-$1-windows-arm64-setup.exe
-	motty-$1-windows-amd64-setup.exe
-	motty-$1-windows-arm64.zip
-	motty-$1-windows-amd64.zip
-	motty_$1_arm64.deb
-	motty_$1_amd64.deb
-	motty-$1-linux-arm64.PKGBUILD
-	motty-$1-linux-amd64.PKGBUILD
-	motty-$1-linux-arm64.SRCINFO
-	motty-$1-linux-amd64.SRCINFO
+	soppty-$1-darwin-arm64.dmg
+	soppty-$1-darwin-amd64.dmg
+	soppty-$1-darwin-arm64.zip
+	soppty-$1-darwin-amd64.zip
+	soppty-$1-linux-arm64.tar.gz
+	soppty-$1-linux-amd64.tar.gz
+	soppty-$1-windows-arm64-setup.exe
+	soppty-$1-windows-amd64-setup.exe
+	soppty-$1-windows-arm64.zip
+	soppty-$1-windows-amd64.zip
+	soppty_$1_arm64.deb
+	soppty_$1_amd64.deb
+	soppty-$1-linux-arm64.PKGBUILD
+	soppty-$1-linux-amd64.PKGBUILD
+	soppty-$1-linux-arm64.SRCINFO
+	soppty-$1-linux-amd64.SRCINFO
 	SHA256SUMS
 	SIGNATURES
 	EOF
@@ -168,8 +168,8 @@ check_release_body() {
 		return 1
 	fi
 	body=$(gh release view "$tag" --json body --jq .body)
-	if [ "$(gh release view "$tag" --json name --jq .name)" != "Motty $tag" ]; then
-		echo "the release title is not \"Motty $tag\"" >&2
+	if [ "$(gh release view "$tag" --json name --jq .name)" != "Soppty $tag" ]; then
+		echo "the release title is not \"Soppty $tag\"" >&2
 		return 1
 	fi
 	built=$(printf '%s\n' "$body" | sed -n 's/^Built against vivaui\/viva `\([0-9a-f]*\)`\.$/\1/p' | wc -l | tr -d ' ')
@@ -226,16 +226,16 @@ if [ -n "$sums_tag" ]; then
 	scratch=$(mktemp -d)
 	workdir=$(mktemp -d)
 	trap 'rm -rf "$scratch" "$workdir"' EXIT
-	gh release download "$sums_tag" --dir "$scratch" --pattern 'motty*'
+	gh release download "$sums_tag" --dir "$scratch" --pattern 'soppty*'
 	# Sign here, once, with the whole matrix in hand: a build job only sees the
 	# packages of its own platform, so a manifest written there is overwritten by
 	# the next job's upload and leaves that platform out of the release.
-	[ -n "${MOTTY_UPDATE_SIGNING_KEY:-}" ] || {
-		echo "MOTTY_UPDATE_SIGNING_KEY is not set: refusing to finalize a release that cannot be updated in place" >&2
+	[ -n "${SOPPTY_UPDATE_SIGNING_KEY:-}" ] || {
+		echo "SOPPTY_UPDATE_SIGNING_KEY is not set: refusing to finalize a release that cannot be updated in place" >&2
 		exit 1
 	}
 	key=$workdir/update.key
-	(umask 077 && printf '%s\n' "$MOTTY_UPDATE_SIGNING_KEY" >"$key")
+	(umask 077 && printf '%s\n' "$SOPPTY_UPDATE_SIGNING_KEY" >"$key")
 	(cd "$here" && go run ./tools/updatesign sign -key "$key" -version "$version" -dir "$scratch")
 	(cd "$scratch" && sums_packages > SHA256SUMS && cat SHA256SUMS)
 	# Nothing is uploaded until the whole thing is provably the matrix we mean
@@ -289,16 +289,16 @@ cleanup() {
 }
 trap cleanup EXIT
 
-echo "== Motty $version from $short ($platforms)"
+echo "== Soppty $version from $short ($platforms)"
 git -C "$viva_repo" worktree add -q --detach "$work/viva" "$viva_ref"
 # Go 1.26 does not discover a linked worktree's .git file when stamping VCS
 # information. A local shared clone has a real .git directory and the same
 # committed source, without downloading or copying the object database.
-git clone -q --shared --no-checkout "$here" "$work/motty"
-git -C "$work/motty" checkout -q --detach "$commit"
+git clone -q --shared --no-checkout "$here" "$work/soppty"
+git -C "$work/soppty" checkout -q --detach "$commit"
 (cd "$work/viva" && go build -o "$work/viva-cli" ./cmd/viva)
 
-cd "$work/motty"
+cd "$work/soppty"
 # The Windows local terminal loads the bundled ConPTY pair from conpty/<arch>.
 # The same files go into the installer and the portable zip; OpenConsole.exe
 # matches the kernel architecture, so an x64 build also carries the arm64 host
@@ -323,7 +323,7 @@ windows_conpty_files() {
 build_package() {
 	local target=$1 arch=$2 program
 	shift 2
-	program="$work/program-$target-$arch/motty"
+	program="$work/program-$target-$arch/soppty"
 	[ "$target" != windows ] || program="$program.exe"
 	# Build once, check the executable itself (including foreign targets), then
 	# package those same bytes. Explicit returns also work inside the Windows
@@ -345,10 +345,10 @@ build_package() {
 	# The portable copy holds these same signed bytes (see internal/datadir).
 	if [ "$target" = windows ]; then
 		go run ./tools/portablezip -program "$program" -time "$commit_time" \
-			-o "$out/motty-$version-windows-$arch.zip" "${portable[@]+"${portable[@]}"}" || return
+			-o "$out/soppty-$version-windows-$arch.zip" "${portable[@]+"${portable[@]}"}" || return
 		# Entry names are stored uncompressed in the zip headers, so grep reads
 		# them without an unzip, which a Windows runner's bash does not have.
-		if ! grep -aq 'conpty/' "$out/motty-$version-windows-$arch.zip"; then
+		if ! grep -aq 'conpty/' "$out/soppty-$version-windows-$arch.zip"; then
 			echo "   the portable zip is missing its conpty files" >&2
 			return 1
 		fi
@@ -360,8 +360,8 @@ package() { build_package "$@" 2>&1 | sed 's/^/   /'; }
 if want mac; then
 	echo "== macOS"
 	for arch in arm64 amd64; do
-		package darwin "$arch" -o "$work/mac-$arch/Motty.app" --format zip,dmg
-		cp "$work/mac-$arch/"motty-*.zip "$work/mac-$arch/"motty-*.dmg "$out/"
+		package darwin "$arch" -o "$work/mac-$arch/Soppty.app" --format zip,dmg
+		cp "$work/mac-$arch/"soppty-*.zip "$work/mac-$arch/"soppty-*.dmg "$out/"
 	done
 fi
 if want linux; then
@@ -379,16 +379,16 @@ if want linux; then
 		pkgbuild_dir=$work/pkgbuild-$arch
 		mkdir -p "$pkgbuild_dir"
 		if [ -n "$release_repo" ]; then
-			release_url="https://github.com/$release_repo/releases/download/v$version/motty-$version-linux-$arch.tar.gz"
+			release_url="https://github.com/$release_repo/releases/download/v$version/soppty-$version-linux-$arch.tar.gz"
 		else
-			release_url="https://dl.motty.page/releases/latest/motty-linux-$arch.tar.gz"
+			release_url="https://dl.github.com/javasopp/soppty/releases/latest/soppty-linux-$arch.tar.gz"
 		fi
 		"$work/viva-cli" package --target linux --arch "$arch" \
-			--program "$work/program-linux-$arch/motty" \
+			--program "$work/program-linux-$arch/soppty" \
 			--format pkgbuild --pkgbuild-url "$release_url" -o "$pkgbuild_dir" \
 			|| return 1
-		cp "$pkgbuild_dir/PKGBUILD" "$out/motty-$version-linux-$arch.PKGBUILD"
-		cp "$pkgbuild_dir/.SRCINFO" "$out/motty-$version-linux-$arch.SRCINFO"
+		cp "$pkgbuild_dir/PKGBUILD" "$out/soppty-$version-linux-$arch.PKGBUILD"
+		cp "$pkgbuild_dir/.SRCINFO" "$out/soppty-$version-linux-$arch.SRCINFO"
 	done
 fi
 if want windows; then
@@ -409,33 +409,33 @@ if want windows; then
 	done
 fi
 
-rm -rf "$out/Motty.app"
+rm -rf "$out/Soppty.app"
 
 if [ "$strict" = 1 ]; then
 	missing=0
 	have() { compgen -G "$out/$1" >/dev/null || { echo "   missing package: $1" >&2; missing=1; }; }
 	if want mac; then
-		have 'motty-*-darwin-arm64.dmg'
-		have 'motty-*-darwin-amd64.dmg'
+		have 'soppty-*-darwin-arm64.dmg'
+		have 'soppty-*-darwin-amd64.dmg'
 		# The zip is what the in-app updater downloads (update.StableName).
-		have 'motty-*-darwin-arm64.zip'
-		have 'motty-*-darwin-amd64.zip'
+		have 'soppty-*-darwin-arm64.zip'
+		have 'soppty-*-darwin-amd64.zip'
 	fi
 	if want linux; then
-		have 'motty-*-linux-arm64.tar.gz'
-		have 'motty-*-linux-amd64.tar.gz'
-		have 'motty_*_arm64.deb'
-		have 'motty_*_amd64.deb'
-		have 'motty-*-linux-arm64.PKGBUILD'
-		have 'motty-*-linux-amd64.PKGBUILD'
-		have 'motty-*-linux-arm64.SRCINFO'
-		have 'motty-*-linux-amd64.SRCINFO'
+		have 'soppty-*-linux-arm64.tar.gz'
+		have 'soppty-*-linux-amd64.tar.gz'
+		have 'soppty_*_arm64.deb'
+		have 'soppty_*_amd64.deb'
+		have 'soppty-*-linux-arm64.PKGBUILD'
+		have 'soppty-*-linux-amd64.PKGBUILD'
+		have 'soppty-*-linux-arm64.SRCINFO'
+		have 'soppty-*-linux-amd64.SRCINFO'
 	fi
 	if want windows; then
-		have 'motty-*-windows-amd64-setup.exe'
-		have 'motty-*-windows-arm64-setup.exe'
-		have 'motty-*-windows-amd64.zip'
-		have 'motty-*-windows-arm64.zip'
+		have 'soppty-*-windows-amd64-setup.exe'
+		have 'soppty-*-windows-arm64-setup.exe'
+		have 'soppty-*-windows-amd64.zip'
+		have 'soppty-*-windows-arm64.zip'
 	fi
 	[ "$missing" = 0 ] || { echo "refusing to upload an incomplete release" >&2; exit 1; }
 fi
@@ -443,19 +443,19 @@ fi
 # The update signature is what lets a Windows build update itself without a
 # code-signing certificate, and what binds a package to its version everywhere.
 signing_key=
-if [ -n "${MOTTY_UPDATE_SIGNING_KEY:-}" ]; then
+if [ -n "${SOPPTY_UPDATE_SIGNING_KEY:-}" ]; then
 	signing_key=$work/update.key
-	(umask 077 && printf '%s\n' "$MOTTY_UPDATE_SIGNING_KEY" >"$signing_key")
+	(umask 077 && printf '%s\n' "$SOPPTY_UPDATE_SIGNING_KEY" >"$signing_key")
 elif [ -n "$tag" ]; then
-	echo "MOTTY_UPDATE_SIGNING_KEY is not set: refusing to upload a release that cannot be updated in place" >&2
+	echo "SOPPTY_UPDATE_SIGNING_KEY is not set: refusing to upload a release that cannot be updated in place" >&2
 	exit 1
 else
-	echo "warning: MOTTY_UPDATE_SIGNING_KEY is not set; the packages will not be installable in place" >&2
+	echo "warning: SOPPTY_UPDATE_SIGNING_KEY is not set; the packages will not be installable in place" >&2
 fi
 if [ -n "$signing_key" ]; then
 	echo "== signing packages"
-	(cd "$work/motty" && go run ./tools/updatesign sign -key "$signing_key" -version "$version" -dir "$out")
-	(cd "$work/motty" && go run ./tools/updatesign verify -version "$version" -dir "$out")
+	(cd "$work/soppty" && go run ./tools/updatesign sign -key "$signing_key" -version "$version" -dir "$out")
+	(cd "$work/soppty" && go run ./tools/updatesign verify -version "$version" -dir "$out")
 fi
 
 if want mac && want linux && want windows; then
@@ -474,7 +474,7 @@ ls -l "$out" | awk 'NR>1 {printf "   %10d  %s\n", $5, $9}'
 cd "$here"
 
 echo "== release $tag"
-assets=("$out"/motty*)
+assets=("$out"/soppty*)
 # Only a run that built every platform in one place uploads a manifest. The
 # finalize step signs the whole matrix into one SIGNATURES; a per-platform one
 # would be overwritten by the other build job and leave its packages unsigned.
@@ -490,6 +490,6 @@ else
 		exit 1
 	fi
 	[ -n "$notes" ] || { echo "a release needs notes: pass --notes FILE (docs/releases/<version>.md)" >&2; exit 1; }
-	gh release create "$tag" --draft --title "Motty $tag" --target "$commit" --notes-file "$notes" "${assets[@]}"
+	gh release create "$tag" --draft --title "Soppty $tag" --target "$commit" --notes-file "$notes" "${assets[@]}"
 fi
 echo "   still a draft: the workflow publishes it after --sums verified the release"

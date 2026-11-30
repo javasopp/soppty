@@ -4,11 +4,11 @@ import (
 	"net/url"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/ai/store"
-	"motty/internal/i18n"
-	"motty/internal/workbench/icons"
 )
 
 // aiPreset is a provider the add dialog can fill in: its name, which API it

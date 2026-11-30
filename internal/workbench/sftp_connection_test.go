@@ -9,8 +9,8 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // separateConnectionRemote is the fixture a file panel sees over its own

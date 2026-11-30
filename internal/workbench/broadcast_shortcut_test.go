@@ -4,12 +4,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
 )
 
 // The broadcast key is the command palette's and the toolbar button's toggle on

@@ -10,7 +10,7 @@ import (
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
 
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 // The snippet picker also takes a command typed on the spot and sends it to the

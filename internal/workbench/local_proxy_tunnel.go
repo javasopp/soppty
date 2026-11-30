@@ -15,7 +15,7 @@ import (
 	"strings"
 	"time"
 
-	"motty/internal/portforward"
+	"github.com/javasopp/soppty/internal/portforward"
 )
 
 var errLocalProxyBinding = errors.New("local proxy: remote listener is not verified as private")

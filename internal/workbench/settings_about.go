@@ -7,11 +7,11 @@ import (
 	"sync"
 	"time"
 
+	"github.com/javasopp/soppty/assets"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/update"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/assets"
-	"motty/internal/i18n"
-	"motty/internal/update"
 )
 
 // Where the project and its community are. A moved group or site is changed in
@@ -20,9 +20,9 @@ const (
 	aboutQQURL      = "https://qm.qq.com/cgi-bin/qm/qr?k=&group_code=1131573299"
 	aboutWeChatURL  = "https://docs.qq.com/doc/DVXBGYnFFdm9UWkVP"
 	aboutDiscordURL = "https://discord.gg/6s5tn9H4p2"
-	aboutIssuesURL  = "https://github.com/t8y2/motty/issues"
-	aboutRepoURL    = "https://github.com/t8y2/motty"
-	aboutDocsURL    = "https://motty.page"
+	aboutIssuesURL  = "https://github.com/javasopp/soppty/issues"
+	aboutRepoURL    = "https://github.com/javasopp/soppty"
+	aboutDocsURL    = "https://github.com/javasopp/soppty"
 	aboutVivaURL    = "https://vivaui.dev"
 )
 
@@ -129,7 +129,7 @@ func readAboutFacts(info *debug.BuildInfo) aboutBuildInfo {
 			}
 		}
 	}
-	facts.copyText = "Motty " + facts.version + "\nplatform: " + facts.platform + "\nruntime: " + facts.runtime + "\n"
+	facts.copyText = "Soppty " + facts.version + "\nplatform: " + facts.platform + "\nruntime: " + facts.runtime + "\n"
 	if facts.build != "" {
 		facts.copyText += "build: " + facts.build + "\n"
 	}

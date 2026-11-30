@@ -9,14 +9,14 @@ import (
 	"sync"
 	"time"
 
+	"github.com/javasopp/soppty/internal/cmdhistory"
+	"github.com/javasopp/soppty/internal/completion"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/netclient"
+	"github.com/javasopp/soppty/internal/pathcomp"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/cmdhistory"
-	"motty/internal/completion"
-	"motty/internal/i18n"
-	"motty/internal/netclient"
-	"motty/internal/pathcomp"
 )
 
 // Command completion: the offline command/option catalog next to the command

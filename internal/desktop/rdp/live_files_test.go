@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/desktop"
+	"github.com/javasopp/soppty/internal/desktop"
 )
 
 // TestLiveFilesCopiedHereArePastedInExplorer is the end-to-end check of file
@@ -22,16 +22,16 @@ import (
 // remote Explorer from the very machine that pastes them, and the test can
 // compare what arrived:
 //
-//	MOTTY_RDP_PASTE_DIR  an empty folder the signed-in account may write to
+//	SOPPTY_RDP_PASTE_DIR  an empty folder the signed-in account may write to
 //
 // It signs in, copies a tree of files (a multi-chunk file, a folder with a
 // nested one, a name outside ASCII), opens that folder in Explorer, pastes, and
 // compares every file by SHA-256 and the folders by name.
 func TestLiveFilesCopiedHereArePastedInExplorer(t *testing.T) {
 	config := liveEnv(t)
-	dest := os.Getenv("MOTTY_RDP_PASTE_DIR")
+	dest := os.Getenv("SOPPTY_RDP_PASTE_DIR")
 	if dest == "" {
-		t.Skip("MOTTY_RDP_PASTE_DIR not set")
+		t.Skip("SOPPTY_RDP_PASTE_DIR not set")
 	}
 	opts := desktop.Options{
 		Username: config.user, Domain: config.domain, Password: config.password, Clipboard: true,
@@ -338,7 +338,7 @@ func TestLiveTextCopiedOnTheServerArrivesHere(t *testing.T) {
 	}
 	pump(t, session, view, 3*time.Second, func() bool { return false })
 
-	want := "motty-clipboard-text"
+	want := "soppty-clipboard-text"
 	liveChord(t, session, desktop.KeyMeta, desktop.KeyEvent{Rune: 'r'})
 	pump(t, session, view, 2*time.Second, func() bool { return false })
 	liveType(t, session, want)

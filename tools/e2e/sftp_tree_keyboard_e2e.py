@@ -73,12 +73,12 @@ def wait_for_selected_row(process: subprocess.Popen) -> str:
 
 
 def verify() -> None:
-    with tempfile.TemporaryDirectory(prefix="motty-sftp-tree-e2e-") as scratch:
+    with tempfile.TemporaryDirectory(prefix="soppty-sftp-tree-e2e-") as scratch:
         root = Path(scratch)
-        binary = Path(os.environ.get("MOTTY_HEAD", str(root / "motty-head")))
+        binary = Path(os.environ.get("SOPPTY_HEAD", str(root / "soppty-head")))
         server_binary = root / "e2esshd"
-        if "MOTTY_HEAD" not in os.environ:
-            subprocess.run(["go", "build", "-tags", "vivahead", "-o", str(binary), "./cmd/motty"], cwd=ROOT, check=True)
+        if "SOPPTY_HEAD" not in os.environ:
+            subprocess.run(["go", "build", "-tags", "vivahead", "-o", str(binary), "./cmd/soppty"], cwd=ROOT, check=True)
         subprocess.run(["go", "build", "-o", str(server_binary), "."], cwd=ROOT / "tools/e2esshd", check=True)
         port = free_loopback_port()
         server = subprocess.Popen([str(server_binary), str(port)], cwd=ROOT,
@@ -89,11 +89,11 @@ def verify() -> None:
             if ready != f"listening on 127.0.0.1:{port}":
                 raise AssertionError(f"loopback server did not start: {ready!r}")
             home = root / "home"
-            data = home / "motty-data"
+            data = home / "soppty-data"
             data.mkdir(parents=True)
             process = subprocess.Popen([str(binary)], cwd=ROOT,
                                        env=dict(os.environ, VIVA_HEADLESS="1", HOME=str(home),
-                                                MOTTY_DATA_DIR=str(data), MOTTY_LANG="en"),
+                                                SOPPTY_DATA_DIR=str(data), SOPPTY_LANG="en"),
                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                        stderr=subprocess.PIPE, text=True, bufsize=1)
             try:

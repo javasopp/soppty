@@ -2,9 +2,9 @@ package workbench
 
 import (
 	"encoding/json"
-	"motty/internal/ai/store"
-	"motty/internal/backup"
-	"motty/internal/configstore"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/backup"
+	"github.com/javasopp/soppty/internal/configstore"
 	"os"
 	"testing"
 )
@@ -35,7 +35,7 @@ func TestCLIRecordsHaveLegacySafeIndependentOwnership(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if path := os.Getenv("MOTTY_LEGACY_RECORD_FIXTURE"); path != "" {
+	if path := os.Getenv("SOPPTY_LEGACY_RECORD_FIXTURE"); path != "" {
 		raw, _ := json.Marshal(entries)
 		if err := os.WriteFile(path, raw, 0600); err != nil {
 			t.Fatal(err)

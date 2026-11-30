@@ -5,10 +5,10 @@ import (
 	"math"
 	"time"
 
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/workbench/icons"
 )
 
 var remoteRefreshIntervals = [...]time.Duration{5 * time.Second, 10 * time.Second, 30 * time.Second, time.Minute, 5 * time.Minute}

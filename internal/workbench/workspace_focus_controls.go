@@ -1,9 +1,9 @@
 package workbench
 
 import (
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	layoutcore "motty/internal/workspace"
 )
 
 func (state *State) declarePaneMaximizeButton(c ui.C, id layoutcore.PaneID) {

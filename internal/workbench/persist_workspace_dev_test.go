@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/backup"
+	"github.com/javasopp/soppty/internal/configstore"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/backup"
-	"motty/internal/configstore"
-	layoutcore "motty/internal/workspace"
 )
 
 func saveDevelopmentWorkspace(t *testing.T, path, workspace string) {

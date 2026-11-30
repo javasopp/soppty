@@ -4,14 +4,14 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"motty/internal/desktop"
+	"github.com/javasopp/soppty/internal/desktop"
 	"reflect"
 	"slices"
 	"sort"
 	"strings"
 
-	"motty/internal/buildinfo"
-	"motty/internal/configstore"
+	"github.com/javasopp/soppty/internal/buildinfo"
+	"github.com/javasopp/soppty/internal/configstore"
 )
 
 // savedFieldChange names one top-level field of savedState that differs

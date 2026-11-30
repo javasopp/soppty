@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 // The drawer only routes on the terminal page, like the snippet picker it wraps.

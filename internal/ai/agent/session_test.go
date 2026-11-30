@@ -4,9 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/tools"
 	"strings"
 	"testing"
 )

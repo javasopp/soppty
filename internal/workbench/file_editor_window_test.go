@@ -5,11 +5,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/sftpclient"
 )
 
 // A save in flight must look like work in progress, not like a finished save:

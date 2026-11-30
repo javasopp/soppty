@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/localshell"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/localshell"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 func TestNewWorkspaceTemplateValidatesAndStabilizesInput(t *testing.T) {

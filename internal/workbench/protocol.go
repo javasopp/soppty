@@ -11,14 +11,14 @@ import (
 	"sync"
 	"time"
 
-	"motty/internal/charset"
-	"motty/internal/desktop"
-	"motty/internal/localshell"
-	"motty/internal/serial"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconfig"
-	"motty/internal/sshconn"
-	"motty/internal/telnet"
+	"github.com/javasopp/soppty/internal/charset"
+	"github.com/javasopp/soppty/internal/desktop"
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/serial"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconfig"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/telnet"
 )
 
 // A host is reached over SSH unless it says otherwise. Telnet and a serial port

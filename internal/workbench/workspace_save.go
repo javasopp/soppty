@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	layoutcore "motty/internal/workspace"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"

@@ -1,6 +1,6 @@
 # Development builds
 
-Motty has two kinds of build: the release build, which is what users install,
+Soppty has two kinds of build: the release build, which is what users install,
 and the development build, which you run while changing the code. This page
 covers how to launch one, where its data lives, how it is signed on macOS, and
 which storage format it writes.
@@ -13,7 +13,7 @@ Build and launch one development binary with:
 make run
 ```
 
-The binary is built with `-tags dev`, so its window and tray say `Motty Dev`
+The binary is built with `-tags dev`, so its window and tray say `Soppty Dev`
 and its Dock icon carries a red `DEV` badge. The logo and wordmark inside the
 window are the release ones, so the interface itself looks like what ships and
 the running copy is still told apart at a glance.
@@ -40,8 +40,8 @@ record /tmp/new-host 800 60 input
 
 ## Data directories
 
-Development builds use `motty-dev` under the platform's configuration
-directory, separate from the release build's unchanged `motty` directory.
+Development builds use `soppty-dev` under the platform's configuration
+directory, separate from the release build's unchanged `soppty` directory.
 Their vault keys also use a separate system-secret namespace, so the two
 default copies can run side by side without upgrading each other's databases.
 
@@ -51,22 +51,22 @@ profile without changing it, copies hosts, shared settings and trusted keys,
 and optionally re-encrypts saved passwords under the development key. It never
 copies open sessions or cloud logins. Closing the dialog postpones the choice;
 failures stay visible and unfinished imports can resume without replacing
-current hosts or passwords. Existing profiles and explicit `MOTTY_DATA_DIR`
+current hosts or passwords. Existing profiles and explicit `SOPPTY_DATA_DIR`
 profiles are not auto-imported, but they can still restore an encrypted backup
 through Backup & sync.
 
-`MOTTY_DATA_DIR` still overrides the directory. Use disposable data and test
+`SOPPTY_DATA_DIR` still overrides the directory. Use disposable data and test
 credentials for destructive tests: profiles within one build variant still
 share its system-secret namespace. Never point a development build at
 production data or configure production cloud sync unless that shared access is
-intentional. Portable development builds use `motty-dev-data`, not
-`motty-data`.
+intentional. Portable development builds use `soppty-dev-data`, not
+`soppty-data`.
 
 ## macOS signing
 
 On macOS the standard entry creates or reuses a private local development
 signing identity under
-`~/Library/Application Support/motty/development-signing`. The first access
+`~/Library/Application Support/soppty/development-signing`. The first access
 may require one system Keychain authorization. Subsequent content-different
 rebuilds reuse that authorization while the same identity and unlocked Keychain
 remain available. This does not bypass a locked Keychain, a changed ACL or an
@@ -74,10 +74,10 @@ explicit identity change. A signing or verification failure stops the launch
 instead of silently running an unsigned build.
 
 Use an explicit certificate without creating the default identity with
-`MOTTY_DEV_SIGN_IDENTITY='Developer ID Application: …' make run`. Use
-`MOTTY_DEV_SIGN_IDENTITY=none make run` only for an intentional unsigned run;
-the entry warns that Keychain authorization may repeat. `go run ./cmd/motty`
-is release behaviour, while `go run -tags dev ./cmd/motty` bypasses the signing
+`SOPPTY_DEV_SIGN_IDENTITY='Developer ID Application: …' make run`. Use
+`SOPPTY_DEV_SIGN_IDENTITY=none make run` only for an intentional unsigned run;
+the entry warns that Keychain authorization may repeat. `go run ./cmd/soppty`
+is release behaviour, while `go run -tags dev ./cmd/soppty` bypasses the signing
 helper and is intended only for diagnosis.
 
 ## Storage compatibility

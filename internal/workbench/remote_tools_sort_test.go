@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/remotetools"
 	"github.com/vivaui/viva/components"
-	"motty/internal/remotetools"
 )
 
 func TestRemoteProcessColumnsSortByTheirDisplayedTypes(t *testing.T) {

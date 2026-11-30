@@ -11,13 +11,13 @@ import (
 	"sync"
 	"time"
 
+	"github.com/javasopp/soppty/internal/filecontent"
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/document"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/filecontent"
-	"motty/internal/sftpclient"
 )
 
 type fileWindowManager struct {

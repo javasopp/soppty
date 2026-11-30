@@ -8,10 +8,10 @@ import (
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 
-	"motty/internal/configstore"
-	"motty/internal/sshconn"
-	"motty/internal/vault"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/vault"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 type hostDialogMode uint8

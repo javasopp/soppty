@@ -6,7 +6,7 @@ import (
 	"io"
 	"time"
 
-	"motty/internal/zmodem"
+	"github.com/javasopp/soppty/internal/zmodem"
 )
 
 type senderState uint8

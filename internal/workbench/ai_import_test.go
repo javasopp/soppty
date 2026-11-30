@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/aiproviderimport"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/ai/store"
-	"motty/internal/aiproviderimport"
 )
 
 func importCandidate(name, kind, base, key string, models ...string) aiproviderimport.Candidate {

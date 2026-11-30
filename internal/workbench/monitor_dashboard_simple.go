@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"math"
 
+	"github.com/javasopp/soppty/internal/monitoring"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/monitoring"
 )
 
 // paintDashboardSimpleHead paints the simple view's column headings. It is part

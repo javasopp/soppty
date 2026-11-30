@@ -3,11 +3,11 @@ package workbench
 import (
 	"strings"
 
+	"github.com/javasopp/soppty/internal/ai/cli"
+	"github.com/javasopp/soppty/internal/ai/store"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/ai/cli"
-	"motty/internal/ai/store"
 )
 
 // aiFormRoot names the provider form's controls in the page it is declared in.

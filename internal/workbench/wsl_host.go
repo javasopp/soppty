@@ -6,9 +6,9 @@ import (
 	"strings"
 	"unicode"
 
-	"motty/internal/i18n"
-	"motty/internal/localshell"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 func validWSLEndpoint(host Host) bool {

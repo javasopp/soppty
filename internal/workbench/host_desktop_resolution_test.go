@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/i18n"
+	"github.com/javasopp/soppty/internal/i18n"
 )
 
 func TestParseDesktopSize(t *testing.T) {

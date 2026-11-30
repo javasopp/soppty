@@ -13,8 +13,8 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/javasopp/soppty/internal/configstore"
 	"github.com/vivaui/viva/app"
-	"motty/internal/configstore"
 )
 
 func (s *State) importNotes() {

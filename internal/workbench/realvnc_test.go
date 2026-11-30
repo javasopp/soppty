@@ -14,12 +14,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/desktop"
+	"github.com/javasopp/soppty/internal/desktop/pins"
+	"github.com/javasopp/soppty/internal/rfb"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/vault"
 	"github.com/vivaui/viva/text"
-	"motty/internal/desktop"
-	"motty/internal/desktop/pins"
-	"motty/internal/rfb"
-	"motty/internal/sshconn"
-	"motty/internal/vault"
 )
 
 type encryptedVNC struct{ *pictureOnly }

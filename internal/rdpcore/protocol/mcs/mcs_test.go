@@ -6,7 +6,7 @@ import (
 	"log/slog"
 	"testing"
 
-	"motty/internal/rdpcore/protocol/ber"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/ber"
 )
 
 func TestConnectInitialEncode(t *testing.T) {

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/localshell"
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 // startIntegratedIn starts the integration command the way a server runs it, in

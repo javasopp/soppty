@@ -5,10 +5,10 @@ package workbench
 import (
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 // The group tree is a pane beside the host list, so the list and grid layouts

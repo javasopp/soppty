@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/localshell"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/localshell"
 )
 
 func windowsShellChoices(t *testing.T) []localshell.Choice {

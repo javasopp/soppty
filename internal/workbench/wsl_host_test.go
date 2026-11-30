@@ -8,13 +8,13 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
-	"motty/internal/localshell"
-	"motty/internal/remotestats"
-	"motty/internal/sshconn"
 )
 
 func TestSavedWSLHostKeepsItsCatalogIdentityAndSettings(t *testing.T) {

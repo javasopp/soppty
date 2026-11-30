@@ -16,26 +16,26 @@ import (
 )
 
 // The installer fixture records the actual CreateProcess command line. It
-// never installs anything or opens Motty, including for a real-looking /D= path.
+// never installs anything or opens Soppty, including for a real-looking /D= path.
 func TestMain(m *testing.M) {
-	if os.Getenv("MOTTY_TEST_HOLD_IMAGE") == "1" {
+	if os.Getenv("SOPPTY_TEST_HOLD_IMAGE") == "1" {
 		fmt.Fprintln(os.Stdout, "ready")
 		io.Copy(io.Discard, os.Stdin)
 		os.Exit(0)
 	}
-	if output := os.Getenv("MOTTY_TEST_INSTALLER_COMMAND_LINE"); output != "" {
+	if output := os.Getenv("SOPPTY_TEST_INSTALLER_COMMAND_LINE"); output != "" {
 		line := windows.UTF16PtrToString(windows.GetCommandLine())
 		if err := os.WriteFile(output, []byte(line), 0600); err != nil {
 			os.Exit(1)
 		}
-		if target := os.Getenv("MOTTY_TEST_INSTALL_TARGET"); target != "" {
+		if target := os.Getenv("SOPPTY_TEST_INSTALL_TARGET"); target != "" {
 			if _, err := os.Stat(target); !os.IsNotExist(err) {
 				os.Exit(2)
 			}
 			if err := os.WriteFile(target, []byte("new image"), 0700); err != nil {
 				os.Exit(3)
 			}
-			if os.Getenv("MOTTY_TEST_INSTALL_FAIL") == "1" {
+			if os.Getenv("SOPPTY_TEST_INSTALL_FAIL") == "1" {
 				os.Exit(4)
 			}
 		}
@@ -59,11 +59,11 @@ func testWindowsUpdateWithRunningMCPImage(t *testing.T, fail bool) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(t.TempDir(), "Motty 自定义目录")
+	root := filepath.Join(t.TempDir(), "Soppty 自定义目录")
 	if err := os.Mkdir(root, 0700); err != nil {
 		t.Fatal(err)
 	}
-	exe := filepath.Join(root, "motty.exe")
+	exe := filepath.Join(root, "soppty.exe")
 	if err := copyExecutable(self, exe); err != nil {
 		t.Fatal(err)
 	}
@@ -73,7 +73,7 @@ func testWindowsUpdateWithRunningMCPImage(t *testing.T, fail bool) {
 	}
 	want := sha256.Sum256(original)
 	child := exec.Command(exe)
-	child.Env = append(os.Environ(), "MOTTY_TEST_HOLD_IMAGE=1")
+	child.Env = append(os.Environ(), "SOPPTY_TEST_HOLD_IMAGE=1")
 	input, err := child.StdinPipe()
 	if err != nil {
 		t.Fatal(err)
@@ -96,10 +96,10 @@ func testWindowsUpdateWithRunningMCPImage(t *testing.T, fail bool) {
 	if err := copyExecutable(self, installer); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("MOTTY_TEST_INSTALLER_COMMAND_LINE", filepath.Join(t.TempDir(), "args.txt"))
-	t.Setenv("MOTTY_TEST_INSTALL_TARGET", exe)
+	t.Setenv("SOPPTY_TEST_INSTALLER_COMMAND_LINE", filepath.Join(t.TempDir(), "args.txt"))
+	t.Setenv("SOPPTY_TEST_INSTALL_TARGET", exe)
 	if fail {
-		t.Setenv("MOTTY_TEST_INSTALL_FAIL", "1")
+		t.Setenv("SOPPTY_TEST_INSTALL_FAIL", "1")
 	}
 	err = (Job{Staged: installer, Root: root, Exe: exe}).applyWindows()
 	if (err != nil) != fail {
@@ -123,7 +123,7 @@ func testWindowsUpdateWithRunningMCPImage(t *testing.T, fail bool) {
 	if err := child.Wait(); err != nil {
 		t.Fatal(err)
 	}
-	cleanRetiredExecutables(root, ".motty.exe-update-")
+	cleanRetiredExecutables(root, ".soppty.exe-update-")
 	entries, _ := os.ReadDir(root)
 	if len(entries) != 1 {
 		t.Fatalf("retired image not cleaned after process exit: %v", entries)
@@ -135,17 +135,17 @@ func TestWindowsPortableUpdateKeepsMappedProcessesAndData(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	root := filepath.Join(t.TempDir(), "Portable Motty")
-	dataDir := filepath.Join(root, "motty-data")
+	root := filepath.Join(t.TempDir(), "Portable Soppty")
+	dataDir := filepath.Join(root, "soppty-data")
 	if err := os.MkdirAll(dataDir, 0700); err != nil {
 		t.Fatal(err)
 	}
-	exe := filepath.Join(root, "motty.exe")
+	exe := filepath.Join(root, "soppty.exe")
 	if err := copyExecutable(self, exe); err != nil {
 		t.Fatal(err)
 	}
 	child := exec.Command(exe)
-	child.Env = append(os.Environ(), "MOTTY_TEST_HOLD_IMAGE=1")
+	child.Env = append(os.Environ(), "SOPPTY_TEST_HOLD_IMAGE=1")
 	input, err := child.StdinPipe()
 	if err != nil {
 		t.Fatal(err)
@@ -161,7 +161,7 @@ func TestWindowsPortableUpdateKeepsMappedProcessesAndData(t *testing.T) {
 	if line, err := bufio.NewReader(output).ReadString('\n'); err != nil || strings.TrimSpace(line) != "ready" {
 		t.Fatalf("mapped process not ready: %q %v", line, err)
 	}
-	staged := filepath.Join(t.TempDir(), "motty.exe")
+	staged := filepath.Join(t.TempDir(), "soppty.exe")
 	if err := copyExecutable(self, staged); err != nil {
 		t.Fatal(err)
 	}
@@ -198,19 +198,19 @@ func TestWindowsInstallerKeepsTheExactCustomDirectory(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	installer := filepath.Join(t.TempDir(), "Motty 更新 setup.exe")
+	installer := filepath.Join(t.TempDir(), "Soppty 更新 setup.exe")
 	if err := copyExecutable(exe, installer); err != nil {
 		t.Fatal(err)
 	}
 	for _, root := range []string{
-		`D:\Program Files\motty`,
-		`D:\开发 工具\Motty & SSH`,
-		`C:\Users\me\AppData\Local\Programs\Motty`,
+		`D:\Program Files\soppty`,
+		`D:\开发 工具\Soppty & SSH`,
+		`C:\Users\me\AppData\Local\Programs\Soppty`,
 		`D:\`,
 	} {
 		t.Run(root, func(t *testing.T) {
 			output := filepath.Join(t.TempDir(), "command-line.txt")
-			t.Setenv("MOTTY_TEST_INSTALLER_COMMAND_LINE", output)
+			t.Setenv("SOPPTY_TEST_INSTALLER_COMMAND_LINE", output)
 			if err := (Job{Staged: installer, Root: root}).runWindowsInstaller(); err != nil {
 				t.Fatal(err)
 			}

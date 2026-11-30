@@ -17,11 +17,11 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/javasopp/soppty/internal/completion"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app/proxy"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/completion"
-	"motty/internal/configstore"
-	"motty/internal/i18n"
 )
 
 func TestInlineSettingDisablesGhostButKeepsManualCompletion(t *testing.T) {

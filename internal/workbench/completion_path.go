@@ -10,12 +10,12 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"motty/internal/cmdhistory"
-	"motty/internal/completion"
-	"motty/internal/localshell"
-	"motty/internal/pathcomp"
-	"motty/internal/sftpclient"
-	"motty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/cmdhistory"
+	"github.com/javasopp/soppty/internal/completion"
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/pathcomp"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/shellkind"
 )
 
 // Path completion: the files of the shell's own machine offered where a

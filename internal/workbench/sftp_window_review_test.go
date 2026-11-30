@@ -13,11 +13,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sftpclient"
 )
 
 func TestSFTPWindowSortHeadersPreserveSelectionAndRefreshOrder(t *testing.T) {
@@ -395,7 +395,7 @@ func TestSFTPWindowDropOverlayKeepsTargetsAndShowsDirection(t *testing.T) {
 				if !contains(state.messages.SFTPWindow.DropUploadHint) || !contains(w.view.path) {
 					t.Fatal("upload overlay lost direction or target")
 				}
-				if dir := os.Getenv("MOTTY_SFTP_WINDOW_SCREENSHOT_DIR"); dir != "" {
+				if dir := os.Getenv("SOPPTY_SFTP_WINDOW_SCREENSHOT_DIR"); dir != "" {
 					os.MkdirAll(dir, 0700)
 					view.Screenshot(filepath.Join(dir, fmt.Sprintf("overlay-%.2f-light-%t.png", scale, light)))
 				}

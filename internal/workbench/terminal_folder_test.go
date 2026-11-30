@@ -5,10 +5,10 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/localshell"
-	"motty/internal/term"
 )
 
 func TestTerminalFolderShortcutOpensFocusedLocalDirectory(t *testing.T) {

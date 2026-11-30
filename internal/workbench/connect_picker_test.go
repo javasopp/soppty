@@ -2,7 +2,7 @@ package workbench
 
 import (
 	"fmt"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"slices"
 	"testing"
 	"time"

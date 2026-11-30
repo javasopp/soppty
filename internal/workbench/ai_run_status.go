@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"motty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/llm"
 )
 
 type aiRunPhase uint8

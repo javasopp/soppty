@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sftpclient"
 )
 
 // searchResultPaths lists the results as folder/name.

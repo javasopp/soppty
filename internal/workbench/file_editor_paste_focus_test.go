@@ -4,11 +4,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/filecontent"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
 	"github.com/vivaui/viva/text"
-	"motty/internal/filecontent"
 )
 
 func remoteDocumentInWindow(t *testing.T, state *State, body string) (*fileWindowManager, *fileDocument) {

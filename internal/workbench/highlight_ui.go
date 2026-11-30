@@ -9,8 +9,8 @@ import (
 	"slices"
 	"strings"
 
-	"motty/internal/highlight"
-	"motty/internal/workbench/icons"
+	"github.com/javasopp/soppty/internal/highlight"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"

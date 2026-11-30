@@ -6,12 +6,12 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/term"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sshconn"
-	"motty/internal/term"
-	layoutcore "motty/internal/workspace"
 )
 
 // spinnerStep is how long a spinner spoke stays lit.

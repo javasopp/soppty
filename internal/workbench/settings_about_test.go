@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/i18n"
 )
 
 func TestAboutBuildMetadataAndMissingInformation(t *testing.T) {
@@ -81,7 +81,7 @@ func TestAboutShowsTheBuildAndOpensTheCommunityLinks(t *testing.T) {
 	}
 
 	state.Click(hitAboutCopyInfo)
-	for _, want := range []string{"Motty " + facts.version, "platform: " + facts.platform, "runtime: " + facts.runtime} {
+	for _, want := range []string{"Soppty " + facts.version, "platform: " + facts.platform, "runtime: " + facts.runtime} {
 		if !strings.Contains(copied, want) {
 			t.Errorf("the copied version info %q does not name %q", copied, want)
 		}

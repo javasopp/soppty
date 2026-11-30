@@ -8,10 +8,10 @@ import (
 	"strings"
 	"time"
 
-	"motty/internal/ai/capture"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/tools"
-	"motty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/ai/capture"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/shellkind"
 )
 
 // aiExec is one command the assistant typed into a visible terminal and is

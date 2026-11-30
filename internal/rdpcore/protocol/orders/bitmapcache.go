@@ -2,7 +2,7 @@ package orders
 
 import (
 	"encoding/binary"
-	"motty/internal/rdpcore/protocol/rle"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/rle"
 )
 
 // CachedBitmap stores a single bitmap cache entry, normalized to 32bpp BGRX.

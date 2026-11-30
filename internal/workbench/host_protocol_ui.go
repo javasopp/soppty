@@ -6,11 +6,11 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/serial"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/serial"
-	"motty/internal/sshconn"
 )
 
 // The protocol part of the host dialog: which way the host is reached, and for

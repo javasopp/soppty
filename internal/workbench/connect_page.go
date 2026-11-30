@@ -6,11 +6,11 @@ import (
 	"math"
 	"time"
 
+	"github.com/javasopp/soppty/internal/desktop/rdp"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/desktop/rdp"
-	"motty/internal/sshconn"
 )
 
 // hitConnLegacyTLS is the failure page's action that allows the legacy TLS

@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
 )
 
 // fullscreenDesktopState is a state whose one page is a fullscreen desktop: the

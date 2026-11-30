@@ -3,11 +3,11 @@ package workbench
 import (
 	"fmt"
 
+	"github.com/javasopp/soppty/internal/sessionlog"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sessionlog"
-	"motty/internal/sshconn"
 )
 
 // The confirmation before a live session is reconnected or disconnected.

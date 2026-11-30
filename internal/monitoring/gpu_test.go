@@ -2,8 +2,8 @@ package monitoring
 
 import (
 	"encoding/json"
+	"github.com/javasopp/soppty/internal/remotestats"
 	"math"
-	"motty/internal/remotestats"
 	"testing"
 	"time"
 )

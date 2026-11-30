@@ -4,9 +4,9 @@ import (
 	"math"
 	"unicode/utf8"
 
+	"github.com/javasopp/soppty/internal/highlight"
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/highlight"
-	"motty/internal/term"
 )
 
 // The terminal's fixed-pitch font size and the margins around its grid.

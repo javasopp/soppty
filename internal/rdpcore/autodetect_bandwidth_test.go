@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/rdpcore/protocol/fastpath"
-	"motty/internal/rdpcore/protocol/mcs"
-	"motty/internal/rdpcore/protocol/pdu"
-	"motty/internal/rdpcore/protocol/sec"
-	"motty/internal/rdpcore/protocol/tpkt"
-	"motty/internal/rdpcore/protocol/x224"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/fastpath"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/mcs"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/pdu"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/sec"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/tpkt"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/x224"
 )
 
 func TestContinuousBandwidthCountsOrdinaryPDUsDuringFinalizationAndReceive(t *testing.T) {

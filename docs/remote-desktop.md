@@ -92,7 +92,7 @@ type Session interface {
   out; the rest of the picture, the edge included, keeps its clicks. The
   same chord restores the window.
   `Ctrl+Alt+G` still releases the keyboard. Fullscreen exits if the connection
-  ends, another page is activated, or a Motty dialog needs attention. The
+  ends, another page is activated, or a Soppty dialog needs attention. The
   fullscreen frame is not saved as the next launch's window placement.
 * RDP tabs offer **Show network latency (RTT)** in the tab menu, sharing the
   existing latency display preference with SSH terminals (off by default).
@@ -132,7 +132,7 @@ type Session interface {
   server rasterized for another size. The status line reads 100% for a picture
   at its own size.
 * Pointer events with left, middle, right, wheel notches, and the held modifiers.
-* Focus capture: while the picture has the focus, none of Motty's shortcuts run
+* Focus capture: while the picture has the focus, none of Soppty's shortcuts run
   and the keys go to the remote. `Ctrl+Alt+G` releases the keyboard (the status
   line says so) and takes it again. The shortcut handler returns before any
   configured shortcut sees the chord.
@@ -191,7 +191,7 @@ DesktopSize; pointer, key and cut-text messages.
 * **VNC Authentication is weak**: DES with at most eight password characters and a
   challenge that crosses the network in the clear, so a captured exchange can be
   searched offline. The tab says "Not encrypted" and the log warns. Use
-  **Connect through SSH**: the host's address is then the SSH server; Motty uses the
+  **Connect through SSH**: the host's address is then the SSH server; Soppty uses the
   saved SSH host with the same address and account (its port, algorithms and
   jump route) or plain SSH on port 22, asks the SSH questions first, and dials
   `127.0.0.1:<port>` from the SSH server through a `direct-tcpip` channel.
@@ -252,7 +252,7 @@ DesktopSize; pointer, key and cut-text messages.
 ## Verification
 
 `tools/live/vnc_live.sh` starts throwaway servers and runs the live tests of
-`internal/rfb` (`MOTTY_VNC_ADDR` and friends; skipped without them). What was
+`internal/rfb` (`SOPPTY_VNC_ADDR` and friends; skipped without them). What was
 exercised on real servers when this landed: KasmVNC `Xvnc` on the Linux test
 machine (None and VNC Authentication, every encoding, window moves drawn,
 DesktopSize, key events seen by `xev`) and TigerVNC in Docker (the same, plus
@@ -269,8 +269,8 @@ Physical keyboard and pointer interaction in a native window, IME composition,
 hidden or covered windows, and a Windows server still need
 manual testing. Apple Remote Desktop authentication (macOS Screen Sharing) is
 covered by the protocol tests in `internal/rfb/ard_test.go`; a run against a
-real Mac still needs `MOTTY_VNC_ADDR`, `MOTTY_VNC_USERNAME` and
-`MOTTY_VNC_PASSWORD`.
+real Mac still needs `SOPPTY_VNC_ADDR`, `SOPPTY_VNC_USERNAME` and
+`SOPPTY_VNC_PASSWORD`.
 
 ## RDP
 
@@ -289,14 +289,14 @@ The grdp family (x90skysn3k, nakagami, icodeface) is GPL-3.0 and cannot be used 
 this Apache-2.0 project. gopher-rdp was chosen because it is the only one of the two
 that is a native-Windows-oriented client, and it was tried first: its demo logic
 ran against the Windows 11 test machine (NLA on) and connected, authenticated and
-drew the logon screen before any Motty code was written.
+drew the logon screen before any Soppty code was written.
 
 **It is a copy, not a dependency** (`internal/rdpcore`, see its `NOTICE.md`, origin
 commit `bfc357b`, licence kept): the library hard-codes `net.DialTimeout` (no SSH
 tunnel or proxy) and `InsecureSkipVerify: true` with no hook to see the certificate
 (no pinning), starts 14 logon attempts for one wrong password (account lockout), and
 carries 20,000 lines for audio input, drive, printer, camera and USB redirection
-that Motty does not expose; the audio output channel was reimplemented
+that Soppty does not expose; the audio output channel was reimplemented
 (`internal/rdpcore/protocol/rdpsnd`). 37,000 lines remain in the tree (24,000 of code, the rest tests). It is
 a fork that does not track upstream; `NOTICE.md` lists every change. The cost of
 the copy in the stripped macOS binary is +1.04 MB (19.53 MB to 20.57 MB), with no new
@@ -370,7 +370,7 @@ in Fit mode, including fullscreen transitions; otherwise the picture is scaled.
 
 ### The pointer
 
-The server names the pointer's shape and Motty shows it as this system's
+The server names the pointer's shape and Soppty shows it as this system's
 cursor, so the remote's arrow, I-beam and resize shapes are the ones the
 remote system drew (`internal/desktop/rdp/session.go`, `desktop.PointerShape`).
 A hidden pointer hides this one; a system pointer is the ordinary arrow.
@@ -378,7 +378,7 @@ A hidden pointer hides this one; a system pointer is the ordinary arrow.
 One kind of shape a system cursor image cannot express on its own: the
 monochrome inverting pointers of Windows' **Windows Inverted** schemes, whose
 body shows the inverse of whatever is behind it (MS-RDPBCGR's AND/XOR masks,
-`XOR=1` over `AND=1`). Motty keeps those pixels apart in the decode
+`XOR=1` over `AND=1`). Soppty keeps those pixels apart in the decode
 (`internal/rdpcore/protocol/pointer`: `PointerUpdate.Invert`) instead of
 picking a color for them, and for the pointer's place makes a cursor image in
 which each of them is the inverse of the picture under it read from the
@@ -440,7 +440,7 @@ The password is asked on the same connection after the certificate (so a server
 that was not trusted never sees it), with autofill and "save" through the vault
 under `password:rdp:<user>@<host>:<port>`. A wrong password is tried once: Windows
 counts every failed NLA logon towards the account lockout (10 on the test machine);
-Motty reports the refusal and asks again. xrdp checks the password after the
+Soppty reports the refusal and asks again. xrdp checks the password after the
 handshake and shows its own login screen, so a wrong one there is not detected by the
 client. "Connect through SSH" uses the first saved SSH host with the same address
 (or plain SSH on port 22), as VNC does; a jump route reaches the RDP port from
@@ -492,7 +492,7 @@ something new is copied here. The host's clipboard
 sharing must be on and the server must negotiate file transfer; a drop on a
 connection that cannot take files says why in a notice.
 
-Nothing is sent when the files are copied. Motty announces `FileGroupDescriptorW`
+Nothing is sent when the files are copied. Soppty announces `FileGroupDescriptorW`
 and `FileContents`; when the remote user pastes, the server asks for the list
 (names relative to the copied entries, sizes, times, folders before what is in
 them) and then for each file's size and byte ranges, which are read from this
@@ -517,7 +517,7 @@ it walks folders; a second copy made meanwhile replaces a waiting one.
 A picture on this computer's clipboard — a screenshot, one copied from a browser
 or a viewer — pastes on the server the way `mstsc` carries it (MS-RDPECLIP, a
 `CF_DIB` image): copy it here, then press that application's paste shortcut in the
-remote window, or use its own Paste command. Motty reads the system clipboard when
+remote window, or use its own Paste command. Soppty reads the system clipboard when
 the remote is about to be pasted into — the pointer pressed in the picture or a
 paste chord typed — and announces the picture when the clipboard holds one and no
 text, so an application that takes pictures gets the image and one that takes only
@@ -533,7 +533,7 @@ this computer.
 ### Copying files from the server
 
 Files copied on the server come back through the same protocol: the server
-announces `FileGroupDescriptorW` and `FileContents`, and Motty reads the list and
+announces `FileGroupDescriptorW` and `FileContents`, and Soppty reads the list and
 each file's bytes into a private directory under the system temporary
 directory. The top-level entries are then put on this computer's clipboard as a
 file list (`CF_HDROP` on Windows, file URLs on macOS, `text/uri-list` and
@@ -592,7 +592,7 @@ desktops are shown the process also sets a soft heap limit derived from their
 pictures (32 bytes per pixel plus a fixed base and the bitmap cache, with
 headroom; 512 MiB floor, 4 GiB ceiling), so Go's doubling of a large live heap
 does not turn a 5K desktop into a gigabyte. It is removed when the last desktop
-closes; `MOTTY_MEMORY_LIMIT_MIB` overrides it for measurements. The decoders are
+closes; `SOPPTY_MEMORY_LIMIT_MIB` overrides it for measurements. The decoders are
 fuzzed (`fuzz_test.go`,
 `go test ./internal/rdpcore -run '^$' -fuzz FuzzZGFX -parallel 3`; fuzzing found
 several faults in the upstream decoders, all fixed with their inputs kept in
@@ -610,7 +610,7 @@ opened by the Windows key, the taskbar hover, a wrong password (one attempt,
 files copied to the server: four files and two folders (one file of 3 MiB, so many
 requests, one folder two levels deep, a name outside ASCII) copied by the test and pasted
 by the remote Explorer, every file compared by SHA-256
-(`TestLiveFilesCopiedHereArePastedInExplorer`, `MOTTY_RDP_PASTE_DIR`); files
+(`TestLiveFilesCopiedHereArePastedInExplorer`, `SOPPTY_RDP_PASTE_DIR`); files
 copied on the server (a `CF_HDROP` list, the same form Explorer's Copy leaves)
 locked, read back into the client and compared by SHA-256
 (`TestLiveFilesCopiedOnTheServerArriveHere`); text copied on the server arriving
@@ -620,17 +620,17 @@ file-list writer's result read back by PowerShell's
 (`TestSetClipboardFilesRoundTrip` in `../viva`). Audio output was exercised
 from this Mac against the same Windows 11 machine: the test opens Run in the
 remote desktop, plays a system WAV, and checks that 16-bit PCM at 44.1 kHz
-stereo arrives (`TestLiveAudio`, `MOTTY_RDP_AUDIO=1`); the static rdpsnd
+stereo arrives (`TestLiveAudio`, `SOPPTY_RDP_AUDIO=1`); the static rdpsnd
 channel's PDUs are covered by unit tests. On
 **xrdp** in Docker (amd64 under Rosetta): TLS without NLA, pixels via the RDPGFX
 path, keys typed as scancodes with Shift (`echo Key-Typed_1` shown in the xterm),
-and the headless Motty application end to end (`tools/e2e/rdp_e2e.txt`: add the host,
+and the headless Soppty application end to end (`tools/e2e/rdp_e2e.txt`: add the host,
 certificate dialog, password dialog, the picture, click and typing, status line
 "TLS"). On a **FreeRDP 3.5 shadow server** in a container (`freerdp3-shadow-x11`
 on Ubuntu 24.04, NLA with a SAM file, which is the libfreerdp the GNOME Remote
 Desktop server on Ubuntu 24.04 links): the CredSSP handshake with SPNEGO tokens
-and with raw NTLM (`TestLiveCredSSPTokenLegs`, `MOTTY_RDP_NLA_ADDR`,
-`MOTTY_RDP_NLA_USER`, `MOTTY_RDP_NLA_PASSWORD`). The shadow server cannot carry
+and with raw NTLM (`TestLiveCredSSPTokenLegs`, `SOPPTY_RDP_NLA_ADDR`,
+`SOPPTY_RDP_NLA_USER`, `SOPPTY_RDP_NLA_PASSWORD`). The shadow server cannot carry
 the rest of the session — it answers the network auto-detect PDU with
 `unsupported security flags` — so the full desktop on Ubuntu was not retested.
 On the **Windows 11 test VM** (`tools/winenv`), with clipboard sharing on: a picture

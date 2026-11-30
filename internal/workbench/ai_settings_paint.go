@@ -5,14 +5,14 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/probe"
+	"github.com/javasopp/soppty/internal/ai/risk"
+	"github.com/javasopp/soppty/internal/ai/store"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/style"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/probe"
-	"motty/internal/ai/risk"
-	"motty/internal/ai/store"
 )
 
 // Heights of the rows the assistant's section adds to the page. The page's own

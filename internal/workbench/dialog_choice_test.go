@@ -3,8 +3,8 @@ package workbench
 import (
 	"testing"
 
+	"github.com/javasopp/soppty/internal/serial"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/serial"
 )
 
 // A dialog's segmented choices are page controls now: their options carry the

@@ -5,8 +5,8 @@ import (
 	"slices"
 	"testing"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 // A tabbed workspace shows one pane at a time: the active pane takes the whole

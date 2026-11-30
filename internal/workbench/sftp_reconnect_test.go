@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/pkg/sftp"
-	"motty/internal/sshconn"
 )
 
 func TestSFTPReconnectRestoresLastAcceptedDirectory(t *testing.T) {

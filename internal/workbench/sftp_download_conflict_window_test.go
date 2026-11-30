@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"motty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sftpclient"
 )
 
 // The standalone transfer window takes the same download path as the docked

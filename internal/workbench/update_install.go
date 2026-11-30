@@ -7,12 +7,12 @@ import (
 	"net/http"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/netclient"
+	"github.com/javasopp/soppty/internal/selfupdate"
+	"github.com/javasopp/soppty/internal/update"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/netclient"
-	"motty/internal/selfupdate"
-	"motty/internal/update"
 )
 
 // Updater replaces the running program with a release. selfupdate.Updater is

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sftpclient"
 )
 
 // The local walk reports each entry it finishes, so the status line can advance

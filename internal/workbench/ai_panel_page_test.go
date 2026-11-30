@@ -3,11 +3,11 @@ package workbench
 import (
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/risk"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/risk"
 )
 
 // TestAIPanelPageReadsItsTitleControls drives the real event pass: the title

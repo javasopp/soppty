@@ -3,10 +3,10 @@ package workbench
 import (
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
 )
 
 // paneDriver drives a state through the real painter and input router, so a test

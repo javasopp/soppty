@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/autofill"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/autofill"
 )
 
 // The password prompt assist recognises sudo, su and SSH/SCP account password

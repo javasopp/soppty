@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sftpclient"
 )
 
 func dropFixture(t *testing.T) (*State, *Session, *workbenchSFTPRemote, gfx.Rect, []string) {

@@ -8,7 +8,7 @@ import (
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 
-	"motty/internal/i18n"
+	"github.com/javasopp/soppty/internal/i18n"
 )
 
 // The Host tags group of Settings lists every tag the hosts use and the built-in

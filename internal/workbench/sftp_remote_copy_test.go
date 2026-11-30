@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
 )
 
 func mustSession(t *testing.T, state *State, id uint32) *Session {
@@ -94,7 +94,7 @@ func TestSFTPRemoteCopyPasteBetweenServers(t *testing.T) {
 	})
 	secondRemote.mu.Lock()
 	body := string(secondRemote.files["/home/test/notes.txt"])
-	partial := secondRemote.files["/home/test/.motty.notes.txt.part"]
+	partial := secondRemote.files["/home/test/.soppty.notes.txt.part"]
 	secondRemote.mu.Unlock()
 	if body != "hello world" || partial != nil {
 		t.Fatalf("destination file = %q, partial = %q", body, partial)

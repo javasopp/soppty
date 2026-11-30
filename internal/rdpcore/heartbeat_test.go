@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/rdpcore/protocol/tpkt"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/tpkt"
 )
 
 // newHeartbeatClient is a client whose connection is a pipe: nothing arrives

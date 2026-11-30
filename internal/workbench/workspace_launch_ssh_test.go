@@ -5,8 +5,8 @@ import (
 	"os"
 	"testing"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"golang.org/x/crypto/ssh/knownhosts"
-	layoutcore "motty/internal/workspace"
 )
 
 func TestSelectedHostsDialTwelveLoopbackSSHConnections(t *testing.T) {

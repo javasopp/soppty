@@ -3,9 +3,9 @@ package workbench
 import (
 	"strings"
 
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/workbench/icons"
 )
 
 var noteFormatLabels = []string{"H1", "B", "I", "`", "{ }", "•", "1.", "☑", "❞", "↗", "Table", "---"}

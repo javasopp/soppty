@@ -11,20 +11,20 @@ import (
 
 // TestFetchCatalogRealCarapaceArchive runs the production download, archive and
 // import path over a real Carapace release tarball. The tarball is 27 MB and is
-// not committed, so the test runs only when MOTTY_COMPLETION_ARCHIVE points at
+// not committed, so the test runs only when SOPPTY_COMPLETION_ARCHIVE points at
 // one; the pinned v1.8.2 archive is the reference input:
 //
-//	MOTTY_COMPLETION_ARCHIVE=/path/carapace-ff108d6.tar.gz \
+//	SOPPTY_COMPLETION_ARCHIVE=/path/carapace-ff108d6.tar.gz \
 //	    go test ./internal/completion -run CarapaceArchive -v
 //
 // v1.8.2 ships nine files with the known unquoted plain-scalar defect, so a
 // successful import repairs nine of them, skips none and still covers 742
-// roots. MOTTY_COMPLETION_RELEASE and MOTTY_COMPLETION_COMMIT override the
+// roots. SOPPTY_COMPLETION_RELEASE and SOPPTY_COMPLETION_COMMIT override the
 // default release identity for a different archive.
 func TestFetchCatalogRealCarapaceArchive(t *testing.T) {
-	path := os.Getenv("MOTTY_COMPLETION_ARCHIVE")
+	path := os.Getenv("SOPPTY_COMPLETION_ARCHIVE")
 	if path == "" {
-		t.Skip("MOTTY_COMPLETION_ARCHIVE is not set; set it to a carapace-bin release tarball")
+		t.Skip("SOPPTY_COMPLETION_ARCHIVE is not set; set it to a carapace-bin release tarball")
 	}
 	archive, err := os.ReadFile(path)
 	if err != nil {
@@ -34,10 +34,10 @@ func TestFetchCatalogRealCarapaceArchive(t *testing.T) {
 		Tag:    "v1.8.2",
 		Commit: "ff108d6122f0cb441622fc412770e84a65078bdb",
 	}
-	if tag := os.Getenv("MOTTY_COMPLETION_RELEASE"); tag != "" {
+	if tag := os.Getenv("SOPPTY_COMPLETION_RELEASE"); tag != "" {
 		release.Tag = tag
 	}
-	if commit := os.Getenv("MOTTY_COMPLETION_COMMIT"); commit != "" {
+	if commit := os.Getenv("SOPPTY_COMPLETION_COMMIT"); commit != "" {
 		release.Commit = commit
 	}
 	server := httptest.NewServer(http.HandlerFunc(func(writer http.ResponseWriter, request *http.Request) {

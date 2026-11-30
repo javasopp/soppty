@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	"motty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/ai/tools"
 )
 
 // DiskUsage is one mounted filesystem of a host.

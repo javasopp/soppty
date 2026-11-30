@@ -7,8 +7,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
 )
 
 // Testing a connection from the host form dials the host as typed, without

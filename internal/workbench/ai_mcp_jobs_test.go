@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/shellkind"
 )
 
 type writerFunc func([]byte)

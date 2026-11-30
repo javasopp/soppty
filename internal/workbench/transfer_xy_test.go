@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/xymodem"
+	"github.com/javasopp/soppty/internal/zmodem"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/xymodem"
-	"motty/internal/zmodem"
 )
 
 // remote wires an engine to the fake shell as the program on the other side.

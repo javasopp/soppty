@@ -3,7 +3,7 @@ package workbench
 import (
 	"context"
 
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // sudoCommandsAvailable reports whether the session's connection can run

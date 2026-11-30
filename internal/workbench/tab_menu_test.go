@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 func rightClickTab(state *State, target gfx.ID) gfx.EventResult {

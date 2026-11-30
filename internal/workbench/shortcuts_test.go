@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/shellkind"
-	"motty/internal/term"
 )
 
 func TestShortcutCaptureRejectsConflictsAndPersistsTypedBinding(t *testing.T) {

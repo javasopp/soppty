@@ -8,9 +8,9 @@ import (
 	"os"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/pkg/sftp"
 	"golang.org/x/crypto/ssh"
-	"motty/internal/sshconn"
 )
 
 var ErrSudoPasswordRequired = sshconn.ErrSudoPasswordRequired

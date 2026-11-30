@@ -9,8 +9,8 @@ import (
 	"time"
 	"unicode"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
-	"motty/internal/sshconn"
 )
 
 type connectionEventKind uint8
@@ -104,7 +104,7 @@ func cleanConnectionLogDetail(value string) string {
 }
 
 func appendConnectionLog(dst []byte, session *Session) []byte {
-	dst = append(dst, "Motty connection log\n\nSession: "...)
+	dst = append(dst, "Soppty connection log\n\nSession: "...)
 	dst = append(dst, session.Title...)
 	dst = append(dst, "\nTarget: "...)
 	dst = append(dst, session.Address...)
@@ -230,7 +230,7 @@ func connectionLogName(title string, at time.Time) string {
 
 func writePrivateAtomic(path string, data []byte) (err error) {
 	directory := filepath.Dir(path)
-	file, err := os.CreateTemp(directory, ".motty-log-*.tmp")
+	file, err := os.CreateTemp(directory, ".soppty-log-*.tmp")
 	if err != nil {
 		return err
 	}

@@ -3,8 +3,8 @@ package workbench
 import (
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
 )
 
 // TestBadgesAndTheIconListAgree keeps the badges and the dialog's list together:

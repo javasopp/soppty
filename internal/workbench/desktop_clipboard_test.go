@@ -6,9 +6,9 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/desktop"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/desktop"
 )
 
 // clippingDesktop records what it was given for the remote clipboard.

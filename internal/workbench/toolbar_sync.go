@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"motty/internal/configstore"
+	"github.com/javasopp/soppty/internal/configstore"
 )
 
 func (saved *savedToolbars) specified() bool {

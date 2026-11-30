@@ -1,6 +1,6 @@
 # Host Group Toolbar Headless Evidence
 
-Issue: https://github.com/t8y2/motty/issues/433
+Issue: https://github.com/javasopp/soppty/issues/433
 Captured: 2026-11-04.
 
 All pictures render the real workbench through Viva `headless.Open` with the
@@ -22,7 +22,7 @@ selection states at 1400x900 and 960x600. Rendering scale is 1.25.
 Regenerate from the repository root:
 
 ```sh
-VIVA_HEADLESS=1 MOTTY_GROUP_TOOLBAR_SCREENSHOTS="$PWD/artifacts/headless" \
+VIVA_HEADLESS=1 SOPPTY_GROUP_TOOLBAR_SCREENSHOTS="$PWD/artifacts/headless" \
   go test -tags vivahead ./internal/workbench \
   -run '^TestHostGroupToolbarNative' -count=1
 ```
@@ -45,7 +45,7 @@ VIVA_HEADLESS=1 MOTTY_GROUP_TOOLBAR_SCREENSHOTS="$PWD/artifacts/headless" \
 
 ## Environment and Review
 
-Motty base: `91fef607d7186c599f478592fa369950a42bad9c`.
+Soppty base: `91fef607d7186c599f478592fa369950a42bad9c`.
 Viva dependency: `76cd6f82c7c948fd4dbec4f7cc8ef7aee1a2d119`.
 Go: `go1.26.3 darwin/amd64`.
 
@@ -63,7 +63,7 @@ serial run. No changes were made to those packages.
 | Command | Result |
 | --- | --- |
 | `VIVA_HEADLESS=1 go test -p 1 -tags vivahead ./... -count=1` | PASS; workbench 93.297s, both system-probe packages pass |
-| `VIVA_HEADLESS=1 go test -tags vivahead,dev ./cmd/motty ./internal/workbench -count=1` | PASS; workbench 152.232s |
+| `VIVA_HEADLESS=1 go test -tags vivahead,dev ./cmd/soppty ./internal/workbench -count=1` | PASS; workbench 152.232s |
 | `VIVA_HEADLESS=1 go test -tags vivahead,dev ./internal/workbench -run '^TestHostGroupToolbar' -count=1` | PASS; 2.972s, including the later forced-overflow/keyboard coverage |
 | `VIVA_HEADLESS=1 go test -race -tags vivahead ./internal/workbench -run '^Test(HostGroupToolbar\|HostGroup\|NestedHostGroup\|HostManagement\|GroupChips\|HostCatalogTree\|WithoutNamedGroups)' -count=1` | PASS; 41.531s |
 | `VIVA_HEADLESS=1 go test -race -tags vivahead ./internal/workbench -run '^TestHostGroupToolbarNativeOverflowAndKeyboard$' -count=1` | PASS; 5.356s |

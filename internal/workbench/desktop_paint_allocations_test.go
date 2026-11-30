@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
 )
 
 func TestChangedDesktopIdentityPaintDoesNotAllocate(t *testing.T) {

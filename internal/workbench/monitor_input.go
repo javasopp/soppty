@@ -1,9 +1,9 @@
 package workbench
 
 import (
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 // monitorScroll is the scroll region of a hand-painted monitor panel: its

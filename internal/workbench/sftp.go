@@ -12,9 +12,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 
 	"github.com/pkg/sftp"
 	"github.com/vivaui/viva/app"

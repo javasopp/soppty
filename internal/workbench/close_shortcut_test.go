@@ -3,10 +3,10 @@ package workbench
 import (
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
 )
 
 // commandW presses the close shortcut with the modifier this platform's defaults

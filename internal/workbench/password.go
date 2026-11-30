@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/otp"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/text"
-	"motty/internal/otp"
-	"motty/internal/sshconn"
 )
 
 // The password dialog answers one keyboard-interactive round. A round is one

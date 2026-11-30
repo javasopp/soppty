@@ -7,7 +7,7 @@ import (
 
 	"github.com/vivaui/viva/gfx"
 
-	"motty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/remotestats"
 )
 
 type remoteStatsState uint8

@@ -7,11 +7,11 @@ import (
 	"sync"
 	"time"
 
-	"motty/internal/ai/agent"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/tools"
-	"motty/internal/remotestats"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // agentResourceTimeout bounds one host's reading once it is connected; dialing

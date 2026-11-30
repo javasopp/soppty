@@ -3,8 +3,8 @@ package rdp
 import (
 	"testing"
 
-	"motty/internal/desktop"
-	rdpcore "motty/internal/rdpcore"
+	"github.com/javasopp/soppty/internal/desktop"
+	rdpcore "github.com/javasopp/soppty/internal/rdpcore"
 )
 
 // TestPointerShapeSwitchesKinds feeds the pointer callback the four statements

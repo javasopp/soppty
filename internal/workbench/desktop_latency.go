@@ -3,9 +3,9 @@ package workbench
 import (
 	"fmt"
 
+	"github.com/javasopp/soppty/internal/desktop"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/desktop"
 )
 
 func (state *State) desktopLatency(view *desktopView) (string, gfx.Color, string) {

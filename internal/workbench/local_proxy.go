@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"motty/internal/portforward"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/portforward"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 type localProxyTarget struct {

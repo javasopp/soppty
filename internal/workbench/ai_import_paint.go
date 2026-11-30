@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/aiproviderimport"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/ai/store"
-	"motty/internal/aiproviderimport"
-	"motty/internal/workbench/icons"
 )
 
 // Painting the provider import dialog. The body only reads the state the click

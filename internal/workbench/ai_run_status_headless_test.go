@@ -10,12 +10,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/llm"
-	"motty/internal/i18n"
 )
 
 func TestAIRunStatusHeadlessLayoutAndScreenshots(t *testing.T) {
@@ -74,7 +74,7 @@ func TestAIRunStatusHeadlessLayoutAndScreenshots(t *testing.T) {
 							t.Errorf("%s status layout: %+v", name, problem)
 						}
 					}
-					if directory := os.Getenv("MOTTY_AI_RUN_SCREENSHOTS"); directory != "" && scale == 1 {
+					if directory := os.Getenv("SOPPTY_AI_RUN_SCREENSHOTS"); directory != "" && scale == 1 {
 						if err := os.MkdirAll(directory, 0700); err != nil {
 							t.Fatal(err)
 						}

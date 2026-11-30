@@ -1,6 +1,6 @@
 # Patched golang.org/x/crypto
 
-This is `golang.org/x/crypto` v0.59.0, reduced to the packages Motty builds
+This is `golang.org/x/crypto` v0.59.0, reduced to the packages Soppty builds
 (`ssh`, `ssh/agent`, `ssh/knownhosts`, the `chacha20poly1305`, `hkdf` and
 `sha3` that `github.com/refraction-networking/utls` imports, and what they
 import) with test files and test data removed. `go.mod` replaces the module
@@ -17,7 +17,7 @@ on an older `x/crypto` server, which sent a failure for a `PartialSuccessError`
 at the query. OpenSSH accepts that answer as the method having succeeded and
 continues with the methods the server lists, without signing. Unpatched
 `x/crypto` read it as a rejected key, dropped the flag, and ended with "no
-supported methods remain" (Motty issue #1226).
+supported methods remain" (Soppty issue #1226).
 
 `ssh/client_auth_keyquery_test.go` covers it against a scripted server: it fails
 on the unpatched client with the error above.

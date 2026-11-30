@@ -13,10 +13,10 @@ import (
 	"log/slog"
 	"time"
 
-	"motty/internal/rdpcore/protocol/rfx"
-	"motty/internal/rdpcore/protocol/rle"
-	"motty/internal/rdpcore/protocol/zgfx"
-	sloghex "motty/internal/rdpcore/util"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/rfx"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/rle"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/zgfx"
+	sloghex "github.com/javasopp/soppty/internal/rdpcore/util"
 )
 
 // levelTrace is a custom log level below Debug for very verbose diagnostics.

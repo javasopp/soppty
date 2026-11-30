@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	layoutcore "motty/internal/workspace"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 var ErrWorkspaceLaunchSave = errors.New("workbench: could not save workspace launch")

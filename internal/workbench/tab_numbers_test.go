@@ -4,10 +4,10 @@ import (
 	"math"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/store"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/ai/store"
-	layoutcore "motty/internal/workspace"
 )
 
 // paintedTabNumber is the text a paint put in a tab's number slot, between its

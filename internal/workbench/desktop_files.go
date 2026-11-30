@@ -15,7 +15,7 @@ import (
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
 
-	"motty/internal/desktop"
+	"github.com/javasopp/soppty/internal/desktop"
 )
 
 // Files go from this computer to a remote desktop through the remote clipboard:

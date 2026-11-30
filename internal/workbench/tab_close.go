@@ -3,10 +3,10 @@ package workbench
 import (
 	"fmt"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	layoutcore "motty/internal/workspace"
 )
 
 // tabsClose holds exactly the tabs covered by one close confirmation.

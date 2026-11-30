@@ -3,10 +3,10 @@ package workbench
 import (
 	"strings"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	layoutcore "motty/internal/workspace"
 )
 
 // hitTabInline is the tab-title field while one tab is renamed in place, the

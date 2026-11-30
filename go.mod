@@ -1,4 +1,4 @@
-module motty
+module github.com/javasopp/soppty
 
 go 1.26.11
 

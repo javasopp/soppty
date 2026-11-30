@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/aiproviderimport"
 	"github.com/vivaui/viva/app"
-	"motty/internal/ai/store"
-	"motty/internal/aiproviderimport"
 )
 
 // Importing model providers from magpie and cc-switch. The files are read only

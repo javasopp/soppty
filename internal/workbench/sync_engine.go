@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
-	"motty/internal/backup"
-	"motty/internal/cloudsync"
-	"motty/internal/configstore"
-	"motty/internal/sshconn"
-	"motty/internal/vault"
+	"github.com/javasopp/soppty/internal/backup"
+	"github.com/javasopp/soppty/internal/cloudsync"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/vault"
 )
 
 // Syncing. The server keeps one sealed file holding every shared record, every

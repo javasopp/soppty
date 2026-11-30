@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/monitoring"
+	"github.com/javasopp/soppty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/monitoring"
-	"motty/internal/remotestats"
-	"motty/internal/sshconn"
 )
 
 func dashboardTestState(t *testing.T) (*State, *fakeConn, *int) {

@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/sessionlog"
+	"github.com/javasopp/soppty/internal/sessionlog"
 )
 
 func TestSessionLogCustomRangeCalendarBoundaries(t *testing.T) {

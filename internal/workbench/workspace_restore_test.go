@@ -5,8 +5,8 @@ import (
 	"slices"
 	"testing"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 func TestWorkspaceRestoredActiveTabKeepsHeaderAndLayout(t *testing.T) {

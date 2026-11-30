@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/creack/pty"
-	"motty/internal/serial"
+	"github.com/javasopp/soppty/internal/serial"
 )
 
 func TestSerialHostTalksToARealTTY(t *testing.T) {

@@ -1,8 +1,8 @@
 package workbench
 
 import (
-	"motty/internal/remotestats"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // sessionRunner is where a session's fixed commands run: an authenticated

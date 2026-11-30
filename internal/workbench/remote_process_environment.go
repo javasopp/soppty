@@ -5,9 +5,9 @@ import (
 	"errors"
 	"time"
 
+	"github.com/javasopp/soppty/internal/remotetools"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/remotetools"
 )
 
 func (state *State) cancelRemoteProcessEnvironment() {

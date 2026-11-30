@@ -12,11 +12,11 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/netclient"
+	"github.com/javasopp/soppty/internal/update"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/netclient"
-	"motty/internal/update"
 )
 
 // What the system and the command line can ask of a running window: connect
@@ -396,7 +396,7 @@ func (state *State) clickLaunchSettings(id gfx.ID) bool {
 		state.openExportDiagnostics()
 	case hitUpdateNoticeAction, hitUpdateToolbar:
 		// The dialog is the destination in every case: it carries the release
-		// notes and says whether Motty can install this version itself.
+		// notes and says whether Soppty can install this version itself.
 		state.fileNotices.dismissAction(hitUpdateNoticeAction)
 		state.update.offer = true
 		state.showNextPrompt()

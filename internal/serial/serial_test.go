@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/shellkind"
 )
 
 func TestASerialSessionIsADeviceConsole(t *testing.T) {

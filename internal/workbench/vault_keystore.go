@@ -4,9 +4,9 @@ import (
 	"errors"
 	"path/filepath"
 
+	"github.com/javasopp/soppty/internal/buildinfo"
+	"github.com/javasopp/soppty/internal/vault"
 	"github.com/vivaui/viva/app"
-	"motty/internal/buildinfo"
-	"motty/internal/vault"
 )
 
 // systemKeystore is the vault's key store on the real machine: the system's own

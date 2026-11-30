@@ -13,13 +13,13 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/portforward"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"golang.org/x/crypto/ssh"
-	"motty/internal/i18n"
-	"motty/internal/portforward"
-	"motty/internal/sshconn"
 )
 
 func TestForwardDialogValidatesConfiguration(t *testing.T) {

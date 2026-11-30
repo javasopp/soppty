@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/cmdhistory"
+	"github.com/javasopp/soppty/internal/completion"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/cmdhistory"
-	"motty/internal/completion"
-	"motty/internal/i18n"
 )
 
 // completionWorld is a live SSH terminal with shell integration: the prompt

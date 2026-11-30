@@ -9,10 +9,10 @@ import (
 	"sync"
 	"time"
 
-	"motty/internal/ai/capture"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/tools"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/ai/capture"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 const (

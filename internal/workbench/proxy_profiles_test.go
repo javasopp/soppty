@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/text"
-	"motty/internal/sshconn"
 )
 
 func addProxyProfile(t *testing.T, state *State, name, address, user, password string) string {

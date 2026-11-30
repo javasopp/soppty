@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"motty/internal/zmodem"
+	"github.com/javasopp/soppty/internal/zmodem"
 )
 
 // The control bytes of both protocols.

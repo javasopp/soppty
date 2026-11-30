@@ -14,7 +14,7 @@ import (
 	"log/slog"
 	"math"
 
-	"motty/internal/rdpcore/util"
+	"github.com/javasopp/soppty/internal/rdpcore/util"
 )
 
 // Dynamic channel name for display control.

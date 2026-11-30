@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/app/systemauth"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
 	"github.com/vivaui/viva/text"
-	"motty/internal/i18n"
 )
 
 func TestAppLockKeepsWindowChromeAvailable(t *testing.T) {
@@ -26,7 +26,7 @@ func TestAppLockKeepsWindowChromeAvailable(t *testing.T) {
 	}
 
 	config := state.WindowConfig(app.Config{
-		Title: "Motty", Width: 1200, Height: 840, Tree: Tree(),
+		Title: "Soppty", Width: 1200, Height: 840, Tree: Tree(),
 		WindowMode: app.WindowCustomTitlebar, TitlebarHeight: TitlebarHeight,
 		WindowControls: state.WindowControlsStyle, Paint: state.Paint, OnPointer: state.Pointer,
 	})
@@ -94,7 +94,7 @@ func TestAppLockHeadlessEnableLockAndPasswordUnlock(t *testing.T) {
 	// so completion is adopted by Wake on the UI thread, as in a real window.
 	s.options.Invalidate = s.options.Invalidator.Invalidate
 	view, err := headless.Open(s.WindowConfig(app.Config{
-		Title: "Motty", Width: 1200, Height: 840, Tree: Tree(), Invalidator: s.options.Invalidator,
+		Title: "Soppty", Width: 1200, Height: 840, Tree: Tree(), Invalidator: s.options.Invalidator,
 		Paint: s.Paint, OnWake: s.Wake, OnKey: s.Key, OnShortcut: s.Shortcut, OnPointer: s.Pointer, OnScroll: s.Scroll, OnResize: s.Resize,
 	}), nil, headless.Options{Scale: 1})
 	if err != nil {

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/workbench/icons"
 )
 
 // codingAgent is the coding agent in a local terminal's foreground, or none

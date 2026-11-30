@@ -11,9 +11,9 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/llm"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/llm"
 )
 
 // The exact leak of issue #225: a DeepSeek lane sends the tool call as text

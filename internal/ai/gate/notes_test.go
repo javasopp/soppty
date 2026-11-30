@@ -3,7 +3,7 @@ package gate
 import (
 	"context"
 	"errors"
-	"motty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/ai/tools"
 	"strings"
 	"testing"
 )

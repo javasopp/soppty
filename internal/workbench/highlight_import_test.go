@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/highlight"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
-	"motty/internal/highlight"
 )
 
 // importFile points a fresh state's file picker at body and imports it.

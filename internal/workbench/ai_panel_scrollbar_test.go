@@ -3,9 +3,9 @@ package workbench
 import (
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/store"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/ai/store"
 )
 
 func aiScrollbarPanel(t testing.TB) *State {

@@ -8,9 +8,9 @@ import (
 	"strings"
 	"time"
 
-	"motty/internal/sshconfig"
-	"motty/internal/sshconn"
-	"motty/internal/vault"
+	"github.com/javasopp/soppty/internal/sshconfig"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/vault"
 )
 
 type agentHostMode uint8

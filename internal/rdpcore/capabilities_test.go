@@ -8,10 +8,10 @@ import (
 	"testing"
 	"unicode/utf16"
 
-	"motty/internal/rdpcore/protocol/mcs"
-	"motty/internal/rdpcore/protocol/pdu"
-	"motty/internal/rdpcore/protocol/tpkt"
-	"motty/internal/rdpcore/protocol/x224"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/mcs"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/pdu"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/tpkt"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/x224"
 )
 
 const testShareID uint32 = 0x000103EA

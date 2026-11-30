@@ -3,7 +3,7 @@ package reasoning
 import (
 	"regexp"
 
-	"motty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/store"
 )
 
 var (

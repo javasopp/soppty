@@ -9,12 +9,12 @@ import (
 	"path/filepath"
 	"slices"
 
+	"github.com/javasopp/soppty/internal/keyidentity"
+	"github.com/javasopp/soppty/internal/sessionimport"
+	"github.com/javasopp/soppty/internal/sshconfig"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/vault"
 	"github.com/vivaui/viva/app"
-	"motty/internal/keyidentity"
-	"motty/internal/sessionimport"
-	"motty/internal/sshconfig"
-	"motty/internal/sshconn"
-	"motty/internal/vault"
 )
 
 func (state *State) importTabby() {
@@ -222,7 +222,7 @@ func (state *State) planTabbyPrivateKey(path string) (string, []vault.Change, er
 	if _, found, err := vaultFile.Get(passphraseSecretName(ref)); err != nil || found {
 		return ref, changes, err
 	}
-	// If Motty already knows the file's passphrase, carry it over to its copy.
+	// If Soppty already knows the file's passphrase, carry it over to its copy.
 	password, found, err := vaultFile.Get(passphraseSecretName(path))
 	if err != nil {
 		return "", nil, err

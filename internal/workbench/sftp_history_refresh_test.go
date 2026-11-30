@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sftpclient"
 )
 
 func TestSFTPHistorySamePathRefreshPreservesWindowScroll(t *testing.T) {

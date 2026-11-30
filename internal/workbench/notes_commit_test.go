@@ -10,8 +10,8 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/ai/tools"
-	"motty/internal/configstore"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/configstore"
 )
 
 func rejectedNoteMutation(t *testing.T, s *State, a noteMutation, status string) {

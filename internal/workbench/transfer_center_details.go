@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"motty/internal/sftpclient"
-	"motty/internal/workbench/icons"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"

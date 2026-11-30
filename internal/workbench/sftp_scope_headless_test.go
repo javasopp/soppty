@@ -9,10 +9,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 func unreadableLocalListing(t *testing.T, dir string) localListing {
@@ -61,7 +61,7 @@ func nativeScopeWarning(t *testing.T, preview *headless.Session, english bool) g
 
 func scopeScreenshot(t *testing.T, preview *headless.Session, name string) {
 	t.Helper()
-	if dir := os.Getenv("MOTTY_SCOPE_SCREENSHOTS"); dir != "" {
+	if dir := os.Getenv("SOPPTY_SCOPE_SCREENSHOTS"); dir != "" {
 		if err := os.MkdirAll(dir, 0755); err != nil {
 			t.Fatal(err)
 		}

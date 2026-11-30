@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 func TestLocalDirectoryAcceptsTrustedRepeatAfterIgnoringProgramReport(t *testing.T) {
@@ -28,7 +28,7 @@ func TestLocalDirectoryAcceptsTrustedRepeatAfterIgnoringProgramReport(t *testing
 		return "\x1b]7;" + (&url.URL{Scheme: "file", Path: directory}).String() + "\a"
 	}
 	prompt := func(directory string) string {
-		return "\x1b]133;A;motty=" + session.term.folderToken + "\a" + report(directory) + "\x1b]133;B;motty=" + session.term.folderToken + "\a"
+		return "\x1b]133;A;soppty=" + session.term.folderToken + "\a" + report(directory) + "\x1b]133;B;soppty=" + session.term.folderToken + "\a"
 	}
 	session.term.screen.Write([]byte(prompt(first)))
 	session.term.noteShellInput([]byte("command\r"))

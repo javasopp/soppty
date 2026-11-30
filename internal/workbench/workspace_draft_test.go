@@ -3,7 +3,7 @@ package workbench
 import (
 	"encoding/json"
 	"fmt"
-	layoutcore "motty/internal/workspace"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"reflect"
 	"slices"
 	"testing"

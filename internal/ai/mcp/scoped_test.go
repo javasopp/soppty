@@ -2,8 +2,8 @@ package mcp
 
 import (
 	"context"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/tools"
 	"strings"
 	"testing"
 )

@@ -3,8 +3,8 @@ package workbench
 import (
 	"bytes"
 
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/term"
 )
 
 // A click on the line being typed moves the shell's cursor there, as Warp and

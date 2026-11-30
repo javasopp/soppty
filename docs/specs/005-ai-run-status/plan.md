@@ -15,7 +15,7 @@
 - Preserve tool authorization, provider protocols and history schema.
 - Never estimate token usage; missing usage is unknown, and token details appear only after the request ends.
 - Include tool execution and approval waits in request duration; stop counting when the request ends.
-- Deliver through `codex/issue-440-ai-run-status` into `t8y2/motty:main`; preserve the worktree after submission.
+- Deliver through `codex/issue-440-ai-run-status` into `javasopp/soppty:main`; preserve the worktree after submission.
 
 ## Review Focus
 

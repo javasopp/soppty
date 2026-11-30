@@ -14,8 +14,8 @@ import (
 	"sync"
 	"time"
 
-	"motty/internal/shellkind"
-	"motty/internal/termsize"
+	"github.com/javasopp/soppty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/termsize"
 )
 
 // Telnet commands (RFC 854) and options.

@@ -7,18 +7,18 @@ import (
 	"log/slog"
 	"testing"
 
-	"motty/internal/rdpcore/protocol/audin"
-	"motty/internal/rdpcore/protocol/clearcodec"
-	"motty/internal/rdpcore/protocol/egfx"
-	"motty/internal/rdpcore/protocol/fastpath"
-	"motty/internal/rdpcore/protocol/mppc"
-	"motty/internal/rdpcore/protocol/nscodec"
-	"motty/internal/rdpcore/protocol/rfx"
-	"motty/internal/rdpcore/protocol/rle"
-	"motty/internal/rdpcore/protocol/zgfx"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/audin"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/clearcodec"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/egfx"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/fastpath"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/mppc"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/nscodec"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/rfx"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/rle"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/zgfx"
 )
 
-// The decoders read bytes from the server, which Motty does not trust: none of
+// The decoders read bytes from the server, which Soppty does not trust: none of
 // them may panic or allocate without bound, whatever it sends. These fuzz targets
 // feed each of them the sizes and payloads of a hostile server; their seed
 // corpus runs with the ordinary tests. Run longer with

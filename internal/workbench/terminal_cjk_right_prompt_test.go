@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 func TestCJKRunStaysOnItsCellAfterBackspaceWithRightPrompt(t *testing.T) {

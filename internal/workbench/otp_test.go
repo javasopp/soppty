@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/otp"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/text"
-	"motty/internal/otp"
-	"motty/internal/sshconn"
 )
 
 // The seed of RFC 6238's test key, "12345678901234567890", and the code it gives

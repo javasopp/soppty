@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 func execFindSizeCommand(command string) (sshconn.ExecResult, error) {

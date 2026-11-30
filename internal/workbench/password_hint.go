@@ -3,8 +3,8 @@ package workbench
 import (
 	"regexp"
 
-	"motty/internal/autofill"
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/autofill"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 // Password prompt assist settings and prompt tracking. The shared password

@@ -9,16 +9,16 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 func dashboardBulkView(test *testing.T, state *State, width, height int, scale float64) *headless.Session {
 	test.Helper()
 	view, err := headless.Open(state.WindowConfig(app.Config{
-		Title: "Motty", Width: width, Height: height, Tree: Tree(), Paint: state.Paint,
+		Title: "Soppty", Width: width, Height: height, Tree: Tree(), Paint: state.Paint,
 		OnPointer: state.Pointer, OnKey: state.Key, OnShortcut: state.Shortcut,
 		OnScroll: state.Scroll, OnResize: state.Resize,
 		TextInput: func(context app.TextInputContext) *app.TextInput {
@@ -50,7 +50,7 @@ func dashboardBulkScreenshot(test *testing.T, view *headless.Session, name strin
 	if err := view.Rest(); err != nil {
 		test.Fatal(err)
 	}
-	directory := os.Getenv("MOTTY_DASHBOARD_BULK_SCREENSHOTS")
+	directory := os.Getenv("SOPPTY_DASHBOARD_BULK_SCREENSHOTS")
 	if directory == "" {
 		return
 	}

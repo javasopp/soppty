@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sftpclient"
 )
 
 func typeLinkField(t *testing.T, state *State, hit gfx.ID, value string) {

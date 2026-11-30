@@ -5,14 +5,14 @@ import (
 	"fmt"
 	"strings"
 
-	"motty/internal/backup"
-	"motty/internal/cloudsync"
-	"motty/internal/gist"
-	"motty/internal/i18n"
-	"motty/internal/repofile"
-	"motty/internal/s3"
-	"motty/internal/vault"
-	"motty/internal/webdav"
+	"github.com/javasopp/soppty/internal/backup"
+	"github.com/javasopp/soppty/internal/cloudsync"
+	"github.com/javasopp/soppty/internal/gist"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/repofile"
+	"github.com/javasopp/soppty/internal/s3"
+	"github.com/javasopp/soppty/internal/vault"
+	"github.com/javasopp/soppty/internal/webdav"
 )
 
 // The places the encrypted backup can be kept. Each is a
@@ -563,7 +563,7 @@ func (state *State) openRepositoryConfigure(provider repofile.Provider) {
 	},
 		formField{label: m.GistToken, secure: true},
 		formField{label: m.RepofileServer, placeholder: repofile.DefaultServerFor(provider)},
-		formField{label: m.RepofileRepository, placeholder: "alice/motty-backup"},
+		formField{label: m.RepofileRepository, placeholder: "alice/soppty-backup"},
 		formField{label: m.RepofileFile, placeholder: repofile.DefaultPath},
 		formField{label: m.BackupPassword, placeholder: m.BackupPasswordPlaceholder, secure: true},
 	)

@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/remotestats"
 )
 
 func reading(cpu float64) remotestats.Sample {

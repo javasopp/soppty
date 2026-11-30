@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"log/slog"
 
-	"motty/internal/rdpcore/util"
+	"github.com/javasopp/soppty/internal/rdpcore/util"
 )
 
 // Licensing message types

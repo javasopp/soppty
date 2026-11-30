@@ -3,8 +3,8 @@ package workbench
 import (
 	"testing"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 // The docked assistant is a column of the workspace, and the window frame takes

@@ -3,8 +3,8 @@ package workbench
 import (
 	"testing"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 func TestTabStripKeepsVisibleActiveTabInViewWhenLockChangesWidth(t *testing.T) {

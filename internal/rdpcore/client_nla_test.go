@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/rdpcore/protocol/nla"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/nla"
 )
 
 type nlaTestRequest struct {

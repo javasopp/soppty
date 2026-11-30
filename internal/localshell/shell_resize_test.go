@@ -8,7 +8,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"motty/internal/termsize"
+	"github.com/javasopp/soppty/internal/termsize"
 )
 
 type resizeTestIO struct{ write func([]byte) }

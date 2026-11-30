@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"motty/internal/sshconfig"
+	"github.com/javasopp/soppty/internal/sshconfig"
 )
 
 // editorRequest is what the window hands to the background: the folder, and for a
@@ -34,9 +34,9 @@ type editorHost struct {
 	user       string // the login, the system user when the host names none
 	systemUser string
 	port       uint16
-	// mottyJump is set when the host is reached through a jump host kept only in
-	// Motty, which the editor's ssh would not know to use.
-	mottyJump bool
+	// sopptyJump is set when the host is reached through a jump host kept only in
+	// Soppty, which the editor's ssh would not know to use.
+	sopptyJump bool
 }
 
 // resolveEditorAuthority is what the editor's URL puts before the folder: the
@@ -53,7 +53,7 @@ func resolveEditorAuthority(request editorRequest) (string, error) {
 	if host.address == "" {
 		return "", fmt.Errorf("the host has no address")
 	}
-	if host.mottyJump {
+	if host.sopptyJump {
 		// The editor's ssh would connect directly, to a machine the jump host
 		// may be the only way to, or to another one at the same address.
 		return "", fmt.Errorf("%s", request.jumpFmt)

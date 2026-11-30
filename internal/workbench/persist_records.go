@@ -13,10 +13,10 @@ import (
 	"strings"
 	"time"
 
-	"motty/internal/ai/store"
-	"motty/internal/buildinfo"
-	"motty/internal/configstore"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/buildinfo"
+	"github.com/javasopp/soppty/internal/configstore"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 // The configuration lives in a configstore as records: one per host, per

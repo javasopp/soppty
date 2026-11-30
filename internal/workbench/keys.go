@@ -8,13 +8,13 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/keyidentity"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/vault"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"golang.org/x/crypto/ssh"
-	"motty/internal/i18n"
-	"motty/internal/keyidentity"
-	"motty/internal/sshconn"
-	"motty/internal/vault"
 )
 
 // keyTableSource reads the keychain page's table cells when the table asks for
@@ -345,7 +345,7 @@ func companionCertificate(identity, publicKey string) (string, error) {
 
 // chooseCertificate attaches the OpenSSH user certificate of the selected key,
 // or replaces the one it has. Certificates are short-lived, so this is how a key
-// that stays in Motty keeps signing in after its old certificate expired.
+// that stays in Soppty keeps signing in after its old certificate expired.
 func (state *State) chooseCertificate() {
 	identity, ok := state.identityByID(state.selectedIdentityID)
 	if !ok || identity.Error != "" || !identity.Stored {
@@ -584,8 +584,8 @@ func (state *State) pasteKey(name, text string) string {
 	})
 }
 
-// editSelectedKey opens the edit form of the selected key: only a key Motty
-// keeps itself is Motty's to rewrite. One that is a file is its owner's to edit,
+// editSelectedKey opens the edit form of the selected key: only a key Soppty
+// keeps itself is Soppty's to rewrite. One that is a file is its owner's to edit,
 // and a security key's file is only a handle for the device.
 func (state *State) editSelectedKey() {
 	identity, ok := state.identityByID(state.selectedIdentityID)
@@ -857,7 +857,7 @@ func (state *State) copySelectedPrivateKey() {
 
 // exportSelectedKey saves the selected private key to a file the user chooses,
 // exactly as it is kept: a passphrase-protected key stays protected. It is the
-// way back out for a key that exists only in Motty, and the plain way to move a
+// way back out for a key that exists only in Soppty, and the plain way to move a
 // key to another tool or computer.
 func (state *State) exportSelectedKey() {
 	identity, ok := state.identityByID(state.selectedIdentityID)
@@ -912,7 +912,7 @@ func keyExportName(name string) string {
 		return r
 	}, name))
 	if name = strings.Trim(name, "."); name == "" {
-		return "id_motty"
+		return "id_soppty"
 	}
 	return name
 }

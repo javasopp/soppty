@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/ai/llm"
-	"motty/internal/ai/risk"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/risk"
 
 	"github.com/vivaui/viva/keymap"
 	"github.com/vivaui/viva/ui"

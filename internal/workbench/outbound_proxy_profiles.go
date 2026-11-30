@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sshconn"
 )
 
 // A proxy profile is one outbound route kept once and used by several hosts. A

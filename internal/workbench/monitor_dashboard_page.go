@@ -5,13 +5,13 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/monitoring"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/monitoring"
-	"motty/internal/sshconn"
-	"motty/internal/workbench/icons"
 )
 
 // dashboardSectionUI is what the dashboard's declaration leaves for its paint:

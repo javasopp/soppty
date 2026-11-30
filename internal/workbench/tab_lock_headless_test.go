@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 func TestLockedTabMenuAndConfirmationAtDifferentScales(t *testing.T) {
@@ -29,7 +29,7 @@ func TestLockedTabMenuAndConfirmationAtDifferentScales(t *testing.T) {
 			if err := view.Rest(); err != nil {
 				t.Fatal(err)
 			}
-			if dir := os.Getenv("MOTTY_TAB_SCREENSHOTS"); dir != "" {
+			if dir := os.Getenv("SOPPTY_TAB_SCREENSHOTS"); dir != "" {
 				if err := view.Screenshot(filepath.Join(dir, fmt.Sprintf("tab-locked-%g.png", scale))); err != nil {
 					t.Fatal(err)
 				}

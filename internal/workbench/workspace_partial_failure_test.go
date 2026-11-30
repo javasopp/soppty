@@ -4,9 +4,9 @@ import (
 	"errors"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
 )
 
 func TestWorkspaceLaunchKeepsAFailedPaneAndRetriesOnlyThatSession(t *testing.T) {

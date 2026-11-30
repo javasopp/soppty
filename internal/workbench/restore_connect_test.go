@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
 )
 
 // restoredWorld leaves two tabs saved, the first one active, and returns the

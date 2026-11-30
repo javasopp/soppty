@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/term"
 	"golang.org/x/sys/windows"
-	"motty/internal/term"
 )
 
 // resetBundledConPTY forgets the loaded DLL so a test can change where it looks.
@@ -52,18 +52,18 @@ func conptyTree(t *testing.T) string {
 // pseudo console. It asks for the default colors, then writes a synchronized
 // update and waits for the terminal's replies.
 func TestBundledConPTYProbeChild(t *testing.T) {
-	if os.Getenv("MOTTY_CONPTY_PROBE_CHILD") != "1" {
+	if os.Getenv("SOPPTY_CONPTY_PROBE_CHILD") != "1" {
 		t.Skip("conpty probe child only")
 	}
 	input := windows.Handle(os.Stdin.Fd())
 	if err := windows.SetConsoleMode(input, windows.ENABLE_VIRTUAL_TERMINAL_INPUT|windows.ENABLE_EXTENDED_FLAGS); err != nil {
-		fmt.Printf("MOTTY-CONPTY-CHILD-ERROR:set console mode: %v\n", err)
+		fmt.Printf("SOPPTY-CONPTY-CHILD-ERROR:set console mode: %v\n", err)
 		os.Exit(1)
 	}
 	sequence := "\x1b]10;?\x1b\\\x1b]11;?\x1b\\\x1b[?2026$p" +
-		"\x1b[?2026hmotty-conpty-sync-marker\r\n\x1b[?2026l"
+		"\x1b[?2026hsoppty-conpty-sync-marker\r\n\x1b[?2026l"
 	if _, err := os.Stdout.WriteString(sequence); err != nil {
-		fmt.Printf("MOTTY-CONPTY-CHILD-ERROR:write: %v\n", err)
+		fmt.Printf("SOPPTY-CONPTY-CHILD-ERROR:write: %v\n", err)
 		os.Exit(1)
 	}
 
@@ -95,7 +95,7 @@ probe:
 			break probe
 		}
 	}
-	fmt.Printf("MOTTY-CONPTY-REPLIES:%s\n", hex.EncodeToString(received))
+	fmt.Printf("SOPPTY-CONPTY-REPLIES:%s\n", hex.EncodeToString(received))
 	// The test framework's process is not the application; ending it here keeps
 	// its leak checker out of the parent's measurement.
 	os.Exit(0)
@@ -107,7 +107,7 @@ func TestBundledConPTYDeliversColorQueriesAndKeepsSyncBlocksAtomic(t *testing.T)
 	if err != nil {
 		t.Fatal(err)
 	}
-	shell, wakes := startWindows(t, Config{Cols: 100, Rows: 30, Env: []string{"MOTTY_CONPTY_PROBE_CHILD=1"}})
+	shell, wakes := startWindows(t, Config{Cols: 100, Rows: 30, Env: []string{"SOPPTY_CONPTY_PROBE_CHILD=1"}})
 	screen := term.New(100, 30, 0)
 	screen.SetDefaultColors([3]uint8{0xaa, 0xbb, 0xcc}, [3]uint8{1, 2, 3})
 	replies := 0
@@ -140,7 +140,7 @@ func TestBundledConPTYDeliversColorQueriesAndKeepsSyncBlocksAtomic(t *testing.T)
 			}
 		}
 	}
-	stream := wait(func(stream string) bool { return strings.Contains(stream, "MOTTY-CONPTY-REPLIES:") })
+	stream := wait(func(stream string) bool { return strings.Contains(stream, "SOPPTY-CONPTY-REPLIES:") })
 	// Let any paint the shell queued after the child exit arrive, so the sync
 	// position is measured on the whole response, not a prefix.
 	time.Sleep(300 * time.Millisecond)
@@ -150,7 +150,7 @@ func TestBundledConPTYDeliversColorQueriesAndKeepsSyncBlocksAtomic(t *testing.T)
 	}
 	stream = string(raw)
 
-	marker := "MOTTY-CONPTY-REPLIES:"
+	marker := "SOPPTY-CONPTY-REPLIES:"
 	start := strings.Index(stream, marker)
 	if start < 0 {
 		t.Fatalf("the child's reply line is missing: %q", stream)
@@ -175,14 +175,14 @@ func TestBundledConPTYDeliversColorQueriesAndKeepsSyncBlocksAtomic(t *testing.T)
 
 	begin := strings.Index(stream, "\x1b[?2026h")
 	finish := strings.Index(stream, "\x1b[?2026l")
-	block := strings.Index(stream, "motty-conpty-sync-marker")
+	block := strings.Index(stream, "soppty-conpty-sync-marker")
 	if begin < 0 || finish < 0 || block < 0 {
 		t.Fatalf("the synchronized block is incomplete: begin=%d finish=%d marker=%d", begin, finish, block)
 	}
 	if block < begin || block > finish {
 		t.Errorf("the block's content reached the terminal outside DECSET 2026: begin=%d marker=%d finish=%d", begin, block, finish)
 	}
-	if again := strings.Index(stream[finish:], "motty-conpty-sync-marker"); again >= 0 {
+	if again := strings.Index(stream[finish:], "soppty-conpty-sync-marker"); again >= 0 {
 		t.Errorf("the content was painted again after the synchronized update ended")
 	}
 }
@@ -203,11 +203,11 @@ func TestBundledConPTYIsUnavailableWithoutItsTree(t *testing.T) {
 // TestBundledConPTYProbeMouseChild asks for mouse reporting the way a
 // full-screen program does; the parent test reads the request back.
 func TestBundledConPTYProbeMouseChild(t *testing.T) {
-	if os.Getenv("MOTTY_CONPTY_MOUSE_CHILD") != "1" {
+	if os.Getenv("SOPPTY_CONPTY_MOUSE_CHILD") != "1" {
 		t.Skip("conpty mouse probe child only")
 	}
-	if _, err := os.Stdout.WriteString("\x1b[?1000h\x1b[?1002h\x1b[?1006hMOTTY-CONPTY-MOUSE\r\n"); err != nil {
-		fmt.Printf("MOTTY-CONPTY-CHILD-ERROR:write: %v\n", err)
+	if _, err := os.Stdout.WriteString("\x1b[?1000h\x1b[?1002h\x1b[?1006hSOPPTY-CONPTY-MOUSE\r\n"); err != nil {
+		fmt.Printf("SOPPTY-CONPTY-CHILD-ERROR:write: %v\n", err)
 		os.Exit(1)
 	}
 	os.Exit(0)
@@ -222,7 +222,7 @@ func TestBundledConPTYForwardsMouseReporting(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	shell, wakes := startWindows(t, Config{Cols: 100, Rows: 30, Env: []string{"MOTTY_CONPTY_MOUSE_CHILD=1"}})
+	shell, wakes := startWindows(t, Config{Cols: 100, Rows: 30, Env: []string{"SOPPTY_CONPTY_MOUSE_CHILD=1"}})
 	screen := term.New(100, 30, 0)
 
 	command := windows.ComposeCommandLine([]string{executable, "-test.run=^TestBundledConPTYProbeMouseChild$"})
@@ -232,7 +232,7 @@ func TestBundledConPTYForwardsMouseReporting(t *testing.T) {
 
 	var raw []byte
 	deadline := time.After(20 * time.Second)
-	for !bytes.Contains(raw, []byte("MOTTY-CONPTY-MOUSE")) {
+	for !bytes.Contains(raw, []byte("SOPPTY-CONPTY-MOUSE")) {
 		if chunk := shell.Drain(nil); len(chunk) > 0 {
 			raw = append(raw, chunk...)
 			screen.Write(chunk)

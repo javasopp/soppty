@@ -1,10 +1,10 @@
 package workbench
 
 import (
+	"github.com/javasopp/soppty/internal/portforward"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/portforward"
 )
 
 // forwardSectionUI is what the forwards page's declaration leaves for its paint.

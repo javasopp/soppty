@@ -4,8 +4,8 @@ import (
 	"math"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
 )
 
 // lightKind is how a status light looks.

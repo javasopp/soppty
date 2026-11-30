@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/sessionlog"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/configstore"
-	"motty/internal/i18n"
-	"motty/internal/sessionlog"
-	"motty/internal/sshconn"
 )
 
 // insertSessionLog adds a finished record straight to the journal, for tests
@@ -173,9 +173,9 @@ func TestSessionLogsClearScopeOnlyTouchesItsOwnDatabase(t *testing.T) {
 
 	dir := filepath.Dir(options.StatePath)
 	sentinels := map[string][]byte{
-		"history.db":      []byte("command history stays"),
-		"motty.log":       []byte("diagnostics stay"),
-		"manual.mottyrec": []byte("manual recording stays"),
+		"history.db":       []byte("command history stays"),
+		"soppty.log":       []byte("diagnostics stay"),
+		"manual.sopptyrec": []byte("manual recording stays"),
 	}
 	for name, content := range sentinels {
 		if err := os.WriteFile(filepath.Join(dir, name), content, 0o600); err != nil {

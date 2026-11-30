@@ -4,8 +4,8 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
 )
 
 func TestHostDialogSelectsAPrivateKey(t *testing.T) {

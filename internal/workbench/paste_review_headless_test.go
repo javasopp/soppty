@@ -8,18 +8,18 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
-// savePasteScreenshot writes a PNG when MOTTY_PASTE_SCREENSHOTS names a folder.
+// savePasteScreenshot writes a PNG when SOPPTY_PASTE_SCREENSHOTS names a folder.
 // The dialogs are hardest to judge from hit geometry alone; this is the same
 // opt-in hook the terminal-input confirmation uses for its native review.
 func savePasteScreenshot(t *testing.T, preview *headless.Session, name string) {
 	t.Helper()
-	dir := os.Getenv("MOTTY_PASTE_SCREENSHOTS")
+	dir := os.Getenv("SOPPTY_PASTE_SCREENSHOTS")
 	if dir == "" {
 		return
 	}
@@ -207,8 +207,8 @@ func TestPasteReviewHeadlessEnterConfirms(t *testing.T) {
 // turns the confirmation on and off. It only runs when the screenshot folder is
 // requested, so ordinary test runs do not pay for the page walk.
 func TestPasteReviewSettingsHeadlessScreenshot(t *testing.T) {
-	if os.Getenv("MOTTY_PASTE_SCREENSHOTS") == "" {
-		t.Skip("set MOTTY_PASTE_SCREENSHOTS to capture settings screenshots")
+	if os.Getenv("SOPPTY_PASTE_SCREENSHOTS") == "" {
+		t.Skip("set SOPPTY_PASTE_SCREENSHOTS to capture settings screenshots")
 	}
 	state := newTestState(t, testOptions(t))
 	// Opening Terminal settings normally discovers Windows shells and starts a

@@ -3,8 +3,8 @@ package workbench
 import (
 	"testing"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/text"
-	layoutcore "motty/internal/workspace"
 )
 
 // Closing the host editor that the new-tab connect picker opened brings the

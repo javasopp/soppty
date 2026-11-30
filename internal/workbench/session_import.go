@@ -6,14 +6,14 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/sessionimport"
+	"github.com/javasopp/soppty/internal/sshconfig"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/vault"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sessionimport"
-	"motty/internal/sshconfig"
-	"motty/internal/sshconn"
-	"motty/internal/vault"
-	"motty/internal/workbench/icons"
 )
 
 // Importing the saved sessions of PuTTY, Xshell, MobaXterm, WindTerm, Electerm,

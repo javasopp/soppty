@@ -4,9 +4,9 @@ import (
 	"os"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sftpclient"
-	"motty/internal/workbench/icons"
 )
 
 // A symbolic link is drawn as what it points at, not as the chain the link

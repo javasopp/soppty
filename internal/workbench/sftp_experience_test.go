@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sftpclient"
 )
 
 func TestSFTPSidebarHeadersSortEveryColumnWithFoldersFirst(t *testing.T) {

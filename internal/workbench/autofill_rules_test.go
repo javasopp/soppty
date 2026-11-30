@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/autofill"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/autofill"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 type autofillWorld struct {

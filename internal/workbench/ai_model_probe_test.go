@@ -5,9 +5,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/ai/probe"
+	"github.com/javasopp/soppty/internal/ai/store"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/ai/probe"
-	"motty/internal/ai/store"
 )
 
 func TestAIModelFilterExcludesNonChatModels(t *testing.T) {

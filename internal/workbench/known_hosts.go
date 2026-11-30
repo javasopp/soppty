@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"motty/internal/i18n"
-	"motty/internal/knownhosts"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/knownhosts"
 
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"

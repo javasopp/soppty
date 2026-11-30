@@ -5,9 +5,9 @@ import (
 	"encoding/base64"
 	"time"
 
-	"motty/internal/ai/capture"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/ai/capture"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/tools"
 )
 
 const (

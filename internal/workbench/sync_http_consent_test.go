@@ -4,9 +4,9 @@ import (
 	"errors"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/cloudsync"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/cloudsync"
-	"motty/internal/i18n"
 )
 
 func TestRemoteHTTPCheckboxIsAtTheBottomOfTheCloudForms(t *testing.T) {

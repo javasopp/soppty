@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/autofill"
+	"github.com/javasopp/soppty/internal/highlight"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/autofill"
-	"motty/internal/highlight"
 )
 
 func TestHighlightEditingReplacesOnlyItsRuleAndRejectsInvalidOrDuplicateInput(t *testing.T) {

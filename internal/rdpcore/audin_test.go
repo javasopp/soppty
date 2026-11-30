@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/rdpcore/protocol/audin"
-	"motty/internal/rdpcore/protocol/dvc"
-	"motty/internal/rdpcore/protocol/sec"
-	"motty/internal/rdpcore/protocol/tpkt"
-	"motty/internal/rdpcore/protocol/x224"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/audin"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/dvc"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/sec"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/tpkt"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/x224"
 )
 
 func TestSendClientInfoSetsAudioCaptureFlag(t *testing.T) {

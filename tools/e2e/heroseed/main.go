@@ -15,9 +15,9 @@ import (
 	"strconv"
 	"strings"
 
-	"motty/internal/ai/llm"
-	"motty/internal/ai/store"
-	"motty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/tools"
 )
 
 // The provider and model the shot's chip names. No key: the conversation in the

@@ -3,9 +3,9 @@ package workbench
 import (
 	"fmt"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/i18n"
 )
 
 // Keep explanations and actions readable when the settings navigation leaves

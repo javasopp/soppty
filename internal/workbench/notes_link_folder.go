@@ -12,15 +12,15 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/configstore"
 	"github.com/vivaui/viva/app"
-	"motty/internal/configstore"
 )
 
 // A linked folder mirrors a directory of Markdown files as a folder of linked
 // notes. The directory is the single source of truth, as a linked file is: files
 // that appear become notes, files that change are read like any linked note, and
 // files that disappear leave their note behind marked as missing, never deleted.
-// What belongs to Motty alone (tags, pins, hosts, the folder tree's order) stays
+// What belongs to Soppty alone (tags, pins, hosts, the folder tree's order) stays
 // in this device's state and is never written into the user's files.
 
 const (
@@ -319,7 +319,7 @@ func (s *State) noteFolderAdopt(root string, scan folderScan, full bool) {
 		}
 		if id := s.noteRenamedFrom(root, members, file.body); id != "" {
 			// The same text under a new name: the note follows its file, keeping
-			// what Motty holds about it.
+			// what Soppty holds about it.
 			delete(members, s.noteLinkPath(id))
 			i := s.noteIndex(id)
 			s.notes.list[i].Link.Path = abspath
@@ -350,7 +350,7 @@ func (s *State) noteFolderAdopt(root string, scan folderScan, full bool) {
 	}
 	switch {
 	case scan.truncated:
-		s.notes.error = s.noteText("The folder has more Markdown files than Motty reads; the rest are left out.", "文件夹中的 Markdown 文件超过 Motty 的读取上限，其余文件未导入。")
+		s.notes.error = s.noteText("The folder has more Markdown files than Soppty reads; the rest are left out.", "文件夹中的 Markdown 文件超过 Soppty 的读取上限，其余文件未导入。")
 	case skipped > 0 && full:
 		s.notes.error = s.noteText("Some Markdown files were left out: not UTF-8, over 1 MiB or unreadable.", "部分 Markdown 文件未导入：不是 UTF-8、超过 1 MiB 或无法读取。")
 	}
@@ -475,7 +475,7 @@ func (s *State) noteTreeRootOf(folder string) string {
 	return ""
 }
 
-// noteHideMembers records the files of notes the user is deleting from Motty, so
+// noteHideMembers records the files of notes the user is deleting from Soppty, so
 // reading the directory again does not bring them back. The files stay on disk.
 func (s *State) noteHideMembers(ids map[string]bool) {
 	for _, n := range s.notes.list {

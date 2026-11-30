@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"motty/internal/desktop/pins"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/desktop/pins"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 func TestRDPChangedCertificateCanBeForgottenAndPromptsAgain(t *testing.T) {

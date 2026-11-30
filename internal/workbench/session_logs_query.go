@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"motty/internal/sessionlog"
+	"github.com/javasopp/soppty/internal/sessionlog"
 )
 
 type sessionLogListItem struct {

@@ -82,7 +82,7 @@ func TestRemoteLogsWithCommandsBar(t *testing.T) {
 						t.Fatalf("server logs overlap command sidebar: logs splitter=%+v sidebar=%+v", paths.Bounds, bar)
 					}
 				}
-				if dir := os.Getenv("MOTTY_REMOTE_LOG_SCREENSHOTS"); dir != "" {
+				if dir := os.Getenv("SOPPTY_REMOTE_LOG_SCREENSHOTS"); dir != "" {
 					if err := view.Screenshot(filepath.Join(dir, fmt.Sprintf("logs-commands-%d-%v.png", width, logsFirst))); err != nil {
 						t.Fatal(err)
 					}

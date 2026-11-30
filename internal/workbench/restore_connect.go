@@ -1,9 +1,9 @@
 package workbench
 
 import (
+	"github.com/javasopp/soppty/internal/sessionlog"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sessionlog"
-	"motty/internal/sshconn"
 )
 
 // restoreConnectPolicy is what reopening the app does with the tabs of the

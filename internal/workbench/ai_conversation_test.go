@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/llm"
 	"github.com/vivaui/viva/text"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/llm"
 )
 
 // TestUsageAccumulatesAcrossRuns proves the token accounting of the finished

@@ -10,15 +10,15 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/ai/llm"
-	"motty/internal/i18n"
 )
 
 // TestAIInterjectHeadlessPanel shows a running answer with an interjection
 // waiting, and the same conversation once the agent has read it. Setting
-// MOTTY_INTERJECT_SHOTS to a directory writes the two frames there.
+// SOPPTY_INTERJECT_SHOTS to a directory writes the two frames there.
 func TestAIInterjectHeadlessPanel(t *testing.T) {
 	state, _ := panelState(t, nil)
 	withModel(t, state)
@@ -58,7 +58,7 @@ func TestAIInterjectHeadlessPanel(t *testing.T) {
 			}
 			t.Errorf("%s layout: %+v", name, problem)
 		}
-		if directory := os.Getenv("MOTTY_INTERJECT_SHOTS"); directory != "" {
+		if directory := os.Getenv("SOPPTY_INTERJECT_SHOTS"); directory != "" {
 			if err := view.Screenshot(filepath.Join(directory, fmt.Sprintf("interject-%s.png", name))); err != nil {
 				t.Fatal(err)
 			}

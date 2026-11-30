@@ -1,8 +1,8 @@
 package workbench
 
 import (
+	"github.com/javasopp/soppty/internal/ai/store"
 	"github.com/vivaui/viva/text"
-	"motty/internal/ai/store"
 	"os"
 	"path/filepath"
 	"runtime"

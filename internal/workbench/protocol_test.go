@@ -8,11 +8,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/serial"
+	"github.com/javasopp/soppty/internal/sessionimport"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/serial"
-	"motty/internal/sessionimport"
-	"motty/internal/sshconn"
 )
 
 // streamWorld replaces the opener of Telnet and serial streams with one that

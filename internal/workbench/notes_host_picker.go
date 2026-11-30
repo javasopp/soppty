@@ -4,9 +4,9 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/workbench/icons"
 )
 
 var hitNoteGroupSelect = tree.Sub(notesHits, tree.Name("host-picker-group-select"))

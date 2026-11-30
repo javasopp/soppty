@@ -6,11 +6,11 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/buildinfo"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/update"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
-	"motty/internal/buildinfo"
-	"motty/internal/i18n"
-	"motty/internal/update"
-	layoutcore "motty/internal/workspace"
 )
 
 type fakeTrayWindow struct {

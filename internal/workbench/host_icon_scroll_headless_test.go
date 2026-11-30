@@ -6,10 +6,10 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/sshconn"
 )
 
 // The icon field is a page select: pointer input opens its list, a row chooses

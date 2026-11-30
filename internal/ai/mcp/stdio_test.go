@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/gate"
 )
 
 func TestServeStdioAnswersRequestsWithoutAListener(t *testing.T) {
@@ -18,7 +18,7 @@ func TestServeStdioAnswersRequestsWithoutAListener(t *testing.T) {
 		`{"jsonrpc":"2.0","id":2,"method":"tools/list"}` + "\n" +
 		`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"list_sessions","arguments":{}}}` + "\n"
 	err := ServeStdio(context.Background(), strings.NewReader(input), &out, Config{
-		Gate: func() gate.Gate { return g }, ServerName: "motty", Version: "1",
+		Gate: func() gate.Gate { return g }, ServerName: "soppty", Version: "1",
 	})
 	if err != nil {
 		t.Fatal(err)

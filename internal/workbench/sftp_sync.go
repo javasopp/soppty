@@ -6,9 +6,9 @@ import (
 	"regexp"
 	"strings"
 
-	"motty/internal/shellkind"
-	"motty/internal/sshconn"
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 // Reports may arrive before the panel opens or while a listing/editor owns it.

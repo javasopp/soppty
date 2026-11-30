@@ -5,11 +5,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sshconn"
 )
 
 // addCredential makes a shared password through Settings, the way the user does.

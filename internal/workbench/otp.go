@@ -9,8 +9,8 @@ import (
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/text"
 
-	"motty/internal/otp"
-	"motty/internal/vault"
+	"github.com/javasopp/soppty/internal/otp"
+	"github.com/javasopp/soppty/internal/vault"
 )
 
 // One-time code secrets are kept in the saved-passwords vault, one per account,

@@ -8,14 +8,14 @@ import (
 	"unicode/utf8"
 	"unsafe"
 
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/risk"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/markdown"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/risk"
-	"motty/internal/ai/tools"
-	"motty/internal/i18n"
 )
 
 // Metrics of the panel, in logical pixels.

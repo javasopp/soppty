@@ -2,7 +2,7 @@ package workbench
 
 import (
 	"errors"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // A host-menu connection has no terminal, pane or persisted session. SSH's

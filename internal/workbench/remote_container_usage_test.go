@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/remotetools"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/remotetools"
 )
 
 // containerRowByKey finds the painted row of one container.

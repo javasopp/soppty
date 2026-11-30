@@ -7,8 +7,8 @@ import (
 	"net"
 	"sync"
 
-	"motty/internal/desktop"
-	"motty/internal/rfb"
+	"github.com/javasopp/soppty/internal/desktop"
+	"github.com/javasopp/soppty/internal/rfb"
 )
 
 // Session is a desktop.Session on a VNC connection.

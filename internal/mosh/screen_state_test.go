@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 func hostMessage(t *testing.T, instructions ...HostInstruction) []byte {

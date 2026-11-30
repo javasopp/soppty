@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"motty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/llm"
 	"os"
 	"path/filepath"
 )

@@ -4,8 +4,8 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconfig"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconfig"
 )
 
 // The automatic policy offers everything, unless the host asks for its

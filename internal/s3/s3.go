@@ -19,7 +19,7 @@ import (
 	"strings"
 	"time"
 
-	"motty/internal/cloudsync"
+	"github.com/javasopp/soppty/internal/cloudsync"
 )
 
 // Config says where the object is and who may touch it.
@@ -31,7 +31,7 @@ type Config struct {
 	// Region the requests are signed for; empty means us-east-1. R2 uses "auto".
 	Region string
 	Bucket string
-	// Key is the object, such as motty/backup.mottybak.
+	// Key is the object, such as soppty/backup.sopptybak.
 	Key       string
 	AccessKey string
 	Secret    string
@@ -43,7 +43,7 @@ type Config struct {
 }
 
 // DefaultKey is the object name used when the user gives none.
-const DefaultKey = "motty/backup.mottybak"
+const DefaultKey = "github.com/javasopp/soppty/backup.sopptybak"
 
 // Client talks to one object.
 type Client struct {
@@ -125,7 +125,7 @@ func (client *Client) do(ctx context.Context, method string, body []byte, header
 	if err != nil {
 		return nil, err
 	}
-	request.Header.Set("User-Agent", "motty")
+	request.Header.Set("User-Agent", "soppty")
 	for key, value := range header {
 		request.Header.Set(key, value)
 	}

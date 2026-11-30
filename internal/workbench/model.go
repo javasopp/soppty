@@ -3,13 +3,13 @@ package workbench
 import (
 	"time"
 
-	"motty/internal/desktop"
-	"motty/internal/serial"
-	"motty/internal/sessionlog"
-	"motty/internal/sshbrowser"
-	"motty/internal/sshconfig"
-	"motty/internal/sshconn"
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/desktop"
+	"github.com/javasopp/soppty/internal/serial"
+	"github.com/javasopp/soppty/internal/sessionlog"
+	"github.com/javasopp/soppty/internal/sshbrowser"
+	"github.com/javasopp/soppty/internal/sshconfig"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 // Host is one saved destination: an SSH server unless Protocol says otherwise. CatalogID is stable across restarts and

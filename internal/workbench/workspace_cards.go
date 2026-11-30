@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"strings"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	layoutcore "motty/internal/workspace"
 )
 
 const workspaceCardHeight = float32(104)

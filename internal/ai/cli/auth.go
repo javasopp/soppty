@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"motty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/store"
 )
 
 type AuthState string

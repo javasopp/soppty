@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/zmodem"
+	"github.com/javasopp/soppty/internal/zmodem"
 )
 
 type memWriter struct{ bytes.Buffer }

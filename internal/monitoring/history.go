@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"motty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/remotestats"
 )
 
 type Panel struct {

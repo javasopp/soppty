@@ -12,13 +12,13 @@ import (
 	"sync"
 	"time"
 
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/mcp"
+	"github.com/javasopp/soppty/internal/ai/risk"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/buildinfo"
 	"github.com/vivaui/viva/app"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/mcp"
-	"motty/internal/ai/risk"
-	"motty/internal/ai/store"
-	"motty/internal/ai/tools"
-	"motty/internal/buildinfo"
 )
 
 // mcpDefaultPort is the loopback port the HTTP server prefers while the
@@ -188,7 +188,7 @@ func (hub *AIHub) start(token string, mode gate.Mode, port int) error {
 	catalog := tools.All()
 	catalog = append(catalog, tools.ExternalNotes(mode == gate.ModeAllowAll)...)
 	server, err := mcp.New(mcp.Config{
-		Token: token, Dispatch: hub.dispatch, ServerName: "motty", Version: "1",
+		Token: token, Dispatch: hub.dispatch, ServerName: "soppty", Version: "1",
 		CallTimeout: mcpCallTimeout, Tools: catalog,
 	})
 	if err != nil {

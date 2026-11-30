@@ -1,8 +1,8 @@
 package workbench
 
 import (
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/components"
-	"motty/internal/workbench/icons"
 )
 
 func (s *State) monitorPageOptions() [4]components.TabOption {

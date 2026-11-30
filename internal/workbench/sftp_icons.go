@@ -4,9 +4,9 @@ import (
 	"path"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sftpclient"
-	"motty/internal/workbench/icons"
 )
 
 // sftpExtensionIcons maps a lower-case extension to its file-type glyph. The

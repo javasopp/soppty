@@ -10,11 +10,11 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/sftpclient"
 )
 
 func TestSFTPWindowBreadcrumbsNavigateAndEditBothPanes(t *testing.T) {
@@ -70,7 +70,7 @@ func TestSFTPWindowBreadcrumbsNavigateAndEditBothPanes(t *testing.T) {
 			t.Fatalf("accepted navigation left focus at %v, want the breadcrumb edit button %v", preview.Snapshot().Focused, edit)
 		}
 	}
-	if output := os.Getenv("MOTTY_SFTP_WINDOW_PATH_EVIDENCE"); output != "" {
+	if output := os.Getenv("SOPPTY_SFTP_WINDOW_PATH_EVIDENCE"); output != "" {
 		if err := preview.Screenshot(filepath.Join(output, "881-both-breadcrumbs.png")); err != nil {
 			t.Fatal(err)
 		}
@@ -152,7 +152,7 @@ func TestSFTPWindowBreadcrumbHostedAndPermanentPathInput(t *testing.T) {
 						t.Fatal("long breadcrumb path overflowed its narrow pane")
 					}
 				}
-				if output := os.Getenv("MOTTY_SFTP_WINDOW_PATH_EVIDENCE"); output != "" {
+				if output := os.Getenv("SOPPTY_SFTP_WINDOW_PATH_EVIDENCE"); output != "" {
 					if err := preview.Screenshot(filepath.Join(output, fmt.Sprintf("881-tab-%t-permanent-%t-narrow.png", tab, permanent))); err != nil {
 						t.Fatal(err)
 					}

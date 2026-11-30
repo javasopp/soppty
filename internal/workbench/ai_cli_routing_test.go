@@ -2,12 +2,12 @@ package workbench
 
 import (
 	"context"
-	"motty/internal/ai/agent"
-	"motty/internal/ai/cli"
-	"motty/internal/ai/gate"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/store"
-	"motty/internal/i18n"
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/cli"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/i18n"
 	"testing"
 )
 
@@ -76,7 +76,7 @@ func TestSignedOutCLIStillSendsWithoutOfficialLogin(t *testing.T) {
 			session := &optionalAuthSession{requests: make(chan llm.Request, 1)}
 			s.options.AIProvider = func(actual store.Provider) llm.Provider {
 				if actual.Kind != kind || actual.CLIPath != p.CLIPath || actual.HasKey || actual.APIKey != "" {
-					t.Error("CLI route/path changed or Motty vault credentials injected", actual)
+					t.Error("CLI route/path changed or Soppty vault credentials injected", actual)
 				}
 				return session
 			}

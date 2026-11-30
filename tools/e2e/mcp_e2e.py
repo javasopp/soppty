@@ -3,8 +3,8 @@
 bridge, against the loopback SSH fixture on port 2222:
 
     cd tools/e2esshd && go build -o /tmp/e2esshd . && /tmp/e2esshd 2222 &
-    go build -tags vivahead -o /tmp/motty-head ./cmd/motty
-    go build -o /tmp/motty-bin ./cmd/motty
+    go build -tags vivahead -o /tmp/soppty-head ./cmd/soppty
+    go build -o /tmp/soppty-bin ./cmd/soppty
     python3 tools/e2e/mcp_e2e.py
 
 Chinese labels; coordinates are logical pixels of the 1400x900 window. It turns
@@ -16,10 +16,10 @@ honoring Approve and Deny, and the stdio bridge speaking to the same server.
 import json, os, re, subprocess, sys, tempfile, threading, time, urllib.error, urllib.request
 
 home = tempfile.mkdtemp()
-data = os.path.join(home, "motty-data")
+data = os.path.join(home, "soppty-data")
 os.makedirs(data, exist_ok=True)
-env = dict(os.environ, VIVA_HEADLESS="1", HOME=home, MOTTY_DATA_DIR=data)
-proc = subprocess.Popen(["/tmp/motty-head"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+env = dict(os.environ, VIVA_HEADLESS="1", HOME=home, SOPPTY_DATA_DIR=data)
+proc = subprocess.Popen(["/tmp/soppty-head"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                         stderr=subprocess.PIPE, env=env, text=True, bufsize=1)
 assert proc.stdout.readline().startswith("ok ready")
 failures = []
@@ -91,7 +91,7 @@ def pumped(name, args, ms=1500):
 check("no token is refused", rpc("initialize", tok="")[0] == 401)
 check("a wrong token is refused", rpc("initialize", tok="x" * 30)[0] == 401)
 status, data = rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}})
-check("initialize", status == 200 and "motty" in data, data[:100])
+check("initialize", status == 200 and "soppty" in data, data[:100])
 names = [x["name"] for x in json.loads(rpc("tools/list")[1])["result"]["tools"]]
 check("tools are listed", "terminal_exec" in names and "sftp_list" in names and "list_hosts" in names, names)
 err, text = pumped("list_hosts", {})
@@ -145,7 +145,7 @@ else:
     check("large SSH output keeps a bounded preview and a readback handle", False, "no response")
 
 
-def risky(decision, command="mkdir -p /tmp/motty-mcp-t && rm -rf /tmp/motty-mcp-t"):
+def risky(decision, command="mkdir -p /tmp/soppty-mcp-t && rm -rf /tmp/soppty-mcp-t"):
     box = {}
     th = threading.Thread(target=lambda: box.update(r=call("terminal_exec", {"session": sid, "command": command})))
     th.start(); time.sleep(0.5); cmd("settle 1500")
@@ -190,20 +190,20 @@ if match:
           collected.startswith("MCPLOG:0001:") and "GOPAI_" not in collected, repr(collected[:220]))
 
 # the stdio bridge
-bridge = subprocess.Popen(["/tmp/motty-bin", "mcp-bridge", "--url", url], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                          stderr=subprocess.PIPE, env=dict(os.environ, MOTTY_MCP_TOKEN=token), text=True)
+bridge = subprocess.Popen(["/tmp/soppty-bin", "mcp-bridge", "--url", url], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, env=dict(os.environ, SOPPTY_MCP_TOKEN=token), text=True)
 bridge.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "1"}}}) + "\n")
 bridge.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}) + "\n")
 bridge.stdin.write(json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}) + "\n")
 bridge.stdin.flush()
 first = json.loads(bridge.stdout.readline())
 second = json.loads(bridge.stdout.readline())
-check("the stdio bridge initializes", first.get("result", {}).get("serverInfo", {}).get("name") == "motty", first)
+check("the stdio bridge initializes", first.get("result", {}).get("serverInfo", {}).get("name") == "soppty", first)
 check("the stdio bridge lists tools", len(second.get("result", {}).get("tools", [])) == 9, second)
 bridge.stdin.close(); bridge.wait(timeout=5)
-bad = subprocess.run(["/tmp/motty-bin", "mcp-bridge", "--url", url], env=dict(os.environ, MOTTY_MCP_TOKEN="x" * 30),
+bad = subprocess.run(["/tmp/soppty-bin", "mcp-bridge", "--url", url], env=dict(os.environ, SOPPTY_MCP_TOKEN="x" * 30),
                      input=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}) + "\n", capture_output=True, text=True, timeout=15)
-check("the bridge with a wrong token does not get tools", "motty" not in bad.stdout or bad.returncode != 0, bad.stdout)
+check("the bridge with a wrong token does not get tools", "soppty" not in bad.stdout or bad.returncode != 0, bad.stdout)
 
 proc.stdin.write("quit\n"); proc.stdin.flush()
 sys.exit(1 if failures else 0)

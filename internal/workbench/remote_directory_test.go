@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 func TestRemoteDirectoryFollowsOnlyTrustedPromptReports(t *testing.T) {

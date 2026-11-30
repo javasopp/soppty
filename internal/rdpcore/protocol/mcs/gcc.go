@@ -12,7 +12,7 @@ import (
 	"log/slog"
 	"unicode/utf16"
 
-	"motty/internal/rdpcore/util"
+	"github.com/javasopp/soppty/internal/rdpcore/util"
 )
 
 // GCC data block types — client to server

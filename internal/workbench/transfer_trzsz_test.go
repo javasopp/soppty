@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/trzsz"
 	"github.com/vivaui/viva/app"
-	"motty/internal/trzsz"
 )
 
 // The TRZSZ path through the workbench: an announcement arrives in text, the

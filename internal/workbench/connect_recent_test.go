@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sshconn"
 )
 
 func recentHostHint(t *testing.T, state *State, label string) string {
@@ -175,7 +175,7 @@ func TestRecentPickerLocalInstancesShareSuccessfulStartupTime(t *testing.T) {
 		t.Fatalf("second local time = %q", hit.Hint)
 	}
 	clickCommandPaletteClose(t, state)
-	state.localShell = "/does-not-exist/motty-test-shell"
+	state.localShell = "/does-not-exist/soppty-test-shell"
 	now = now.Add(time.Hour)
 	state.Click(hitLocalTerminal)
 	state.Click(hitNewTab)

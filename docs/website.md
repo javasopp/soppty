@@ -5,7 +5,7 @@ exports a **static** site to `website/out`. There is no server side: the search
 index at `/api/search` is one prerendered file.
 
 `.github/workflows/website.yml` builds `website/` and uploads `website/out` to
-the Cloudflare Pages project `motty-page`, which serves <https://motty.page>.
+the Cloudflare Pages project `soppty-page`, which serves <https://github.com/javasopp/soppty>.
 A push to `main` that touches `website/**` deploys production; a pull request
 only builds.
 
@@ -20,10 +20,10 @@ itself.
 
    ```sh
    cd website
-   pnpm dlx wrangler@4 pages project create motty-page --production-branch main
+   pnpm dlx wrangler@4 pages project create soppty-page --production-branch main
    ```
 
-   or *Workers & Pages → Create → Pages → Upload assets*, named `motty-page`.
+   or *Workers & Pages → Create → Pages → Upload assets*, named `soppty-page`.
    Do not connect the project to the git repository: that would build a second
    time on Cloudflare and race the workflow.
 
@@ -42,8 +42,8 @@ itself.
    ```
 
 4. **Attach the custom domains**: *project → Custom domains → Set up a custom
-   domain* → `motty.page`, then again for `www.motty.page`. For a zone on
-   Cloudflare the dashboard creates the proxied `CNAME motty-page.pages.dev`
+   domain* → `github.com/javasopp/soppty`, then again for `www.github.com/javasopp/soppty`. For a zone on
+   Cloudflare the dashboard creates the proxied `CNAME soppty-page.pages.dev`
    records and issues the certificate; no record has to be entered by hand.
 
    Attaching through the API does **not** create the records: the domain stays
@@ -52,13 +52,13 @@ itself.
    same pages as the apex. That is only acceptable because step 5 redirects
    `www`.
 
-5. **Redirect `www` to the apex**, so the canonical URL is `https://motty.page`:
+5. **Redirect `www` to the apex**, so the canonical URL is `https://github.com/javasopp/soppty`:
    *Rules → Redirect Rules → Create rule*.
 
    - When incoming requests match:
-     `http.host eq "www.motty.page" and not starts_with(http.request.uri.path, "/.well-known/acme-challenge/")`
+     `http.host eq "www.github.com/javasopp/soppty" and not starts_with(http.request.uri.path, "/.well-known/acme-challenge/")`
    - Type: *Dynamic*, Expression:
-     `concat("https://motty.page", http.request.uri.path)`
+     `concat("https://github.com/javasopp/soppty", http.request.uri.path)`
    - Status code: `301`, *Preserve query string* on.
 
    Redirect Rules run before the Pages project, so `www` requests never reach it
@@ -79,11 +79,11 @@ itself.
 
 | Name | Type | Content | Proxy |
 | --- | --- | --- | --- |
-| `motty.page` | CNAME | `motty-page.pages.dev` | Proxied (flattened at the apex) |
-| `www.motty.page` | CNAME | `motty-page.pages.dev` | Proxied |
-| `dl.motty.page` | CNAME | `public.r2.dev` | Proxied, added by the R2 custom domain |
+| `github.com/javasopp/soppty` | CNAME | `soppty-page.pages.dev` | Proxied (flattened at the apex) |
+| `www.github.com/javasopp/soppty` | CNAME | `soppty-page.pages.dev` | Proxied |
+| `dl.github.com/javasopp/soppty` | CNAME | `public.r2.dev` | Proxied, added by the R2 custom domain |
 
-`dl.motty.page` is the R2 bucket `motty` that mirrors the release packages
+`dl.github.com/javasopp/soppty` is the R2 bucket `soppty` that mirrors the release packages
 (docs/release.md); the record and its certificate belong to the bucket's custom
 domain, not to a hand-made rule.
 
@@ -109,12 +109,12 @@ blocks Next emits per page, and the content under `website/content/docs/`.
   the article's `datePublished`/`dateModified`. CI therefore checks out with
   `fetch-depth: 0`; a shallow clone falls back to the constant in that file.
 - Two shapes are load-bearing for answer engines and should survive edits: the
-  "What Motty is" paragraph on the landing page is one self-contained block of
+  "What Soppty is" paragraph on the landing page is one self-contained block of
   120-160 words, and every FAQ answer is 40-60 words. Both are written to be
   quoted without surrounding context.
 - `/en/compare` and `/zh/compare` (`website/lib/compare-content.ts`) carry the
   category comparisons. Every competitor cell is a fact from that project's own
-  public page or repository, the "where Motty is behind" section stays, and the
+  public page or repository, the "where Soppty is behind" section stays, and the
   checked date is printed on the page — re-verify it before changing a row.
 - Each page sets its own canonical and hreflang set. `alternates()` only lists a
   translation that exists, and marks `x-default` as `/zh` because `/` answers 301

@@ -8,11 +8,11 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
 )
 
 const verticalTabIndent = float32(14)

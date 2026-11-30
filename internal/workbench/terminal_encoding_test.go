@@ -7,7 +7,7 @@ import (
 	"github.com/vivaui/viva/app"
 	"golang.org/x/text/encoding/simplifiedchinese"
 
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // encodingLiveSession is liveSession for a host with a remote charset. The

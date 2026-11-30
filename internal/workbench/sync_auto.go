@@ -4,9 +4,9 @@ import (
 	"errors"
 	"time"
 
-	"motty/internal/backup"
-	"motty/internal/cloudsync"
-	"motty/internal/vault"
+	"github.com/javasopp/soppty/internal/backup"
+	"github.com/javasopp/soppty/internal/cloudsync"
+	"github.com/javasopp/soppty/internal/vault"
 )
 
 // Syncing by itself. A change to anything that is shared, or to a saved

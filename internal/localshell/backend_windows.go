@@ -14,7 +14,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"motty/internal/termsize"
+	"github.com/javasopp/soppty/internal/termsize"
 )
 
 // setConsoleCtrlHandler is kernel32!SetConsoleCtrlHandler. x/sys does not wrap

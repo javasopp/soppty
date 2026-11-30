@@ -8,8 +8,8 @@ import (
 
 	"github.com/vivaui/viva/gfx"
 
-	"motty/internal/desktop"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/desktop"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // A host that never chose a quality is saved without one, so an older record

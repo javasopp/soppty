@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/sftpclient"
 )
 
 func TestTransferCenterFailedFilterExcludesCanceledAndOtherStates(t *testing.T) {

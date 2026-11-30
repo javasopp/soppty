@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/rdpcore/protocol/pdu"
-	"motty/internal/rdpcore/protocol/tpkt"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/pdu"
+	"github.com/javasopp/soppty/internal/rdpcore/protocol/tpkt"
 )
 
 // TestSendKeyboardMarksARepeatAsAKeyAlreadyDown pins the wire flag that makes

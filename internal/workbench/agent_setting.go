@@ -7,8 +7,8 @@ import (
 	"runtime"
 	"strings"
 
-	"motty/internal/i18n"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // Which ssh-agent connections offer their keys to. The system's agent is the

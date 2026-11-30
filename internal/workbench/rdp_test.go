@@ -10,10 +10,10 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/desktop"
+	rdpdesktop "github.com/javasopp/soppty/internal/desktop/rdp"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/desktop"
-	rdpdesktop "motty/internal/desktop/rdp"
-	"motty/internal/sshconn"
 )
 
 // pictureOnly is a desktop session with a picture and nothing else: what a

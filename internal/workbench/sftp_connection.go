@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sync"
 
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // filesTransport is where a file panel's worker opens its backend. It starts as

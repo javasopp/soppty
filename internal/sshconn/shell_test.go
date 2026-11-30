@@ -13,7 +13,7 @@ import (
 
 	"golang.org/x/crypto/ssh"
 
-	"motty/internal/termsize"
+	"github.com/javasopp/soppty/internal/termsize"
 )
 
 // connect dials a test server and waits for the connection to be usable.

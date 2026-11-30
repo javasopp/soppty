@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
-	"motty/internal/sshconn"
 )
 
 func TestWinSCPImportMenuConfirmsBeforeSavingAndSkipsDuplicates(t *testing.T) {

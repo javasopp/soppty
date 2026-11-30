@@ -2,7 +2,7 @@ package monitoring
 
 import (
 	"fmt"
-	"motty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/remotestats"
 	"slices"
 	"time"
 )

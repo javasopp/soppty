@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 // lender is a fake connection that can lend itself, as the real one does.

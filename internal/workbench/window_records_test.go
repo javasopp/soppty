@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"motty/internal/buildinfo"
+	"github.com/javasopp/soppty/internal/buildinfo"
 )
 
 // windowsOnOneStorePaths is the store two windows of one process share, with a

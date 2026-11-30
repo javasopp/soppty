@@ -12,15 +12,15 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/monitoring"
+	"github.com/javasopp/soppty/internal/sshbrowser"
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
 	"github.com/vivaui/viva/text"
-	"motty/internal/configstore"
-	"motty/internal/i18n"
-	"motty/internal/monitoring"
-	"motty/internal/sshbrowser"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
 )
 
 // stateFileVersion is the only state-file format this build reads; a file of

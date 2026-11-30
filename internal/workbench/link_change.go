@@ -4,8 +4,8 @@ import (
 	"context"
 	"time"
 
-	"motty/internal/linkwatch"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/linkwatch"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // linkVerifyTimeout bounds how long a connection may take to answer after the

@@ -5,22 +5,22 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/javasopp/soppty/internal/configstore"
 	"github.com/vivaui/viva/gfx"
 	"io/fs"
-	"motty/internal/configstore"
 	"os"
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/backup"
+	"github.com/javasopp/soppty/internal/cloudsync"
+	"github.com/javasopp/soppty/internal/gist"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/vault"
+	"github.com/javasopp/soppty/internal/webdav"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/backup"
-	"motty/internal/cloudsync"
-	"motty/internal/gist"
-	"motty/internal/i18n"
-	"motty/internal/vault"
-	"motty/internal/webdav"
 )
 
 // Backup and sync. A backup is the shared configuration, trusted host keys and
@@ -54,7 +54,7 @@ var (
 const (
 	webdavPasswordSecret = "webdav:password"
 	backupPasswordSecret = "backup:password"
-	defaultSyncPath      = "motty/backup.mottybak"
+	defaultSyncPath      = "github.com/javasopp/soppty/backup.sopptybak"
 	syncTimeout          = 90 * time.Second
 	beforeRestoreSuffix  = ".before-restore"
 )
@@ -536,9 +536,9 @@ func (state *State) runExportBackup(form *formDialog) string {
 	}
 	path, err := state.options.SaveFile(app.SaveFileOptions{
 		Title:            m.BackupSaveTitle,
-		SuggestedName:    "motty-" + state.options.WallNow().Format("20060102") + ".mottybak",
-		DefaultExtension: "mottybak",
-		Filters:          []app.FileFilter{{Name: "Motty backup", Pattern: "*.mottybak"}},
+		SuggestedName:    "soppty-" + state.options.WallNow().Format("20060102") + ".sopptybak",
+		DefaultExtension: "sopptybak",
+		Filters:          []app.FileFilter{{Name: "Soppty backup", Pattern: "*.sopptybak"}},
 	})
 	if errors.Is(err, app.ErrCanceled) || err == nil && path == "" {
 		return ""
@@ -561,7 +561,7 @@ func (state *State) openRestoreBackup() {
 	}
 	paths, err := state.options.OpenFiles(app.OpenFileOptions{
 		Title:   m.BackupPickerTitle,
-		Filters: []app.FileFilter{{Name: "Motty backup", Pattern: "*.mottybak"}},
+		Filters: []app.FileFilter{{Name: "Soppty backup", Pattern: "*.sopptybak"}},
 	})
 	if errors.Is(err, app.ErrCanceled) || err == nil && len(paths) == 0 {
 		return

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"io"
 
-	"motty/internal/zmodem"
+	"github.com/javasopp/soppty/internal/zmodem"
 )
 
 type receiverState uint8

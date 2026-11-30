@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/workbench/icons"
 )
 
 // Groups are named by the snippets in them, so managing one is managing every

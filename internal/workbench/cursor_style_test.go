@@ -3,7 +3,7 @@ package workbench
 import (
 	"testing"
 
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 // TestCursorStyleSettingPersists checks that choosing a shape records it and

@@ -11,11 +11,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/cmdhistory"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/cmdhistory"
 )
 
 func TestControlFAcceptsInALocalShellWithoutExecuting(t *testing.T) {

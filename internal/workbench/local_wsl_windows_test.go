@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/localshell"
-	"motty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/remotestats"
 )
 
 func TestADistributionsFolderIsPassedOnWithoutBeingOpenedFromWindows(t *testing.T) {

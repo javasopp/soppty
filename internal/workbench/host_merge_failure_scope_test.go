@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/vault"
+	"github.com/javasopp/soppty/internal/vault"
 )
 
 func TestMixedHostMergesKeepNonVNCReferencesWhenOneVaultRecordIsCorrupt(t *testing.T) {

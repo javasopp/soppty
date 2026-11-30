@@ -12,21 +12,21 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/aiproviderimport"
+	"github.com/javasopp/soppty/internal/buildinfo"
+	"github.com/javasopp/soppty/internal/diag"
+	"github.com/javasopp/soppty/internal/linkwatch"
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/update"
+	"github.com/javasopp/soppty/internal/vault"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/store"
-	"motty/internal/aiproviderimport"
-	"motty/internal/buildinfo"
-	"motty/internal/diag"
-	"motty/internal/linkwatch"
-	"motty/internal/localshell"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
-	"motty/internal/update"
-	"motty/internal/vault"
-	layoutcore "motty/internal/workspace"
 )
 
 // Connection is what the workbench needs from one SSH connection. It is
@@ -185,7 +185,7 @@ type Options struct {
 	// profile. Nil disables discovery, including for explicit test profiles.
 	DevelopmentSource *DevelopmentSource
 	// KnownHostsPath is where trusted host keys are remembered. Empty means
-	// motty/known_hosts under the user's config directory.
+	// soppty/known_hosts under the user's config directory.
 	KnownHostsPath string
 	// SSHConfigPath is the OpenSSH config the sync with it reads and writes. Empty
 	// means .ssh/config under the user's home directory.

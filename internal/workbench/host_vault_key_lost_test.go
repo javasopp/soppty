@@ -8,7 +8,7 @@ import (
 
 	"github.com/vivaui/viva/text"
 
-	"motty/internal/vault"
+	"github.com/javasopp/soppty/internal/vault"
 )
 
 func TestHostDialogKeyLostOffersForgetAllAndRecovers(t *testing.T) {

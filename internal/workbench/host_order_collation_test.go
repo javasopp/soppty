@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"motty/internal/i18n"
+	"github.com/javasopp/soppty/internal/i18n"
 )
 
 func chineseNameOrderState(t *testing.T) *State {

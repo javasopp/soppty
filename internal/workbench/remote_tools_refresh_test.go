@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/i18n"
 )
 
 func TestRemoteAutoRefreshIsOptInAndSkipsBusyOrConfirming(t *testing.T) {
@@ -435,7 +435,7 @@ func TestRemoteToolbarAndTableHeadersAcrossScales(t *testing.T) {
 			if server.ran("LC_ALL=C ps") != before+1 {
 				t.Fatal("timer animation frames did not trigger exactly one refresh")
 			}
-			if dir := os.Getenv("MOTTY_REMOTE_SCREENSHOT_DIR"); dir != "" {
+			if dir := os.Getenv("SOPPTY_REMOTE_SCREENSHOT_DIR"); dir != "" {
 				if err := os.MkdirAll(dir, 0700); err != nil {
 					t.Fatal(err)
 				}

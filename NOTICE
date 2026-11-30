@@ -1,5 +1,24 @@
-Motty
-Copyright 2026 Motty contributors
+soppty
+Copyright 2026 Sopp Li
+
+soppty is a modified fork of Motty (https://github.com/t8y2/motty),
+Copyright 2026 Motty contributors, distributed under the Apache License 2.0.
+It is an independent project: not affiliated with, sponsored by or endorsed by
+the Motty project, and it does not use the Motty name or logo.
+
+Changes made in this fork:
+
+  * The application is named soppty, with its own icon, bundle identifier,
+    data directory (soppty, soppty-dev) and update feed.
+  * Keyboard shortcuts: one action can answer to several keys. Copy can be
+    both Ctrl+C and Alt+C, configured in Settings, saved, and restored
+    (internal/workbench/shortcuts.go, internal/workbench/shortcut_paint.go,
+    internal/workbench/persist.go).
+  * The upstream site, release history and packaging workflows are not part of
+    this repository.
+
+The notices that follow are those of the upstream project and of the
+third-party material this fork continues to include.
 
 This product includes software developed by the gopher-rdp contributors
 (internal/rdpcore), used under the MIT License. Its license and a list of

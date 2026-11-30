@@ -8,10 +8,10 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 func TestHostGroupToolbarNativeSelectionAndExpansion(t *testing.T) {
@@ -58,7 +58,7 @@ func TestHostGroupToolbarNativeSelectionAndExpansion(t *testing.T) {
 					shot := func(name string) {
 						t.Helper()
 						must(view.Rest())
-						if dir := os.Getenv("MOTTY_GROUP_TOOLBAR_SCREENSHOTS"); dir != "" && light && mode == hostViewList {
+						if dir := os.Getenv("SOPPTY_GROUP_TOOLBAR_SCREENSHOTS"); dir != "" && light && mode == hostViewList {
 							must(os.MkdirAll(dir, 0700))
 							must(view.Screenshot(filepath.Join(dir, fmt.Sprintf("433-%s-%dx%d.png", name, int(size.Width), int(size.Height)))))
 						}

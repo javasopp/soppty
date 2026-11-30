@@ -4,11 +4,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/highlight"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/highlight"
-	"motty/internal/sshconn"
-	"motty/internal/term"
 )
 
 // buildWith prepares row 0 of a screen holding input under a palette with rules.

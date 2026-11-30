@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sessionlog"
 	"github.com/vivaui/viva/text"
-	"motty/internal/sessionlog"
 )
 
 func sessionLogActionState(t *testing.T) (*State, sessionlog.Record) {

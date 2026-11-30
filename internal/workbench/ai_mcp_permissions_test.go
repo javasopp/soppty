@@ -5,8 +5,8 @@ import (
 	"testing"
 	"unicode"
 
+	"github.com/javasopp/soppty/internal/ai/gate"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/ai/gate"
 )
 
 func TestMCPAllowAllIsInactiveUntilConfirmedAndCanBeRevoked(t *testing.T) {

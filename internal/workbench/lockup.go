@@ -5,8 +5,8 @@ import (
 	"image/png"
 	"sync"
 
+	"github.com/javasopp/soppty/assets"
 	"github.com/vivaui/viva/gfx"
-	"motty/assets"
 )
 
 const (

@@ -8,9 +8,9 @@ import (
 	"strconv"
 	"strings"
 
-	"motty/internal/i18n"
-	"motty/internal/keyidentity"
-	"motty/internal/sshconfig"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/keyidentity"
+	"github.com/javasopp/soppty/internal/sshconfig"
 )
 
 // The sync is made in two passes so that a failure leaves nothing half done. The
@@ -261,7 +261,7 @@ func fieldsOf(host Host) sshSyncFields {
 }
 
 // removeOrphans takes out of the file the hosts that are gone from here: their
-// block if Motty wrote it, and otherwise a note not to bring them back.
+// block if Soppty wrote it, and otherwise a note not to bring them back.
 func (r *sshReconciler) removeOrphans() {
 	present := map[string]bool{}
 	for _, host := range r.state.hosts {
@@ -342,7 +342,7 @@ func (r *sshReconciler) linkHosts() {
 			link = r.link(host.CatalogID)
 			link.Alias, link.Detached = alias, false
 			link.Base = fieldsOf(host)
-			link.Base.Jump = r.mottyJumpKey(host)
+			link.Base.Jump = r.sopptyJumpKey(host)
 			r.owners[lower(alias)] = link
 			delete(r.ignored, lower(alias))
 			continue
@@ -626,7 +626,7 @@ func (r *sshReconciler) pickImports() {
 func (r *sshReconciler) notes() {
 	for _, warning := range r.cfg.Result().Warnings {
 		if warning.Code == sshconfig.WarningUnsupportedDirective {
-			continue // directives Motty has no use for stay in the file untouched
+			continue // directives Soppty has no use for stay in the file untouched
 		}
 		detail := warning.Detail
 		if warning.Directive != "" {
@@ -644,8 +644,8 @@ func (r *sshReconciler) pruneIgnored() {
 	}
 }
 
-// mottyChain is the hosts a connection to host goes through, first hop first.
-func (r *sshReconciler) mottyChain(host Host) []Host {
+// sopptyChain is the hosts a connection to host goes through, first hop first.
+func (r *sshReconciler) sopptyChain(host Host) []Host {
 	var chain []Host
 	current := host.ID
 	for range 32 {
@@ -673,8 +673,8 @@ func (state *State) routeJump(target uint32) (uint32, bool) {
 	return 0, false
 }
 
-func (r *sshReconciler) mottyJumpKey(host Host) string {
-	chain := r.mottyChain(host)
+func (r *sshReconciler) sopptyJumpKey(host Host) string {
+	chain := r.sopptyChain(host)
 	keys := make([]string, len(chain))
 	for index, hop := range chain {
 		keys[index] = hop.CatalogID
@@ -715,10 +715,10 @@ func (r *sshReconciler) fileJumpKey(fileHost sshconfig.Host) string {
 	return strings.Join(keys, ",")
 }
 
-// mottyJumpText writes the host's chain as a ProxyJump value: a hop with an
+// sopptyJumpText writes the host's chain as a ProxyJump value: a hop with an
 // alias in the file by that alias, any other as the place it is.
-func (r *sshReconciler) mottyJumpText(host Host) string {
-	chain := r.mottyChain(host)
+func (r *sshReconciler) sopptyJumpText(host Host) string {
+	chain := r.sopptyChain(host)
 	hops := make([]sshconfig.JumpHost, len(chain))
 	for index, hop := range chain {
 		if link := r.byID[hop.CatalogID]; r.live(link) {
@@ -743,12 +743,12 @@ func (r *sshReconciler) mergeJumps() {
 		if !ok {
 			continue
 		}
-		here, there := r.mottyJumpKey(host), r.fileJumpKey(fileHost)
+		here, there := r.sopptyJumpKey(host), r.fileJumpKey(fileHost)
 		switch decide(here, there, link.Base.Jump) {
 		case sshSame:
 			link.Base.Jump = here
 		case sshToThere:
-			text := r.mottyJumpText(host)
+			text := r.sopptyJumpText(host)
 			if err := r.cfg.Apply(sshconfig.Edit{Alias: link.Alias, ProxyJump: &text}); err != nil {
 				if errors.Is(err, sshconfig.ErrShared) {
 					r.warn(r.m.WarnSharedFmt, link.Alias)
@@ -912,7 +912,7 @@ func (r *sshReconciler) applyJump(pull sshJumpPull) {
 		r.warn(r.m.WarnJumpFmt, link.Alias)
 		return
 	}
-	link.Base.Jump = r.mottyJumpKey(target)
+	link.Base.Jump = r.sopptyJumpKey(target)
 	r.out.changedHere++
 	r.routeNew = true
 }

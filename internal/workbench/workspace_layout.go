@@ -3,7 +3,7 @@ package workbench
 import (
 	"slices"
 
-	layoutcore "motty/internal/workspace"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 const defaultPaneRatio = float32(0.5)

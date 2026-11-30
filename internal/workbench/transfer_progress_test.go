@@ -3,8 +3,8 @@ package workbench
 import (
 	"testing"
 
-	"motty/internal/sftpclient"
-	"motty/internal/zmodem"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/zmodem"
 )
 
 // progressReport is what the desktop was told, and how often it was told it.

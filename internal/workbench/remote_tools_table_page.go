@@ -1,10 +1,10 @@
 package workbench
 
 import (
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/workbench/icons"
 )
 
 // remoteTableSortIconSize and remoteTableSortIconGap are components.Table's

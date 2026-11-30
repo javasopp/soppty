@@ -13,10 +13,10 @@ import (
 	"sync"
 	"time"
 
-	"motty/internal/ai/gate"
-	"motty/internal/ai/store"
-	"motty/internal/ai/tools"
-	"motty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/sftpclient"
 )
 
 const maxAgentTransfers = 32

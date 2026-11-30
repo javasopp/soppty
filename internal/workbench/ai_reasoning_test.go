@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/reasoning"
+	"github.com/javasopp/soppty/internal/ai/store"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/reasoning"
-	"motty/internal/ai/store"
 )
 
 type captureProvider struct {

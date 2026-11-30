@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
 )
 
 // The file panel is a column a few hundred pixels wide (a side panel or a

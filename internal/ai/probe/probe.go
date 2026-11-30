@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"motty/internal/ai/llm"
-	"motty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/store"
 )
 
 // Category classifies the capability and intended workload of a model.

@@ -11,9 +11,9 @@ import (
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/crypto/ssh/agent"
 
-	"motty/internal/shellkind"
-	"motty/internal/termsize"
-	"motty/internal/x11fwd"
+	"github.com/javasopp/soppty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/termsize"
+	"github.com/javasopp/soppty/internal/x11fwd"
 )
 
 // Limits that keep a runaway program or a huge paste from claiming memory.

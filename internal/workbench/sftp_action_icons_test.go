@@ -3,8 +3,8 @@ package workbench
 import (
 	"testing"
 
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/workbench/icons"
 )
 
 func TestSFTPActionIconsRegistered(t *testing.T) {

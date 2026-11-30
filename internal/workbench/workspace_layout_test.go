@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/buildinfo"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/buildinfo"
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 func TestWorkspaceOpenCloseSynchronizesLayout(t *testing.T) {

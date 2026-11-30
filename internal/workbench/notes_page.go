@@ -3,11 +3,11 @@ package workbench
 import (
 	"strings"
 
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
 	"github.com/vivaui/viva/ui/buttongroup"
-	"motty/internal/workbench/icons"
 )
 
 // noteSurfaceKind says which page a notes view declares itself in: the notes

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/sshconn"
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 // A real distribution, where this Windows has one: the shell starts through

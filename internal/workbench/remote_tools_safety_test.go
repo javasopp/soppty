@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/remotetools"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/remotetools"
 )
 
 func TestRemoteProcessRefreshFailurePreservesStaleRowsAndRecovers(t *testing.T) {

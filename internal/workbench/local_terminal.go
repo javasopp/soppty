@@ -11,10 +11,10 @@ import (
 	"strings"
 	"sync"
 
-	"motty/internal/localshell"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
-	"motty/internal/systemproxy"
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/systemproxy"
 )
 
 // errLocalOnly is what the remote-only capabilities say to a local terminal.

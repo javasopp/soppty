@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sftpclient"
 )
 
 func TestSFTPWindowQueueOrderAndOwnership(t *testing.T) {

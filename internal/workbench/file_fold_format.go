@@ -7,11 +7,11 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"github.com/javasopp/soppty/internal/configformat"
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/configformat"
-	"motty/internal/i18n"
 )
 
 var (

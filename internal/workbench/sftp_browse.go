@@ -9,8 +9,8 @@ import (
 	"runtime"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/components"
-	"motty/internal/sftpclient"
 )
 
 // Only explicit navigation starts a request. Publishing or refreshing a listing

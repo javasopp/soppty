@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/desktop"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/desktop"
 )
 
 // pointingDesktop is a session whose remote names pointer shapes.

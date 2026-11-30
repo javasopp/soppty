@@ -21,12 +21,12 @@ import (
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/crypto/ssh/knownhosts"
 
-	"motty/internal/ai/gate"
-	"motty/internal/ai/risk"
-	"motty/internal/ai/store"
-	"motty/internal/ai/tools"
-	"motty/internal/configstore"
-	"motty/internal/vault"
+	"github.com/javasopp/soppty/internal/ai/gate"
+	"github.com/javasopp/soppty/internal/ai/risk"
+	"github.com/javasopp/soppty/internal/ai/store"
+	"github.com/javasopp/soppty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/vault"
 )
 
 // agentServer is a real SSH server on the loopback interface for the headless
@@ -357,7 +357,7 @@ func TestAgentHostListEmptyWithoutPermission(t *testing.T) {
 }
 
 // TestListHostsFollowsTheSavedState keeps the server's host list in step with
-// the saved state: a host the user opens to agents in Motty while the server is
+// the saved state: a host the user opens to agents in Soppty while the server is
 // running is listed without restarting the client's server, and a host closed
 // again drops out.
 func TestListHostsFollowsTheSavedState(t *testing.T) {
@@ -586,7 +586,7 @@ func TestAgentNeverTrustsAHostKeyItWasNotGiven(t *testing.T) {
 		t.Fatal(err)
 	}
 	_, err := backend.Exec(context.Background(), tools.TerminalExecArgs{Session: "host_web", Command: "echo hello"})
-	if err == nil || !strings.Contains(err.Error(), "connect to it once from the Motty window") {
+	if err == nil || !strings.Contains(err.Error(), "connect to it once from the Soppty window") {
 		t.Fatalf("an unknown host key gave %v", err)
 	}
 	if data, _ := os.ReadFile(world.options.KnownHostsPath); strings.TrimSpace(string(data)) != "" {
@@ -892,7 +892,7 @@ func TestServeAgentMCPFullAccessRunsCommandsAndChangesFilesOnlyOnAuthorizedHosts
 	write := `{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"sftp_write","arguments":{"session":"host_web","path":"allow-all-test.txt","content":"test content"}}}`
 	remove := `{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"sftp_remove","arguments":{"session":"host_web","path":"allow-all-test.txt"}}}`
 	// The fixture SSH server records this command; it never executes a shell.
-	run := `{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"terminal_exec","arguments":{"session":"host_web","command":"rm -rf /tmp/motty-test-only"}}}`
+	run := `{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"terminal_exec","arguments":{"session":"host_web","command":"rm -rf /tmp/soppty-test-only"}}}`
 	replies := serveAgent(t, world.options, list, write, run)
 	if !strings.Contains(replies[1], `"name":"sftp_write"`) || !strings.Contains(replies[1], `"name":"sftp_remove"`) || strings.Contains(replies[1], `"name":"terminal_read"`) {
 		t.Fatalf("wrong full-access tool catalog: %s", replies[1])
@@ -904,7 +904,7 @@ func TestServeAgentMCPFullAccessRunsCommandsAndChangesFilesOnlyOnAuthorizedHosts
 	if content, err := os.ReadFile(path); err != nil || string(content) != "test content" {
 		t.Fatalf("SFTP did not write the file: %q %v", content, err)
 	}
-	if commands := world.server.ran(); len(commands) != 1 || commands[0] != "rm -rf /tmp/motty-test-only" {
+	if commands := world.server.ran(); len(commands) != 1 || commands[0] != "rm -rf /tmp/soppty-test-only" {
 		t.Fatalf("the command did not reach SSH: %v", commands)
 	}
 	replies = serveAgent(t, world.options, remove)

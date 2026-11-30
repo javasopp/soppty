@@ -3,7 +3,7 @@ package cmdhistory
 import (
 	"strings"
 
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 // Screen is what the recorder reads of a terminal: the cursor and the text of

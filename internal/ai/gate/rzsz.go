@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"motty/internal/ai/risk"
-	"motty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/ai/risk"
+	"github.com/javasopp/soppty/internal/ai/tools"
 )
 
 // Phases of an rz/sz transfer that has not finished.

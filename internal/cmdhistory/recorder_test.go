@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/term"
+	"github.com/javasopp/soppty/internal/term"
 )
 
 // shell plays a terminal and the program behind it: output goes through the
@@ -319,7 +319,7 @@ func TestARightHandPromptAndGreySuggestionsAreNotPartOfTheCommand(t *testing.T) 
 
 func TestAPromptOfSeveralLinesIsRead(t *testing.T) {
 	s := newShell(t, 60)
-	s.out("\r\n~/projects/motty on main")
+	s.out("\r\n~/projects/soppty on main")
 	s.prompt("\r\n❯ ")
 	s.typeEchoed("go test ./...")
 	s.wantRecorded("go test ./...")

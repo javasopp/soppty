@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/autofill"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/autofill"
 )
 
 // savedPasswordWorld is a live session with the terminal in front again, the

@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/i18n"
-	"motty/internal/sftpclient"
 )
 
 func TestFilePreviewLimitNormalizesToAUsableSize(t *testing.T) {

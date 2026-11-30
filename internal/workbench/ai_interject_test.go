@@ -4,9 +4,9 @@ import (
 	"sync"
 	"testing"
 
-	"motty/internal/ai/agent"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/tools"
+	"github.com/javasopp/soppty/internal/ai/agent"
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/tools"
 )
 
 // requestCount reads how many model requests the scripted model has received.

@@ -8,11 +8,11 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/sshconn"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/remotestats"
-	"motty/internal/sshconn"
-	layoutcore "motty/internal/workspace"
 )
 
 var monitorHits = tree.Feature("connection-monitor")

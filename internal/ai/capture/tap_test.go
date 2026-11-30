@@ -9,7 +9,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	"motty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/shellkind"
 )
 
 const testNonce = "abc123"

@@ -14,10 +14,10 @@ import (
 	"time"
 	"unicode/utf8"
 
+	"github.com/javasopp/soppty/internal/configstore"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/configstore"
 )
 
 // A linked note keeps its text in a Markdown file instead of the library. The
@@ -120,7 +120,7 @@ func writeLinkedFile(path, body string, bom bool) error {
 	if info, err := os.Stat(target); err == nil {
 		mode = info.Mode().Perm()
 	}
-	temp, err := os.CreateTemp(filepath.Dir(target), "."+filepath.Base(target)+".motty-*")
+	temp, err := os.CreateTemp(filepath.Dir(target), "."+filepath.Base(target)+".soppty-*")
 	if err != nil {
 		return err
 	}
@@ -213,7 +213,7 @@ func (s *State) linkNotes() {
 }
 
 // linkNotePaths links Markdown files, from either the picker or a path the
-// operating system opened Motty with. The caller must already have flushed the
+// operating system opened Soppty with. The caller must already have flushed the
 // current note draft. The file remains the single source of truth.
 func (s *State) linkNotePaths(paths []string) bool {
 	type fresh struct {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 func TestParseAgentOutput(t *testing.T) {
@@ -30,24 +30,24 @@ func TestSecurityKeyAgentLoadsTheKeyAndReleases(t *testing.T) {
 	addCopy := filepath.Join(dir, "add-copy")
 	socketPath := filepath.Join(dir, "agent.sock")
 	agentScript := "#!/bin/sh\n" +
-		"echo \"SSH_AUTH_SOCK=$MOTTY_TEST_SOCKET; export SSH_AUTH_SOCK;\"\n" +
+		"echo \"SSH_AUTH_SOCK=$SOPPTY_TEST_SOCKET; export SSH_AUTH_SOCK;\"\n" +
 		"echo \"SSH_AGENT_PID=$$; export SSH_AGENT_PID;\"\n"
 	addScript := "#!/bin/sh\n" +
 		"test -n \"$SSH_ASKPASS\" || exit 1\n" +
-		"test -n \"$MOTTY_FIDO_ASKPASS_SOCKET\" || exit 1\n" +
+		"test -n \"$SOPPTY_FIDO_ASKPASS_SOCKET\" || exit 1\n" +
 		"test -n \"$SSH_AUTH_SOCK\" || exit 1\n" +
-		"printf '%s\\n' \"$@\" > \"$MOTTY_TEST_ADD_LOG\"\n" +
-		"cp \"$1\" \"$MOTTY_TEST_ADD_COPY\"\n"
+		"printf '%s\\n' \"$@\" > \"$SOPPTY_TEST_ADD_LOG\"\n" +
+		"cp \"$1\" \"$SOPPTY_TEST_ADD_COPY\"\n"
 	for path, script := range map[string]string{agentPath: agentScript, addPath: addScript} {
 		if err := os.WriteFile(path, []byte(script), 0o700); err != nil {
 			t.Fatal(err)
 		}
 	}
-	t.Setenv("MOTTY_SSH_AGENT", agentPath)
-	t.Setenv("MOTTY_SSH_ADD", addPath)
-	t.Setenv("MOTTY_TEST_SOCKET", socketPath)
-	t.Setenv("MOTTY_TEST_ADD_LOG", addLog)
-	t.Setenv("MOTTY_TEST_ADD_COPY", addCopy)
+	t.Setenv("SOPPTY_SSH_AGENT", agentPath)
+	t.Setenv("SOPPTY_SSH_ADD", addPath)
+	t.Setenv("SOPPTY_TEST_SOCKET", socketPath)
+	t.Setenv("SOPPTY_TEST_ADD_LOG", addLog)
+	t.Setenv("SOPPTY_TEST_ADD_COPY", addCopy)
 	keyPath := filepath.Join(dir, "id_sk")
 	if err := os.WriteFile(keyPath, []byte("key material"), 0o600); err != nil {
 		t.Fatal(err)

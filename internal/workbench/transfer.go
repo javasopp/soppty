@@ -10,8 +10,8 @@ import (
 	"strconv"
 	"time"
 
-	"motty/internal/trzsz"
-	"motty/internal/zmodem"
+	"github.com/javasopp/soppty/internal/trzsz"
+	"github.com/javasopp/soppty/internal/zmodem"
 
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"

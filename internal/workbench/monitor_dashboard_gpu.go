@@ -5,10 +5,10 @@ import (
 	"slices"
 	"strconv"
 
+	"github.com/javasopp/soppty/internal/monitoring"
+	"github.com/javasopp/soppty/internal/remotestats"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/monitoring"
-	"motty/internal/remotestats"
 )
 
 var dashboardMetricNames = [5]string{"cpu", "memory", "network", "disks", "gpu"}

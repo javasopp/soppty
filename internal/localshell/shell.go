@@ -8,10 +8,10 @@ package localshell
 import (
 	"errors"
 	"fmt"
+	"github.com/javasopp/soppty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/termsize"
 	"github.com/vivaui/viva/leaks"
 	"io"
-	"motty/internal/shellkind"
-	"motty/internal/termsize"
 	"strings"
 	"sync"
 	"time"

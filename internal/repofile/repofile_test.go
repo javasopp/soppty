@@ -15,7 +15,7 @@ import (
 	"sync"
 	"testing"
 
-	"motty/internal/cloudsync"
+	"github.com/javasopp/soppty/internal/cloudsync"
 )
 
 // fakeGit is the routes of a git service's file API in memory: the project, the
@@ -56,10 +56,10 @@ func newFakeGit(t *testing.T, provider Provider) (*httptest.Server, *fakeGit) {
 		defer fake.mu.Unlock()
 		path := r.URL.EscapedPath()
 		want := "token " + fake.token
-		prefix, contents, project := "/api/v1", "/repos/alice/backups/contents/motty/backup.mottybak", "/repos/alice/backups"
+		prefix, contents, project := "/api/v1", "/repos/alice/backups/contents/soppty/backup.sopptybak", "/repos/alice/backups"
 		if provider == GitLab {
 			want, prefix, contents, project = "Bearer "+fake.token, "/api/v4",
-				"/projects/alice%2Fbackups/repository/files/motty%2Fbackup.mottybak", "/projects/alice%2Fbackups"
+				"/projects/alice%2Fbackups/repository/files/soppty%2Fbackup.sopptybak", "/projects/alice%2Fbackups"
 		}
 		if r.Header.Get("Authorization") != want {
 			w.WriteHeader(401)
@@ -95,7 +95,7 @@ func newFakeGit(t *testing.T, provider Provider) (*httptest.Server, *fakeGit) {
 				return
 			}
 			write(200, map[string]any{"default_branch": "main", "path": "backups"})
-		case r.Method == http.MethodGet && strings.HasPrefix(path, prefix+contents) || strings.HasPrefix(path, prefix+project+"/raw/motty/backup.mottybak"):
+		case r.Method == http.MethodGet && strings.HasPrefix(path, prefix+contents) || strings.HasPrefix(path, prefix+project+"/raw/soppty/backup.sopptybak"):
 			if !fake.exists() {
 				write(404, map[string]string{"message": "404 File Not Found"})
 				return
@@ -340,10 +340,10 @@ func TestGiteaLeavesTheContentOutOfBigFiles(t *testing.T) {
 // The routes are as the services want them: Gitea keeps the slashes of a path
 // and escapes each segment, GitLab takes the path as one segment.
 func TestPathEncoding(t *testing.T) {
-	if got := encodePath(Gitea, "motty/backup file.mottybak"); got != "motty/backup%20file.mottybak" {
+	if got := encodePath(Gitea, "github.com/javasopp/soppty/backup file.sopptybak"); got != "github.com/javasopp/soppty/backup%20file.sopptybak" {
 		t.Errorf("Gitea: %q", got)
 	}
-	if got := encodePath(GitLab, "motty/backup.mottybak"); got != "motty%2Fbackup.mottybak" {
+	if got := encodePath(GitLab, "github.com/javasopp/soppty/backup.sopptybak"); got != "soppty%2Fbackup.sopptybak" {
 		t.Errorf("GitLab: %q", got)
 	}
 	server, _ := newFakeGit(t, GitLab)

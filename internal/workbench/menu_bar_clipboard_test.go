@@ -4,9 +4,9 @@ import (
 	"errors"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/term"
 	"github.com/vivaui/viva/components"
-	"motty/internal/i18n"
-	"motty/internal/term"
 )
 
 // AppKit invokes OnSelect for the Copy menu's key equivalent, bypassing the

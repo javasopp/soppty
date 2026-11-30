@@ -3,10 +3,10 @@ package workbench
 import (
 	"time"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/sshconn"
-	"motty/internal/workbench/icons"
 )
 
 // monitorClockSteps is how many of the hand's positions a sweep shows. Each step

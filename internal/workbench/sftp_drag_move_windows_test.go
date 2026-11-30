@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sftpclient"
 	"golang.org/x/sys/windows"
-	"motty/internal/sftpclient"
 )
 
 func TestSFTPDragMoveResolvesWindowsShortPathAlias(t *testing.T) {

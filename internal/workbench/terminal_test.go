@@ -7,13 +7,13 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/term"
+	"github.com/javasopp/soppty/internal/termsize"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/keymap"
-	"motty/internal/sshconn"
-	"motty/internal/term"
-	"motty/internal/termsize"
-	layoutcore "motty/internal/workspace"
 )
 
 // liveSession opens the selected host and takes its connection to the point

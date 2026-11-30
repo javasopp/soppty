@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/linkwatch"
-	"motty/internal/sftpclient"
-	"motty/internal/sshconn"
-	"motty/internal/termsize"
+	"github.com/javasopp/soppty/internal/linkwatch"
+	"github.com/javasopp/soppty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/termsize"
 
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"

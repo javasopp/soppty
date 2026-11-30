@@ -73,7 +73,7 @@ func TestHostGroupToolbarNativeOverflowAndKeyboard(t *testing.T) {
 	if len(state.hostSelections) != 2 {
 		t.Fatal("fixture did not check two hosts")
 	}
-	if dir := os.Getenv("MOTTY_GROUP_TOOLBAR_SCREENSHOTS"); dir != "" {
+	if dir := os.Getenv("SOPPTY_GROUP_TOOLBAR_SCREENSHOTS"); dir != "" {
 		must(view.Rest())
 		must(os.MkdirAll(dir, 0700))
 		must(view.Screenshot(filepath.Join(dir, "433-compact-overflow-selected.png")))

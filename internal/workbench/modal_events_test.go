@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/autofill"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/autofill"
-	"motty/internal/sshconn"
 )
 
 func modalEventDriver(t *testing.T, state *State) *app.Driver {

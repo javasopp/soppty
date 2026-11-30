@@ -12,8 +12,8 @@ import (
 	"strings"
 	"sync"
 
-	"motty/internal/shellkind"
-	"motty/internal/termsize"
+	"github.com/javasopp/soppty/internal/shellkind"
+	"github.com/javasopp/soppty/internal/termsize"
 )
 
 // Parity is how a frame's parity bit is chosen.

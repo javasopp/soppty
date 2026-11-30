@@ -7,7 +7,7 @@ import (
 	"github.com/vivaui/viva/ui"
 	"slices"
 
-	layoutcore "motty/internal/workspace"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 // Broadcast input: while a tab is broadcasting, what the user types into one of

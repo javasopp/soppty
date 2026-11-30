@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/desktop"
+	"github.com/javasopp/soppty/internal/desktop/pins"
+	"github.com/javasopp/soppty/internal/vault"
 	"github.com/vivaui/viva/components"
-	"motty/internal/desktop"
-	"motty/internal/desktop/pins"
-	"motty/internal/vault"
 )
 
 func TestVNCMergedHostKeepsEndpointTrustAndSavedAccountAcrossRestart(t *testing.T) {

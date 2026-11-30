@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"motty/internal/remotestats"
+	"github.com/javasopp/soppty/internal/remotestats"
 )
 
 // BenchmarkRetainedHistoryRead measures the snapshot a dashboard row asks for

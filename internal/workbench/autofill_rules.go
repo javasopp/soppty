@@ -8,9 +8,9 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"motty/internal/autofill"
-	"motty/internal/otp"
-	"motty/internal/vault"
+	"github.com/javasopp/soppty/internal/autofill"
+	"github.com/javasopp/soppty/internal/otp"
+	"github.com/javasopp/soppty/internal/vault"
 
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"

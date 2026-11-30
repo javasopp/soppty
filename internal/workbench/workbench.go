@@ -4,7 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"motty/internal/desktop"
+	"github.com/javasopp/soppty/internal/desktop"
 	"os"
 	"os/user"
 	"slices"
@@ -13,16 +13,16 @@ import (
 	"sync/atomic"
 	"time"
 
-	"motty/internal/buildinfo"
-	"motty/internal/configstore"
-	"motty/internal/highlight"
-	"motty/internal/i18n"
-	"motty/internal/localshell"
-	"motty/internal/sessionlog"
-	"motty/internal/sshbrowser"
-	"motty/internal/sshconn"
-	"motty/internal/systemproxy"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/buildinfo"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/highlight"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/localshell"
+	"github.com/javasopp/soppty/internal/sessionlog"
+	"github.com/javasopp/soppty/internal/sshbrowser"
+	"github.com/javasopp/soppty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/systemproxy"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
@@ -2881,7 +2881,7 @@ func (state *State) Pointer(event gfx.PointerEvent) (outcome gfx.EventResult) {
 	defer state.afterEvent(&outcome)
 	if event.Kind == gfx.PointerDown && event.Target.IsZero() {
 		// A press on bare ground blurs the window; with a desktop holding the keyboard the
-		// keyboard stays the desktop's, as after a click on one of Motty's controls.
+		// keyboard stays the desktop's, as after a click on one of Soppty's controls.
 		defer func() {
 			if outcome.Focus.IsZero() && !outcome.Blur && state.desktopHoldsTheKeyboard() {
 				outcome.Focus = state.activeTerminalFocusHit()

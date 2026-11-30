@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	layoutcore "motty/internal/workspace"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 )
 
 var (

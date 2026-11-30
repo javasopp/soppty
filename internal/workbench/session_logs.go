@@ -9,12 +9,12 @@ import (
 	"time"
 	"unicode"
 
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/sessionlog"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/i18n"
-	"motty/internal/sessionlog"
-	"motty/internal/sshconn"
 )
 
 // Session logs are the user's view of "what did I connect to, and how did it

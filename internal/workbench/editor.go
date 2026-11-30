@@ -3,18 +3,18 @@ package workbench
 import (
 	"errors"
 	"fmt"
-	"motty/internal/desktop"
+	"github.com/javasopp/soppty/internal/desktop"
 	"strconv"
 	"strings"
 
+	"github.com/javasopp/soppty/internal/charset"
+	"github.com/javasopp/soppty/internal/i18n"
+	"github.com/javasopp/soppty/internal/otp"
+	"github.com/javasopp/soppty/internal/serial"
+	"github.com/javasopp/soppty/internal/sshconfig"
+	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
-	"motty/internal/charset"
-	"motty/internal/i18n"
-	"motty/internal/otp"
-	"motty/internal/serial"
-	"motty/internal/sshconfig"
-	"motty/internal/sshconn"
 )
 
 // hostEditor holds the New Host dialog state: one text editor per field.

@@ -1,11 +1,11 @@
 package workbench
 
 import (
+	"github.com/javasopp/soppty/internal/term"
+	"github.com/javasopp/soppty/internal/workbench/icons"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/term"
-	"motty/internal/workbench/icons"
 )
 
 const (

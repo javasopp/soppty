@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/headless"
-	"motty/internal/i18n"
 )
 
 func TestSFTPNewFileHeadlessInteractionAndScreenshots(t *testing.T) {
@@ -34,7 +34,7 @@ func TestSFTPNewFileHeadlessInteractionAndScreenshots(t *testing.T) {
 
 	shot := func(name string) {
 		t.Helper()
-		if dir := os.Getenv("MOTTY_SFTP_SCREENSHOT_DIR"); dir != "" {
+		if dir := os.Getenv("SOPPTY_SFTP_SCREENSHOT_DIR"); dir != "" {
 			if err := os.MkdirAll(dir, 0o755); err != nil {
 				t.Fatal(err)
 			}

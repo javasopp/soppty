@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/javasopp/soppty/internal/ai/llm"
+	"github.com/javasopp/soppty/internal/ai/risk"
 	"github.com/vivaui/viva/gfx"
-	"motty/internal/ai/llm"
-	"motty/internal/ai/risk"
 )
 
 // longConversation fills the panel with n messages of every kind.

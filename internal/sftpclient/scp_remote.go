@@ -14,7 +14,7 @@ import (
 	"github.com/pkg/sftp"
 	"golang.org/x/crypto/ssh"
 
-	"motty/internal/scpclient"
+	"github.com/javasopp/soppty/internal/scpclient"
 )
 
 // ErrSCPNoEdit reports that saving an edited file needs SFTP: the SCP backend

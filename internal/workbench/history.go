@@ -7,11 +7,11 @@ import (
 	"strings"
 	"time"
 
+	"github.com/javasopp/soppty/internal/cmdhistory"
+	"github.com/javasopp/soppty/internal/fuzzy"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
-	"motty/internal/cmdhistory"
-	"motty/internal/fuzzy"
 )
 
 // Command history: the lines typed in terminals, kept to search and reuse.

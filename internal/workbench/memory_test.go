@@ -7,7 +7,7 @@ import (
 	"time"
 	"weak"
 
-	"motty/internal/sftpclient"
+	"github.com/javasopp/soppty/internal/sftpclient"
 )
 
 // collected reports whether ref became unreachable. Collection needs more than

@@ -5,8 +5,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"motty/internal/ai/agent"
-	layoutcore "motty/internal/workspace"
+	"github.com/javasopp/soppty/internal/ai/agent"
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"

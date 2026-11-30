@@ -4,8 +4,8 @@ import (
 	"math"
 	"testing"
 
+	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/gfx"
-	layoutcore "motty/internal/workspace"
 )
 
 // An action that cannot run right now keeps that state when the narrow panel

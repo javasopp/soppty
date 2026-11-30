@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"motty/internal/localshell"
+	"github.com/javasopp/soppty/internal/localshell"
 )
 
 // A space keeps this reference outside the catalog ID namespace. Bare, it

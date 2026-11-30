@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/scpclient"
+	"github.com/javasopp/soppty/internal/scpclient"
 )
 
 // commandChannel is one command's far end: no output, a recorded stderr and the

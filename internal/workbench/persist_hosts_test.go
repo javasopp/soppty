@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"motty/internal/configstore"
-	"motty/internal/sshconn"
+	"github.com/javasopp/soppty/internal/configstore"
+	"github.com/javasopp/soppty/internal/sshconn"
 )
 
 // stateWithHosts is a first-run state holding count saved hosts, with the
