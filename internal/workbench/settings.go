@@ -8,7 +8,6 @@ import (
 	"time"
 
 	"github.com/javasopp/soppty/internal/i18n"
-	"github.com/javasopp/soppty/internal/update"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/text"
 	"github.com/vivaui/viva/ui"
@@ -806,16 +805,7 @@ var (
 	settingsCloseChoices           = [...]closeAction{closeToTray, closeQuits}
 	settingsKeepWindowsChoices     = [...]keepWindowsPolicy{keepWindowsAlways, keepWindowsNever, keepWindowsAsk}
 	settingsRelaunchChoices        = [...]relaunchAction{relaunchRaise, relaunchNewWindow}
-	settingsUpdateSourceChoices    = [...]update.Source{update.SourceOfficial, update.SourceCNB}
 )
-
-// settingsUpdateSourceLabel names an update source for its choice row.
-func (state *State) settingsUpdateSourceLabel(source update.Source) string {
-	if source == update.SourceCNB {
-		return state.messages.Tools.GeneralUpdateSourceCNB
-	}
-	return state.messages.Tools.GeneralUpdateSourceOfficial
-}
 
 func (state *State) settingsLanguageLabel(language i18n.Language) string {
 	switch language {

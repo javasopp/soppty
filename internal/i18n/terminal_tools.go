@@ -575,173 +575,170 @@ type ToolsMessages struct {
 	FilesShowHidden                 string
 	FilesHideHidden                 string
 	// Searching the folders below the current one by name.
-	FilesSearchSubfolders           string
-	FilesSearchPlaceholder          string
-	FilesSearchScanningFmt          string // matches, entries read
-	FilesSearchDoneFmt              string // matches, entries read
-	FilesSearchShownFmt             string // results shown
-	FilesSearchTruncated            string
-	FilesSearchFailedFmt            string // folders that could not be read
-	FilesSearchUnavailable          string
-	FilesSearchUnavailableFmt       string // the error
-	FilesSearchSearching            string
-	FilesSearchNoMatches            string
-	FilesKeepTimes                  string
-	FilesKeepTimesDescription       string
-	FilesFollow                     string
-	FilesFollowDescription          string
-	FilesLocateTerminal             string
-	FilesLocateTerminalSkipped      string
-	FilesLocateTerminalMissing      string
-	FilesTerminalFollow             string
-	FilesTerminalFollowDescription  string
-	FilesTerminalFollowSkipped      string
-	FilesTerminalFollowUnsupported  string
-	FilesFollowSetup                string
-	FilesFollowSetupDescription     string
-	FilesFollowSetupCopy            string
-	FilesFollowSetupCopied          string
-	FilesEditor                     string
-	FilesEditorDescription          string
-	FilesEditorNone                 string
-	FilesEditorVSCode               string
-	FilesEditorZed                  string
-	FilesEditorCustom               string
-	FilesEditorCustomDescription    string
-	FilesCustomEditorRemoteOnly     string
-	FilesEditorUnknownFmt           string
-	FilesEditorOpenFmt              string
-	FilesEditorOpenFailedTitleFmt   string
-	FilesEditorOpenFailedFmt        string
-	FilesEditorPortFmt              string
-	FilesEditorJump                 string
-	FilesEditorNotFound             string
-	FilesCustomEditor               string
-	FilesCustomEditorNotSet         string
-	FilesCustomEditorChoose         string
-	FilesCustomEditorClear          string
-	FilesCustomEditorPicker         string
-	FilesCustomEditorFilter         string
-	FilesCustomEditorPickerFailed   string
-	FilesCustomEditorInvalid        string
-	FilesCustomEditorSaved          string
-	FilesCustomEditorUnavailable    string
-	TipNewLink                      string
-	LinkTitle                       string
-	LinkName                        string
-	LinkTarget                      string
-	LinkErrorName                   string
-	LinkErrorTarget                 string
-	LinkCreatingFmt                 string
-	LinkCreatedFmt                  string
-	LinkBroken                      string
-	Bookmarks                       string
-	BookmarksEmpty                  string
-	BookmarkAdd                     string
-	BookmarkRemove                  string
-	BookmarkLimitFmt                string
-	Extract                         string
-	ExtractTitle                    string
-	ExtractDescriptionFmt           string
-	ExtractFolder                   string
-	ExtractConfirm                  string
-	ExtractErrorFolder              string
-	ExtractRunningFmt               string
-	ExtractDoneFmt                  string
-	ExtractFailedFmt                string
-	ExtractFailedTitle              string
-	Compress                        string
-	CompressTitle                   string
-	CompressDescriptionFmt          string
-	CompressName                    string
-	CompressConfirm                 string
-	CompressErrorName               string
-	CompressRunningFmt              string
-	CompressDoneFmt                 string
-	CompressFailedTitle             string
-	CompressFailedFmt               string
-	ArchiveToolMissingFmt           string
-	ArchiveDestinationExistsFmt     string
-	ArchiveCanceledFmt              string
-	TransferPause                   string
-	TransferResume                  string
-	TransferPausedFmt               string
-	SkipExisting                    string
-	TransferSpeedFmt                string
-	LinkCreate                      string
-	PaneLocal                       string
-	PaneRemote                      string
-	LocalFiles                      string
-	SendToServer                    string
-	DownloadHere                    string
-	XYMenu                          string
-	XYTitle                         string
-	XYDescription                   string
-	XYProtocol                      string
-	XYDirection                     string
-	XYSend                          string
-	XYReceive                       string
-	XYStart                         string
-	XYSaveTitle                     string
-	DropUploadingFmt                string
-	DropUploadHint                  string
-	DropTerminalUploadFmt           string
-	DropTerminalDoneFmt             string
-	DropTerminalFailedFmt           string
-	DropDesktopFiles                string
-	DesktopFilesTitle               string
-	DesktopFilesOfferedFmt          string // count, size
-	DesktopFilesSkippedFmt          string // count, first path
-	DesktopFilesUnsupported         string
-	DesktopFilesClipboardOff        string
-	DesktopFilesNotReady            string
-	DesktopFilesNothing             string
-	DesktopFilesTooManyFmt          string // limit
-	DesktopFilesPathTooLongFmt      string // path
-	DesktopFilesFailedFmt           string // error
-	DesktopFilesReceivedFmt         string // count, size
-	DesktopFilesReceivedSkippedFmt  string // count
-	DesktopFilesReceiveFailedFmt    string // error
-	LaunchTitle                     string
-	LaunchWarning                   string
-	LaunchDescriptionFmt            string
-	LaunchFilesDescriptionFmt       string // user@host:port
-	LaunchPasswordWarning           string
-	LaunchFTPUnsupported            string
-	LaunchConnect                   string
-	LaunchXshellFailedFmt           string // base name, error
-	LaunchXshellEmptyFmt            string // base name
-	GeneralLogin                    string
-	GeneralLoginDescription         string
-	GeneralTrayIcon                 string
-	GeneralTrayIconDescription      string
-	GeneralClose                    string
-	GeneralCloseDescription         string
-	GeneralCloseTray                string
-	GeneralCloseQuit                string
-	GeneralKeepWindows              string
-	GeneralKeepWindowsDescription   string
-	GeneralKeepWindowsKeep          string
-	GeneralKeepWindowsDiscard       string
-	GeneralKeepWindowsAsk           string
-	QuitKeepWindowsTitle            string
-	QuitKeepWindowsDescription      string
-	QuitKeepWindowsKeep             string
-	QuitKeepWindowsDiscard          string
-	GeneralRelaunch                 string
-	GeneralRelaunchDescription      string
-	GeneralRelaunchRaise            string
-	GeneralRelaunchNewWindow        string
-	GeneralUpdate                   string
-	GeneralUpdateDescription        string
-	GeneralUpdateCheck              string
-	GeneralUpdateDirectRetry        string
-	GeneralUpdateDirectRetryNote    string
-	GeneralUpdateDownload           string
-	GeneralUpdateSource             string
-	GeneralUpdateSourceDescription  string
-	GeneralUpdateSourceOfficial     string
-	GeneralUpdateSourceCNB          string
+	FilesSearchSubfolders          string
+	FilesSearchPlaceholder         string
+	FilesSearchScanningFmt         string // matches, entries read
+	FilesSearchDoneFmt             string // matches, entries read
+	FilesSearchShownFmt            string // results shown
+	FilesSearchTruncated           string
+	FilesSearchFailedFmt           string // folders that could not be read
+	FilesSearchUnavailable         string
+	FilesSearchUnavailableFmt      string // the error
+	FilesSearchSearching           string
+	FilesSearchNoMatches           string
+	FilesKeepTimes                 string
+	FilesKeepTimesDescription      string
+	FilesFollow                    string
+	FilesFollowDescription         string
+	FilesLocateTerminal            string
+	FilesLocateTerminalSkipped     string
+	FilesLocateTerminalMissing     string
+	FilesTerminalFollow            string
+	FilesTerminalFollowDescription string
+	FilesTerminalFollowSkipped     string
+	FilesTerminalFollowUnsupported string
+	FilesFollowSetup               string
+	FilesFollowSetupDescription    string
+	FilesFollowSetupCopy           string
+	FilesFollowSetupCopied         string
+	FilesEditor                    string
+	FilesEditorDescription         string
+	FilesEditorNone                string
+	FilesEditorVSCode              string
+	FilesEditorZed                 string
+	FilesEditorCustom              string
+	FilesEditorCustomDescription   string
+	FilesCustomEditorRemoteOnly    string
+	FilesEditorUnknownFmt          string
+	FilesEditorOpenFmt             string
+	FilesEditorOpenFailedTitleFmt  string
+	FilesEditorOpenFailedFmt       string
+	FilesEditorPortFmt             string
+	FilesEditorJump                string
+	FilesEditorNotFound            string
+	FilesCustomEditor              string
+	FilesCustomEditorNotSet        string
+	FilesCustomEditorChoose        string
+	FilesCustomEditorClear         string
+	FilesCustomEditorPicker        string
+	FilesCustomEditorFilter        string
+	FilesCustomEditorPickerFailed  string
+	FilesCustomEditorInvalid       string
+	FilesCustomEditorSaved         string
+	FilesCustomEditorUnavailable   string
+	TipNewLink                     string
+	LinkTitle                      string
+	LinkName                       string
+	LinkTarget                     string
+	LinkErrorName                  string
+	LinkErrorTarget                string
+	LinkCreatingFmt                string
+	LinkCreatedFmt                 string
+	LinkBroken                     string
+	Bookmarks                      string
+	BookmarksEmpty                 string
+	BookmarkAdd                    string
+	BookmarkRemove                 string
+	BookmarkLimitFmt               string
+	Extract                        string
+	ExtractTitle                   string
+	ExtractDescriptionFmt          string
+	ExtractFolder                  string
+	ExtractConfirm                 string
+	ExtractErrorFolder             string
+	ExtractRunningFmt              string
+	ExtractDoneFmt                 string
+	ExtractFailedFmt               string
+	ExtractFailedTitle             string
+	Compress                       string
+	CompressTitle                  string
+	CompressDescriptionFmt         string
+	CompressName                   string
+	CompressConfirm                string
+	CompressErrorName              string
+	CompressRunningFmt             string
+	CompressDoneFmt                string
+	CompressFailedTitle            string
+	CompressFailedFmt              string
+	ArchiveToolMissingFmt          string
+	ArchiveDestinationExistsFmt    string
+	ArchiveCanceledFmt             string
+	TransferPause                  string
+	TransferResume                 string
+	TransferPausedFmt              string
+	SkipExisting                   string
+	TransferSpeedFmt               string
+	LinkCreate                     string
+	PaneLocal                      string
+	PaneRemote                     string
+	LocalFiles                     string
+	SendToServer                   string
+	DownloadHere                   string
+	XYMenu                         string
+	XYTitle                        string
+	XYDescription                  string
+	XYProtocol                     string
+	XYDirection                    string
+	XYSend                         string
+	XYReceive                      string
+	XYStart                        string
+	XYSaveTitle                    string
+	DropUploadingFmt               string
+	DropUploadHint                 string
+	DropTerminalUploadFmt          string
+	DropTerminalDoneFmt            string
+	DropTerminalFailedFmt          string
+	DropDesktopFiles               string
+	DesktopFilesTitle              string
+	DesktopFilesOfferedFmt         string // count, size
+	DesktopFilesSkippedFmt         string // count, first path
+	DesktopFilesUnsupported        string
+	DesktopFilesClipboardOff       string
+	DesktopFilesNotReady           string
+	DesktopFilesNothing            string
+	DesktopFilesTooManyFmt         string // limit
+	DesktopFilesPathTooLongFmt     string // path
+	DesktopFilesFailedFmt          string // error
+	DesktopFilesReceivedFmt        string // count, size
+	DesktopFilesReceivedSkippedFmt string // count
+	DesktopFilesReceiveFailedFmt   string // error
+	LaunchTitle                    string
+	LaunchWarning                  string
+	LaunchDescriptionFmt           string
+	LaunchFilesDescriptionFmt      string // user@host:port
+	LaunchPasswordWarning          string
+	LaunchFTPUnsupported           string
+	LaunchConnect                  string
+	LaunchXshellFailedFmt          string // base name, error
+	LaunchXshellEmptyFmt           string // base name
+	GeneralLogin                   string
+	GeneralLoginDescription        string
+	GeneralTrayIcon                string
+	GeneralTrayIconDescription     string
+	GeneralClose                   string
+	GeneralCloseDescription        string
+	GeneralCloseTray               string
+	GeneralCloseQuit               string
+	GeneralKeepWindows             string
+	GeneralKeepWindowsDescription  string
+	GeneralKeepWindowsKeep         string
+	GeneralKeepWindowsDiscard      string
+	GeneralKeepWindowsAsk          string
+	QuitKeepWindowsTitle           string
+	QuitKeepWindowsDescription     string
+	QuitKeepWindowsKeep            string
+	QuitKeepWindowsDiscard         string
+	GeneralRelaunch                string
+	GeneralRelaunchDescription     string
+	GeneralRelaunchRaise           string
+	GeneralRelaunchNewWindow       string
+	GeneralUpdate                  string
+	GeneralUpdateDescription       string
+	GeneralUpdateCheck             string
+	GeneralUpdateDirectRetry       string
+	GeneralUpdateDirectRetryNote   string
+	GeneralUpdateDownload          string
+
 	GeneralUpdateStartup            string
 	GeneralUpdateStartupDescription string
 	UpdateChecking                  string

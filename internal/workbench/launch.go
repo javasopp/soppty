@@ -289,10 +289,7 @@ type updateState struct {
 	checking    bool
 	proxyFailed bool
 	direct      bool
-	// source is where checks and downloads go: the official mirror or the CNB
-	// copy. It belongs to this computer, like the check itself.
-	source update.Source
-	// checkSerial names the check whose answer is still wanted; a source change
+	// checkSerial names the check whose answer is still wanted; a newer check
 	// invalidates the one in flight.
 	checkSerial int
 	firstDelay  time.Duration
@@ -332,7 +329,6 @@ func (state *State) paintTrayIconSetting(page *settingsPage) {
 // are the About page's, beside the version facts they act on.
 func (state *State) paintUpdateRows(page *settingsPage) {
 	m := state.messages.Tools
-	settingsChoiceRow(page, m.GeneralUpdateSource, m.GeneralUpdateSourceDescription, &state.update.source, settingsUpdateSourceChoices[:], state.settingsUpdateSourceLabel, state.changeUpdateSource, nil)
 	page.toggleRow(m.GeneralUpdateStartup, m.GeneralUpdateStartupDescription, state.updateAtStart, hitSettingsUpdateStartToggle)
 	description := m.GeneralUpdateDescription
 	if state.update.text != "" {
@@ -492,7 +488,7 @@ func (state *State) checkForUpdatesWithClient(asked bool, direct bool) {
 		check = func(client *http.Client) (update.Release, error) {
 			ctx, cancel := context.WithTimeout(context.Background(), update.CheckBudget)
 			defer cancel()
-			return update.CheckPackageFrom(ctx, client, runtime.GOOS, updateArch(), pkg, state.update.source)
+			return update.CheckPackage(ctx, client, runtime.GOOS, updateArch(), pkg)
 		}
 	}
 	go func() {
@@ -563,32 +559,6 @@ func (state *State) checkForUpdatesWithClient(asked bool, direct bool) {
 			}
 		})
 	}()
-}
-
-// changeUpdateSource saves the choice and asks the new source at once. A
-// release the other source found names the other host, so it is dropped rather
-// than downloaded from the host the user just left; a check still running is
-// told to forget its answer. If the update dialog is open, it remains open and
-// checks the new source with a progress indicator.
-func (state *State) changeUpdateSource() {
-	state.save()
-	inDialog := state.modal == modalUpdate
-	state.update.checkSerial++
-	state.update.checking = false
-	state.update.proxyFailed = false
-	state.update.direct = false
-	state.update.available = false
-	state.update.release = update.Release{}
-	state.update.offer = false
-	state.update.notes = updateNotes{}
-	if inDialog {
-		state.checkForUpdates(true)
-		if state.options.Invalidate != nil {
-			state.options.Invalidate()
-		}
-	} else {
-		state.checkForUpdates(false)
-	}
 }
 
 // openExternal opens a web address in the browser.

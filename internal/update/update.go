@@ -13,7 +13,6 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"path"
 	"regexp"
 	"runtime"
 	"strconv"
@@ -45,7 +44,7 @@ const VivaFeed = "https://github.com/javasopp/soppty/releases/latest/download/vi
 
 // VivaPublicKey is the base64 Ed25519 public key that signs VivaFeed. Its
 // private half is SOPPTY_VIVA_UPDATE_KEY in CI, never in the repository.
-const VivaPublicKey = "nmgLeV6s/EOjzzDOC7G59NotyGPqjTY4/6Ejd4KpcbY="
+const VivaPublicKey = "+tsfTNUnniq+3Sbbt5OqppukZi82i9F0KCJ0TIR5KJA="
 
 // ErrNoRelease means the feed has no published release, which is also what a
 // private repository looks like to an anonymous request.
@@ -199,44 +198,6 @@ const (
 	PackagePortable
 )
 
-// Source is where an installation reads releases and packages from.
-type Source uint8
-
-const (
-	// SourceOfficial is the project's own mirror: the signed Viva feed on the
-	// official download host, with its mirror and GitHub fallbacks.
-	SourceOfficial Source = iota
-	// SourceCNB is the copy of the same signed feed and the same packages on
-	// CNB, for networks where the official host is slow or unreachable.
-	SourceCNB
-)
-
-// String is the value the setting is saved as.
-func (source Source) String() string {
-	if source == SourceCNB {
-		return "cnb"
-	}
-	return "official"
-}
-
-// ParseSource reads a saved source. Anything unknown is the official one, so a
-// file written by an older or newer version never leaves the app without a
-// source.
-func ParseSource(value string) Source {
-	if value == "cnb" {
-		return SourceCNB
-	}
-	return SourceOfficial
-}
-
-// CNBFeed is the signed Viva feed published beside the packages on CNB. It is
-// the newest release's asset under CNB's "latest" alias, so a check from that
-// source never touches the official host.
-const CNBFeed = "https://cnb.cool/dbxio.com/soppty/-/releases/latest/download/latest.json"
-
-// cnbReleases is the directory CNB serves a release's assets from.
-const cnbReleases = "https://cnb.cool/dbxio.com/soppty/-/releases/download/"
-
 // CheckPackage selects the package matching the installation on this machine.
 // It prefers the signed Viva feed, which is where patches and the one trust
 // root live; the mirror feed stays for a .deb (the Viva feed has no Debian
@@ -253,84 +214,6 @@ func CheckPackage(ctx context.Context, client *http.Client, goos, goarch string,
 		}
 	}
 	return checkFeedsPackage(ctx, client, MirrorFeed, Feed, goos, goarch, pkg)
-}
-
-// CheckPackageFrom asks the source the user selected. The CNB source reads the
-// same signed feed from the CNB copy and points the package at the CNB release.
-// When that copy cannot answer, the official feeds still decide, so a mirror
-// that is not published yet never makes updates impossible; the returned error
-// is then the CNB one, because that is the source the user chose. A .deb has no
-// asset in the signed feed, so it keeps the official path whatever the source.
-func CheckPackageFrom(ctx context.Context, client *http.Client, goos, goarch string, pkg Package, source Source) (Release, error) {
-	if source != SourceCNB || pkg == PackageDeb {
-		return CheckPackage(ctx, client, goos, goarch, pkg)
-	}
-	attempt, cancel := context.WithTimeout(ctx, feedAttemptTimeout)
-	release, err := checkVivaPackageAt(attempt, client, CNBFeed, []string{VivaPublicKey}, goos, goarch, pkg)
-	cancel()
-	if err == nil {
-		return cnbRelease(release, goos, goarch, pkg), nil
-	}
-	if official, officialErr := CheckPackage(ctx, client, goos, goarch, pkg); officialErr == nil {
-		return official, nil
-	}
-	return Release{}, err
-}
-
-// cnbRelease points the package and the patches of a release read from the CNB
-// feed at the CNB copy. The feed's size and SHA-256 still hold every download,
-// and the signed feed still names each file, so only the host changes. A patch
-// keeps the file name its URL in the feed has; one whose URL names no file is
-// dropped, which leaves that update to the full package.
-func cnbRelease(release Release, goos, goarch string, pkg Package) Release {
-	name := cnbAssetName(release.Version, goos, goarch, pkg)
-	if !release.Asset.Has() || name == "" {
-		return release
-	}
-	base := cnbReleases + "v" + release.Version + "/"
-	release.Asset.URL = base + name
-	patches := make([]Patch, 0, len(release.Asset.Patches))
-	for _, patch := range release.Asset.Patches {
-		file := patchFileName(patch.URL)
-		if file == "" {
-			continue
-		}
-		patch.URL = base + file
-		patches = append(patches, patch)
-	}
-	if len(patches) == 0 {
-		patches = nil
-	}
-	release.Asset.Patches = patches
-	return release
-}
-
-// patchFileName is the escaped last path segment of a patch URL, or "" when the
-// URL does not end in a .patch file name.
-func patchFileName(rawURL string) string {
-	parsed, err := url.Parse(rawURL)
-	if err != nil {
-		return ""
-	}
-	file := path.Base(parsed.EscapedPath())
-	if file == "." || file == "/" || !strings.HasSuffix(file, ".patch") {
-		return ""
-	}
-	return file
-}
-
-// cnbAssetName is the name the release's asset has on CNB, which is the name
-// the release published: the stable name with the version in it, and the .deb
-// naming the architecture instead.
-func cnbAssetName(version, goos, goarch string, pkg Package) string {
-	stable := StableNamePackage(goos, goarch, pkg)
-	if stable == "" || version == "" {
-		return ""
-	}
-	if pkg == PackageDeb {
-		return "soppty_" + version + "_" + goarch + ".deb"
-	}
-	return strings.Replace(stable, "soppty-", "soppty-"+version+"-", 1)
 }
 
 // checkVivaPackageAt reads a Viva feed. The feed URL and keys are parameters so

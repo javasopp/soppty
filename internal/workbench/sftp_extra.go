@@ -13,7 +13,6 @@ import (
 	"github.com/javasopp/soppty/internal/sftpclient"
 	"github.com/javasopp/soppty/internal/sshconn"
 	"github.com/javasopp/soppty/internal/term"
-	"github.com/javasopp/soppty/internal/update"
 	layoutcore "github.com/javasopp/soppty/internal/workspace"
 	"github.com/vivaui/viva/app"
 	"github.com/vivaui/viva/components"
@@ -668,7 +667,7 @@ func (state *State) restoreSFTPSettings(saved savedState) {
 		state.defaultEditor = editorNone
 	}
 	state.updateAtStart = saved.UpdateCheck != "off"
-	state.update.source = update.ParseSource(saved.UpdateSource)
+
 	state.closeAction = closeActionFromString(saved.CloseAction)
 	state.keepWindows = keepWindowsPolicyFromString(saved.KeepWindowsOnExit)
 	state.relaunchAction = relaunchActionFromString(saved.RelaunchAction)
