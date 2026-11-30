@@ -2505,16 +2505,11 @@ func (state *State) declareHostGroupTreeRow(c ui.C, d *hostRowDrawer, width floa
 		if group.Name == "" {
 			label = state.messages.HostGroupDefault
 		}
-		folder := lucideIcons[iconFolderSolid]
-		if group.Expanded || strings.TrimSpace(state.visibleQuery) != "" {
-			folder = lucideIcons[iconFolderSolidOpen]
-		}
-		if accent := groupAccent(group); accent.Alpha > 0 {
-			ui.Icon(c, folder).Size(16, 16).Shrink(0).Color(accent)
+		accent := groupAccent(group)
+		if accent.Alpha > 0 {
 			textColor = accent
-		} else {
-			ui.Icon(c, folder).Size(16, 16).Shrink(0)
 		}
+		ui.Icon(c, groupFolder(group.Expanded || strings.TrimSpace(state.visibleQuery) != "", accent)).Size(16, 16).Shrink(0)
 		ui.Text(c, label).FontSize(metrics.FontSizeM).Weight(gfx.WeightSemibold).Color(textColor).LineHeight(23).Ellipsis().Shrink(1)
 		ui.Text(c, group.Count).FontSize(metrics.FontSizeS).Weight(gfx.WeightMedium).Color(countColor).LineHeight(21)
 	})

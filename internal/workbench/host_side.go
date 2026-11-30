@@ -309,16 +309,11 @@ func (state *State) hostSideDeclareRow(i int) {
 			if g.Name == "" {
 				label = state.messages.HostGroupDefault
 			}
-			folder := lucideIcons[iconFolderSolid]
-			if g.Expanded || strings.TrimSpace(state.visibleQuery) != "" {
-				folder = lucideIcons[iconFolderSolidOpen]
-			}
-			if accent := groupAccent(g); accent.Alpha > 0 {
-				ui.Icon(c, folder).Size(16, 16).Shrink(0).Color(accent)
+			accent := groupAccent(g)
+			if accent.Alpha > 0 {
 				textColor = accent
-			} else {
-				ui.Icon(c, folder).Size(16, 16).Shrink(0)
 			}
+			ui.Icon(c, groupFolder(g.Expanded || strings.TrimSpace(state.visibleQuery) != "", accent)).Size(16, 16).Shrink(0)
 			ui.Text(c, label).FontSize(metrics.FontSizeM).Weight(gfx.WeightSemibold).Color(textColor).Ellipsis().Shrink(1)
 			ui.Text(c, g.Digits).FontSize(metrics.FontSizeS).Weight(gfx.WeightMedium).Color(countColor).Shrink(0)
 		case hostSideRowHost:

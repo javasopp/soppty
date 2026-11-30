@@ -657,6 +657,8 @@ var TraditionalMessages = Messages{
 	ColorPink:                            "粉色",
 	ColorTeal:                            "青色",
 	ColorPurple:                          "紫色",
+	ColorIndigo:                          "靛藍",
+	ColorSlate:                           "石板灰",
 	ErrHostColorInvalid:                  "請輸入 #3B82F6 這樣的顏色值，或留空使用預設顏色",
 	IconAuto:                             "自動",
 	IconServer:                           "伺服器",

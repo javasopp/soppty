@@ -635,6 +635,8 @@ type Messages struct {
 	ColorPurple                          string
 	ColorPink                            string
 	ColorTeal                            string
+	ColorIndigo                          string
+	ColorSlate                           string
 	ErrHostColorInvalid                  string
 	IconAuto                             string
 	IconServer                           string

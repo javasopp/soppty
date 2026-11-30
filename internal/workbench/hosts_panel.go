@@ -260,17 +260,13 @@ func (state *State) hostsPanelDeclareRow(i int) {
 			label = state.messages.HostGroupDefault
 		}
 		ui.Row(c).Fill().Gap(6).Items(ui.Center).Children(func() {
-			folder := lucideIcons[iconFolderSolid]
-			if group.Expanded || panel.filtering {
-				folder = lucideIcons[iconFolderSolidOpen]
-			}
+
 			ink := pal.text
-			if accent := groupAccent(group); accent.Alpha > 0 {
-				ui.Icon(c, folder).Size(16, 16).Shrink(0).Color(accent)
+			accent := groupAccent(group)
+			if accent.Alpha > 0 {
 				ink = accent
-			} else {
-				ui.Icon(c, folder).Size(16, 16).Shrink(0)
 			}
+			ui.Icon(c, groupFolder(group.Expanded || panel.filtering, accent)).Size(16, 16).Shrink(0)
 			ui.Text(c, label).FontSize(metrics.FontSizeM).Weight(gfx.WeightSemibold).Color(ink).Ellipsis().Shrink(1)
 			ui.Text(c, group.Digits).FontSize(metrics.FontSizeS).Weight(gfx.WeightMedium).Color(pal.faint).Shrink(0)
 		})

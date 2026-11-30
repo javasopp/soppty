@@ -88,8 +88,8 @@ func TestASwatchMarksTheGroup(t *testing.T) {
 	state.Paint(&canvas, gfx.Size{Width: 1180, Height: 780})
 
 	index := state.hostGroupIndex(path)
-	if state.hostGroups[index].Color != hostColors[5] {
-		t.Fatalf("colour = %q, want %q", state.hostGroups[index].Color, hostColors[5])
+	if state.hostGroups[index].Color != hostGroupColors[5] {
+		t.Fatalf("colour = %q, want %q", state.hostGroups[index].Color, hostGroupColors[5])
 	}
 	if state.modal != modalGroupColor {
 		t.Fatal("a press on a swatch closed the dialog")

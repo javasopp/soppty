@@ -657,6 +657,8 @@ var EnglishMessages = Messages{
 	ColorPink:                            "Pink",
 	ColorTeal:                            "Teal",
 	ColorPurple:                          "Purple",
+	ColorIndigo:                          "Indigo",
+	ColorSlate:                           "Slate",
 	ErrHostColorInvalid:                  "Enter a color such as #3B82F6, or leave it empty",
 	IconAuto:                             "Automatic",
 	IconServer:                           "Server",

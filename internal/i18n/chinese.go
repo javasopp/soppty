@@ -657,6 +657,8 @@ var ChineseMessages = Messages{
 	ColorPink:                            "粉色",
 	ColorTeal:                            "青色",
 	ColorPurple:                          "紫色",
+	ColorIndigo:                          "靛蓝",
+	ColorSlate:                           "石板灰",
 	ErrHostColorInvalid:                  "请输入 #3B82F6 这样的颜色值，或留空使用默认颜色",
 	IconAuto:                             "自动",
 	IconServer:                           "服务器",

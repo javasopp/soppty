@@ -3,6 +3,7 @@ package workbench
 import (
 	"strings"
 
+	"github.com/javasopp/soppty/internal/i18n"
 	"github.com/vivaui/viva/components"
 	"github.com/vivaui/viva/gfx"
 	"github.com/vivaui/viva/ui"
@@ -10,9 +11,36 @@ import (
 	"github.com/javasopp/soppty/internal/workbench/icons"
 )
 
-// groupColorDialogWidth holds the six presets, the pipette and the row's own
-// padding in one line at the default type size.
-const groupColorDialogWidth float32 = 420
+// groupColorDialogWidth holds the ten hues, the pipette and the row's own padding
+// in one line at the default type size.
+const groupColorDialogWidth float32 = 540
+
+// hostGroupColors is the palette a group is marked with: ten hues that stay apart
+// from each other and hold up on the dark and the light theme. The first entry
+// clears the mark. Groups get more hues than a host does because a list of hosts
+// is divided into more categories than one connection is.
+var hostGroupColors = [...]string{
+	"",
+	"#3b82f6", // blue
+	"#06b6d4", // teal
+	"#10b981", // green
+	"#f59e0b", // yellow
+	"#f97316", // orange
+	"#ef4444", // red
+	"#ec4899", // pink
+	"#8b5cf6", // purple
+	"#6366f1", // indigo
+	"#64748b", // slate
+}
+
+// groupColorLabels names the palette for a screen reader and a tooltip, in the
+// same order as hostGroupColors.
+func groupColorLabels(m i18n.Messages) [len(hostGroupColors)]string {
+	return [len(hostGroupColors)]string{
+		m.ColorNone, m.ColorBlue, m.ColorTeal, m.ColorGreen, m.ColorYellow, m.ColorOrange,
+		m.ColorRed, m.ColorPink, m.ColorPurple, m.ColorIndigo, m.ColorSlate,
+	}
+}
 
 // groupColorRowHeight is the row the swatches and the picker sit in. A dialog
 // body measures its own height from its content, and a row that only fills would
@@ -73,6 +101,44 @@ func groupAccent(group hostGroup) gfx.Color {
 	return hostAccent(group.Color)
 }
 
+// groupFolderKey names one tinted folder: the two shapes, and the colour they are
+// drawn in. A paint reuses the copy a previous frame made, so a list of coloured
+// groups costs one icon per hue rather than one per row per frame.
+type groupFolderKey struct {
+	open   bool
+	accent gfx.Color
+}
+
+var groupFolderIcons = map[groupFolderKey]gfx.Icon{}
+
+// groupFolder is the mark before a group's name: the packaged folder when the
+// group has no colour of its own, and a copy of the same shape drawn in its
+// colour when it has. The solid folders carry their tone in the artwork, so the
+// tint has to be written into the layers; an icon's own colour would be ignored.
+func groupFolder(open bool, accent gfx.Color) gfx.Icon {
+	icon := lucideIcons[iconFolderSolid]
+	if open {
+		icon = lucideIcons[iconFolderSolidOpen]
+	}
+	if accent.Alpha == 0 {
+		return icon
+	}
+	key := groupFolderKey{open: open, accent: accent}
+	if tinted, ok := groupFolderIcons[key]; ok {
+		return tinted
+	}
+	layers := make([]gfx.IconLayer, len(icon.Layers))
+	copy(layers, icon.Layers)
+	for at := range layers {
+		if layers[at].Fill.Alpha > 0 {
+			layers[at].Fill = accent
+		}
+	}
+	icon.Layers = layers
+	groupFolderIcons[key] = icon
+	return icon
+}
+
 // clickHostGroupColor handles the presses of the dialog: a swatch marks the
 // group at once and keeps the dialog open, and Close leaves it.
 func (state *State) clickHostGroupColor(id gfx.ID) {
@@ -81,10 +147,10 @@ func (state *State) clickHostGroupColor(id gfx.ID) {
 		return
 	}
 	at, ok := id.In(hitGroupColors)
-	if !ok || at < 0 || at >= len(hostColors) {
+	if !ok || at < 0 || at >= len(hostGroupColors) {
 		return
 	}
-	state.setHostGroupColor(hostColors[at])
+	state.setHostGroupColor(hostGroupColors[at])
 }
 
 // declareHostGroupColor declares the colour dialog: the palette a group may be
@@ -100,7 +166,7 @@ func (state *State) declareHostGroupColor(c ui.C) {
 	}
 	m := state.messages
 	group := state.hostGroups[index]
-	labels := [...]string{m.ColorNone, m.ColorGreen, m.ColorYellow, m.ColorOrange, m.ColorRed, m.ColorBlue, m.ColorPurple}
+	labels := groupColorLabels(m)
 	dialog := ui.Dialog(c, ui.DialogSpec{
 		Title:       m.HostGroupActions.Color,
 		Description: m.HostGroupActions.ColorDescription,
@@ -112,8 +178,8 @@ func (state *State) declareHostGroupColor(c ui.C) {
 	})
 	dialog.Body(func() {
 		ui.Row(c).FillWidth().Height(groupColorRowHeight).Items(ui.Center).Gap(4).Children(func() {
-			for at := range hostColors {
-				color := hostColors[at]
+			for at := range hostGroupColors {
+				color := hostGroupColors[at]
 				ui.ColorSwatch(c, hostAccent(color), strings.EqualFold(group.Color, color), labels[at]).
 					Hit(hitGroupColors.At(at), labels[at]).Size(34, 34)
 			}
