@@ -1,70 +1,62 @@
 # soppty
 
-Desktop SSH client: terminal, SFTP, tunnels and remote desktops in one window.
+**简体中文** | [English](README.en.md)
 
-> 桌面 SSH 客户端：终端、SFTP、端口转发、远程桌面，一个窗口里全有。
-
-soppty is a personal fork of [Motty](https://github.com/t8y2/motty). It is an
-independent project, not affiliated with or endorsed by Motty, and it does not
-use the Motty name or logo. What it does today is what Motty does; what it adds
-is listed under [What this fork changes](#what-this-fork-changes).
+桌面 SSH 客户端：终端、SFTP、端口转发、远程桌面，一个窗口里全有。
 
 ![soppty](assets/lockup-dark.png)
 
-## What it is
+soppty 是 [Motty](https://github.com/t8y2/motty) 的个人衍生版本。本项目独立维护，
+与 Motty 官方没有隶属关系，也不使用 Motty 的名称与图标。功能上目前与 Motty 一致，
+差异见下面的「本分支改了什么」。
 
-One window holds a session's whole surface:
+## 它是什么
 
-- **Terminal** — SSH, telnet, serial and Mosh, with splits, tabs and a scrollback
-  that survives reconnects.
-- **Files** — SFTP and SCP beside the shell, with transfers, a queue and a
-  preview.
-- **Forwarding** — local, remote, SOCKS5 and HTTP CONNECT rules, saved per host.
-- **Remote desktops** — VNC and RDP, optionally riding an SSH host when the
-  server only listens on its own loopback.
-- **Hosts** — groups, tags, colours and icons, imported from OpenSSH config,
-  PuTTY, MobaXterm and more; passwords in an AES-256-GCM vault.
-- **Assistant** — an AI panel that reads the same terminal you do.
+一个窗口装下一次会话的全部界面：
 
-Motty and soppty are written in Go on [Viva](https://github.com/vivaui/viva),
-which draws through Metal, Direct3D and Vulkan: no Electron runtime, no embedded
-browser, no JavaScript layer.
+- **终端** —— SSH、telnet、串口和 Mosh，支持分屏与标签页，滚动历史在重连之后还在。
+- **文件** —— 终端旁边的 SFTP 与 SCP，带传输队列和文件预览。
+- **端口转发** —— 本地、远程、SOCKS5 和 HTTP CONNECT，规则按主机保存。
+- **远程桌面** —— VNC 与 RDP；服务器只监听回环地址时，可以搭在 SSH 主机上过去。
+- **主机管理** —— 分组、标签、颜色和图标，可从 OpenSSH config、PuTTY、MobaXterm
+  等导入；密码存放在 AES-256-GCM 保险库中，密钥交给系统密钥存储保管。
+- **AI 助手** —— 读同一个终端的助手面板。
 
-## What this fork changes
+soppty（以及它衍生自的 Motty）用 Go 写在 [Viva](https://github.com/vivaui/viva) 之上，
+通过 Metal、Direct3D、Vulkan 直接绘制：没有 Electron 运行时，没有内嵌浏览器，
+没有 JavaScript 层，窗口不被操作时不会重绘。
 
-- **Keyboard shortcuts answer to several keys.** A shortcut row keeps a list of
-  chords: Copy can be both `Ctrl+C` and `Alt+C`, which is what a Windows user
-  needs to keep a Mac's hand. The capture dialog lists them as pills, `+` adds
-  one, the cross on a pill removes it. The settings row names the first two and
-  counts the rest (`Ctrl+C / Alt+C +3`).
-- The name, icon, bundle identifier, data directory and update feed are
-  soppty's own; see `viva.toml`.
+## 本分支改了什么
 
-Everything else is upstream Motty at the commit this fork was taken from.
+- **一个快捷键支持多个按键。** 一行快捷键保存的是一组按键：Copy 可以同时是
+  `Ctrl+C` 和 `Alt+C`，Windows 上想保留 Mac 手感的用户正需要这个。捕获弹窗把每个键
+  显示成一枚胶囊，`+` 追加一个，胶囊上的 × 单独移除；设置页那一行显示前两个，
+  其余折叠成 `+N`（例如 `Ctrl+C / Alt+C +3`）。绑定会保存，重启后恢复，冲突仍会被拒绝。
+- 名称、图标、bundle id、数据目录和更新源都是 soppty 自己的，见 `viva.toml`。
 
-## Build
+其余功能与 fork 时的上游 Motty 一致（提交 `e67d5464`）。
 
-Requires Go 1.26 or newer. The framework is built from a sibling checkout:
+## 构建
+
+需要 Go 1.26 或更高版本。界面框架要从同级目录构建：
 
 ```sh
 git clone https://github.com/vivaui/viva.git ../viva
 go build -o build/soppty ./cmd/soppty
 ```
 
-A development build adds the component gallery and a separate data directory:
+开发版多一个组件画廊，并使用独立的数据目录：
 
 ```sh
 go build -tags dev -o build/soppty-dev ./cmd/soppty
 ```
 
-Data lives in `%APPDATA%\\soppty` on Windows, `~/Library/Application Support/soppty`
-on macOS and `~/.config/soppty` on Linux; `SOPPTY_DATA_DIR` overrides it. A
-development build uses `soppty-dev` beside it.
+数据目录：Windows 为 `%APPDATA%\soppty`，macOS 为 `~/Library/Application Support/soppty`，
+Linux 为 `~/.config/soppty`；`SOPPTY_DATA_DIR` 可以覆盖。开发版使用旁边的 `soppty-dev`。
 
-## License
+## 许可
 
-[Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for the copyright,
-the fork statement and the third-party notices.
+[Apache License 2.0](LICENSE)。版权、fork 声明与第三方声明见 [NOTICE](NOTICE)。
 
-The soppty name and icon belong to this project's author. Motty, its name and
-its logo belong to the Motty project and are not used here.
+soppty 的名称与图标归本项目作者所有。Motty 及其名称、图标归 Motty 项目所有，
+本项目不使用。
