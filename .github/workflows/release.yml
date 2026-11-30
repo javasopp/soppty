@@ -1,0 +1,62 @@
+# Builds the Windows package for a tag and publishes it. The runner's own
+# GITHUB_TOKEN is the credential, so a release needs no secret: pushing a v*
+# tag is the whole of it. A person can also run it by hand for an existing tag.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to publish
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The UI framework is a replace directive to a sibling checkout; see the
+      # README's Build section.
+      - name: Clone the UI framework beside the module
+        run: git clone --depth 1 https://github.com/vivaui/viva.git ../viva
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Build
+        run: go build -trimpath -ldflags "-s -w" -o build/soppty.exe ./cmd/soppty
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:GITHUB_REF_NAME -replace '^v', ''
+          $name = "soppty-$tag-windows-amd64"
+          New-Item -ItemType Directory -Force -Path "dist/$name" | Out-Null
+          Copy-Item build/soppty.exe "dist/$name/"
+          Copy-Item LICENSE, NOTICE, README.md "dist/$name/"
+          Compress-Archive -Path "dist/$name/*" -DestinationPath "dist/$name.zip" -CompressionLevel Optimal
+          $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
+          Set-Content "dist/$name.zip.sha256" "$hash  $name.zip" -Encoding ascii
+          Get-ChildItem dist | Select-Object Name, Length | Format-Table -AutoSize
+
+      - name: Publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = $env:GITHUB_REF_NAME -replace '^v', ''
+          $name = "soppty-$tag-windows-amd64"
+          $notes = "docs/releases/$tag.md"
+          $ghArgs = @()
+          if (Test-Path $notes) { $ghArgs += @('--notes-file', $notes) } else { $ghArgs += '--generate-notes' }
+          gh release create "v$tag" "dist/$name.zip" "dist/$name.zip.sha256" --title "soppty v$tag" @ghArgs

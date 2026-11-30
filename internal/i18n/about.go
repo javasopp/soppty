@@ -28,20 +28,14 @@ type AboutMessages struct {
 	Copied          string
 
 	// Where to ask, and what each place is for.
-	CommunityTitle     string
-	QQ                 string
-	QQDescription      string
-	WeChat             string
-	WeChatDescription  string
-	Discord            string
-	DiscordDescription string
-	Issues             string
-	IssuesDescription  string
-	ProjectTitle       string
-	Repo               string
-	RepoDescription    string
-	Docs               string
-	DocsDescription    string
+	CommunityTitle    string
+	Issues            string
+	IssuesDescription string
+	ProjectTitle      string
+	Repo              string
+	RepoDescription   string
+	Docs              string
+	DocsDescription   string
 	// Viva is the desktop framework Soppty is built on, listed with the project
 	// like the repository and the site.
 	Viva            string

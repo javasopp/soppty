@@ -17,13 +17,10 @@ import (
 // Where the project and its community are. A moved group or site is changed in
 // one place, so the page and its help text cannot drift apart.
 const (
-	aboutQQURL      = "https://qm.qq.com/cgi-bin/qm/qr?k=&group_code=1131573299"
-	aboutWeChatURL  = "https://docs.qq.com/doc/DVXBGYnFFdm9UWkVP"
-	aboutDiscordURL = "https://discord.gg/6s5tn9H4p2"
-	aboutIssuesURL  = "https://github.com/javasopp/soppty/issues"
-	aboutRepoURL    = "https://github.com/javasopp/soppty"
-	aboutDocsURL    = "https://github.com/javasopp/soppty"
-	aboutVivaURL    = "https://vivaui.dev"
+	aboutIssuesURL = "https://github.com/javasopp/soppty/issues"
+	aboutRepoURL   = "https://github.com/javasopp/soppty"
+	aboutDocsURL   = "https://github.com/javasopp/soppty"
+	aboutVivaURL   = "https://vivaui.dev"
 )
 
 // linkMark is how a place to go is drawn: the glyph and its size, the chip it
@@ -46,16 +43,8 @@ var (
 	aboutMarkTile = gfx.RGB(0xFF, 0xFF, 0xFF)
 )
 
-// The community's own marks, on the chip each one is drawn for: the logos that
-// come in color stand on white, and the ones drawn white take their service's
-// hue. These are the only hues on the page, so a place to go is told apart by
-// the service it opens rather than by a decoration the page invented.
-var (
-	aboutQQMark      = linkMark{icon: iconQQ, chip: aboutMarkTile, ink: aboutMarkInk, size: 21}                   // Tencent's penguin
-	aboutWeChatMark  = linkMark{icon: iconWeChat, chip: gfx.RGB(0x07, 0xC1, 0x60), ink: aboutMarkInk, size: 16}   // WeChat's green
-	aboutDiscordMark = linkMark{icon: iconDiscord, chip: aboutMarkTile, ink: gfx.RGB(0x58, 0x65, 0xF2), size: 17} // Discord's blurple
-	aboutIssuesMark  = linkMark{icon: iconBug, chip: gfx.RGB(0xC0, 0x55, 0x4E), ink: aboutMarkInk, size: 16}      // a bug's red, kept quiet
-)
+// aboutIssuesMark is where a bug report goes: a bug's red, kept quiet.
+var aboutIssuesMark = linkMark{icon: iconBug, chip: gfx.RGB(0xC0, 0x55, 0x4E), ink: aboutMarkInk, size: 16}
 
 // The project's three: GitHub's mark on the same white chip the community icons
 // use, the application's own icon for the site it opens, and Viva's logo for the
@@ -75,9 +64,6 @@ var aboutVivaTile = embeddedBitmap(assets.VivaTile, 1<<60|4)
 
 var (
 	hitAboutCopyInfo = tree.ID(settingsHits, "settings-about-copy")
-	hitAboutQQ       = tree.ID(settingsHits, "settings-about-qq")
-	hitAboutWeChat   = tree.ID(settingsHits, "settings-about-wechat")
-	hitAboutDiscord  = tree.ID(settingsHits, "settings-about-discord")
 	hitAboutIssues   = tree.ID(settingsHits, "settings-about-issues")
 	hitAboutRepo     = tree.ID(settingsHits, "settings-about-repo")
 	hitAboutDocs     = tree.ID(settingsHits, "settings-about-docs")
@@ -299,18 +285,14 @@ func (state *State) paintAboutSettings(page *settingsPage) {
 		page.group(m.About.UpdateTitle, func() {
 			state.paintUpdateRows(page)
 		})
+		// The fork has no community of its own, so the upstream groups are not
+		// listed: a card that says "QQ group" would send its users somewhere this
+		// project does not answer for.
 		page.group(m.About.CommunityTitle, func() {
 			page.tileBox(func() {
 				page.pair(func() {
-					page.linkCard(hitAboutQQ, aboutQQMark, m.About.QQ, m.About.QQDescription)
-				}, func() {
-					page.linkCard(hitAboutWeChat, aboutWeChatMark, m.About.WeChat, m.About.WeChatDescription)
-				})
-				page.pair(func() {
-					page.linkCard(hitAboutDiscord, aboutDiscordMark, m.About.Discord, m.About.DiscordDescription)
-				}, func() {
 					page.linkCard(hitAboutIssues, aboutIssuesMark, m.About.Issues, m.About.IssuesDescription)
-				})
+				}, func() {})
 			})
 		})
 		page.group(m.About.ProjectTitle, func() {
@@ -334,12 +316,6 @@ func (state *State) clickAboutSettings(id gfx.ID) bool {
 	switch id {
 	case hitAboutCopyInfo:
 		state.copyAboutInfo()
-	case hitAboutQQ:
-		state.openExternal(aboutQQURL)
-	case hitAboutWeChat:
-		state.openExternal(aboutWeChatURL)
-	case hitAboutDiscord:
-		state.openExternal(aboutDiscordURL)
 	case hitAboutIssues:
 		state.openExternal(aboutIssuesURL)
 	case hitAboutRepo:
