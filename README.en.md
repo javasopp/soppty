@@ -39,16 +39,24 @@ window that is not being touched does not paint.
 ## Download
 
 The [latest release](https://github.com/javasopp/soppty/releases/latest) ships
-two Windows forms:
+a one-click installer and a portable copy:
 
+- **One-click installer (recommended)**: download
+  `soppty-<version>-windows-amd64-setup.exe`, double-click it and approve the
+  single UAC prompt. It contains the signed MSIX and its certificate, imports
+  the certificate into the machine trust store, installs the MSIX and leaves
+  Soppty in the Start menu. **No manual certificate import and no separate MSIX
+  step.**
 - **Portable zip**: unpack it anywhere, run `soppty.exe`, no installer and no
   leftovers when the folder goes.
-- **MSIX**: install the release's `.cer` into Local Machine → Trusted Root
-  Certification Authorities first, then double-click the `.msix`. It starts
-  from the Start menu and shares the portable copy's data directory.
 
-A `.sha256` sits beside each file to check first. On macOS and Linux, build it
-as described below.
+The `.msix` and `.cer` on the release page are for advanced/debug use; a bare
+`.msix` still needs the certificate, so normal users should take the installer.
+The installer uses the project's self-signed certificate, so Windows SmartScreen
+may show "Unknown publisher"; choose More info → Run anyway once. That is not a
+certificate step and Windows will not ask you to import a certificate. A
+`.sha256` sits beside each file to check first. On macOS and Linux, build it as
+described below.
 
 ## Updates
 
@@ -92,9 +100,10 @@ extension, choose the reader.
   candidate the import asks about before putting it in the vault. Records of a
   protocol this program cannot carry are counted as skipped, and a private key is
   counted, never read.
-- **An MSIX package and signed in-place updates.** The package is managed by
-  Windows; the signed `latest.json` lets both the portable and the MSIX copy
-  replace themselves from the application.
+- **A one-click installer, an MSIX package and signed in-place updates.** The
+  installer trusts its bundled certificate and installs the package without a
+  manual certificate step; the signed `latest.json` lets both the portable and
+  the MSIX copy replace themselves from the application.
 - The name, icon, bundle identifier, data directory and update feed are
   soppty's own; see `viva.toml`.
 

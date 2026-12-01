@@ -125,6 +125,35 @@ jobs:
           Set-Content "dist/$name.msix.sha256" "$hash  $name.msix" -Encoding ascii
           [IO.File]::WriteAllBytes("dist/$name.cer", $cert.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert))
 
+      - name: Build and sign the one-click installer
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pfx = Join-Path $env:RUNNER_TEMP 'soppty-code-signing.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String(($env:WINDOWS_CERT -replace '\s','')))
+          $signtool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1).FullName
+          if (-not $signtool) { throw "signtool.exe was not found" }
+          $name = "soppty-$env:VERSION-windows-amd64"
+          $payload = "cmd/soppty-setup/payload"
+          try {
+            Remove-Item -Recurse -Force $payload -ErrorAction SilentlyContinue
+            New-Item -ItemType Directory -Force $payload | Out-Null
+            Copy-Item "dist/$name.msix" "$payload/soppty.msix"
+            Copy-Item "dist/$name.cer" "$payload/soppty.cer"
+            go build -tags setupbundle -trimpath -ldflags "-s -w -H=windowsgui" -o "dist/$name-setup.exe" ./cmd/soppty-setup
+            if ($LASTEXITCODE -ne 0) { throw "the one-click installer build failed" }
+          } finally {
+            Remove-Item -Recurse -Force $payload -ErrorAction SilentlyContinue
+          }
+          & $signtool sign /fd SHA256 /f $pfx /p $env:WINDOWS_CERT_PASSWORD /tr http://timestamp.digicert.com /td SHA256 "dist/$name-setup.exe"
+          if ($LASTEXITCODE -ne 0) { throw "the installer could not be signed" }
+          $hash = (Get-FileHash "dist/$name-setup.exe" -Algorithm SHA256).Hash.ToLower()
+          Set-Content "dist/$name-setup.exe.sha256" "$hash  $name-setup.exe" -Encoding ascii
+
       - name: Sign the release feed
         shell: pwsh
         env:
@@ -159,6 +188,7 @@ jobs:
           $assets = @(
             "dist/$name.zip", "dist/$name.zip.sha256",
             "dist/$name.msix", "dist/$name.msix.sha256", "dist/$name.cer",
+            "dist/$name-setup.exe", "dist/$name-setup.exe.sha256",
             "dist/latest.json", "dist/SIGNATURES"
           )
           $ghArgs = @()

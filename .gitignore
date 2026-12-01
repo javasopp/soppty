@@ -18,3 +18,7 @@ __pycache__/
 # website
 /website/node_modules/
 /.wrangler/
+
+# generated MSIX payload for the one-click installer
+/cmd/soppty-setup/payload/
+
