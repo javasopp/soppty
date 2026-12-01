@@ -94,7 +94,12 @@ MobaXterm、Xterminal、Xshell、FinalShell、SecureCRT、Tabby 和 WinSCP。Xte
 
 ```sh
 git clone https://github.com/vivaui/viva.git ../viva
+
+# Windows（GUI 子系统，不弹终端）
 go build -ldflags "-H=windowsgui" -o build/soppty.exe ./cmd/soppty
+
+# macOS / Linux
+go build -o build/soppty ./cmd/soppty
 ```
 
 开发版多一个组件画廊，并使用独立的数据目录：

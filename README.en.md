@@ -112,7 +112,12 @@ Requires Go 1.26 or newer. The UI framework is built from a sibling checkout:
 
 ```sh
 git clone https://github.com/vivaui/viva.git ../viva
+
+# Windows (GUI subsystem, no terminal)
 go build -ldflags "-H=windowsgui" -o build/soppty.exe ./cmd/soppty
+
+# macOS / Linux
+go build -o build/soppty ./cmd/soppty
 ```
 
 A development build adds the component gallery and uses a data directory of its
