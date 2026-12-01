@@ -138,6 +138,15 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "the signed feed was not made" }
           Get-ChildItem dist | Select-Object Name, Length | Format-Table -AutoSize
 
+      - name: Verify the signed feed
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          go run ./tools/updatesign verify -version $env:VERSION -dir dist -signatures dist/SIGNATURES
+          if ($LASTEXITCODE -ne 0) { throw "latest.json was not signed by the embedded release key" }
+
       - name: Publish
         shell: pwsh
         env:
