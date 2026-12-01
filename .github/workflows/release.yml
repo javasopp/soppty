@@ -165,5 +165,5 @@ jobs:
           if (Test-Path $notes) { $ghArgs += @('--notes-file', $notes) } else { $ghArgs += '--generate-notes' }
           gh release create "v$env:VERSION" @assets --title "soppty v$env:VERSION" @ghArgs --draft
           if ($LASTEXITCODE -ne 0) { throw "the draft release was not created" }
-          gh release edit "v$env:VERSION" --draft=false --latest
+          gh release edit "v$env:VERSION" --draft=false
           if ($LASTEXITCODE -ne 0) { throw "the release was not published" }
