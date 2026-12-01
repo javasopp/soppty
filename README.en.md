@@ -42,29 +42,25 @@ The [latest release](https://github.com/javasopp/soppty/releases/latest) ships
 a one-click installer and a portable copy:
 
 - **One-click installer (recommended)**: download
-  `soppty-<version>-windows-amd64-setup.exe`, double-click it and approve the
-  single UAC prompt. It contains the signed MSIX and its certificate, imports
-  the certificate into the machine trust store, installs the MSIX and leaves
-  Soppty in the Start menu. **No manual certificate import and no separate MSIX
-  step.**
+  `soppty-<version>-windows-amd64-setup.exe` and choose an install directory.
+  **When a D: drive exists the default is `D:\soppty`**; otherwise it is
+  `%LOCALAPPDATA%\Programs\Soppty`. It creates Start menu and desktop
+  shortcuts plus an uninstall entry. No certificate and no separate MSIX step.
 - **Portable zip**: unpack it anywhere, run `soppty.exe`, no installer and no
   leftovers when the folder goes.
 
-The `.msix` and `.cer` on the release page are for advanced/debug use; a bare
-`.msix` still needs the certificate, so normal users should take the installer.
-The installer uses the project's self-signed certificate, so Windows SmartScreen
-may show "Unknown publisher"; choose More info → Run anyway once. That is not a
-certificate step and Windows will not ask you to import a certificate. A
-`.sha256` sits beside each file to check first. On macOS and Linux, build it as
-described below.
+The installer is a normal Windows program and does not open a terminal. Because
+the project does not have a commercial code-signing certificate yet, SmartScreen
+may show "Unknown publisher"; choose More info → Run anyway. On macOS and Linux,
+build it as described below.
 
 ## Updates
 
-Since 0.3.0 the app reads `latest.json` from the GitHub release, verifies every
-file's minisign signature and SHA-256, and then either replaces the portable
-executable after quitting or hands the signed MSIX to the Windows package
-manager and relaunches it. Moving from 0.2.x to 0.3.0 is a one-time manual
-download; later versions update in place.
+The app reads `latest.json` from the GitHub release, verifies every file's
+minisign signature and SHA-256, and replaces its own executable after quitting.
+Moving from 0.2.x or the 0.3.0 MSIX build to 0.3.1 needs one manual run of the
+new setup; it installs into the directory you choose and keeps user data in
+`%APPDATA%\soppty`. Later versions update in place.
 
 ## A look
 
@@ -100,10 +96,10 @@ extension, choose the reader.
   candidate the import asks about before putting it in the vault. Records of a
   protocol this program cannot carry are counted as skipped, and a private key is
   counted, never read.
-- **A one-click installer, an MSIX package and signed in-place updates.** The
-  installer trusts its bundled certificate and installs the package without a
-  manual certificate step; the signed `latest.json` lets both the portable and
-  the MSIX copy replace themselves from the application.
+- **A one-click installer with a directory picker and no terminal window.** It
+  defaults to `D:\soppty` when a D: drive exists, creates shortcuts and an
+  uninstall entry, and the Windows executable is built for the GUI subsystem. The
+  signed `latest.json` lets the installed and portable copies replace themselves.
 - The name, icon, bundle identifier, data directory and update feed are
   soppty's own; see `viva.toml`.
 
@@ -116,7 +112,7 @@ Requires Go 1.26 or newer. The UI framework is built from a sibling checkout:
 
 ```sh
 git clone https://github.com/vivaui/viva.git ../viva
-go build -o build/soppty ./cmd/soppty
+go build -ldflags "-H=windowsgui" -o build/soppty.exe ./cmd/soppty
 ```
 
 A development build adds the component gallery and uses a data directory of its

@@ -35,25 +35,25 @@ soppty（以及它衍生自的 Motty）用 Go 写在 [Viva](https://github.com/v
 
 [最新版本](https://github.com/javasopp/soppty/releases/latest)提供一键安装程序和绿色版：
 
-- **一键安装程序（推荐）**：下载 `soppty-<版本>-windows-amd64-setup.exe`，双击并同意一次
-  UAC。安装程序内置签名 MSIX 和证书，会自动把证书装入本机受信任根、安装 MSIX，然后
-  从开始菜单启动。**不需要手动导入证书，也不需要单独安装 MSIX。**
+- **一键安装程序（推荐）**：下载 `soppty-<版本>-windows-amd64-setup.exe`，双击后
+  选择安装目录。**如果电脑有 D 盘，默认目录是 `D:\soppty`**；否则默认
+  `%LOCALAPPDATA%\Programs\Soppty`。安装程序会创建开始菜单、桌面快捷方式和卸载项，
+  不需要证书，也不需要单独安装 MSIX。
 - **绿色版 zip**：解压到任意目录，运行 `soppty.exe`，不需要安装，删除目录即卸载。
 
-发布页里的 `.msix` 和 `.cer` 是高级/调试用途；直接安装 `.msix` 仍需要证书，普通用户
-请用一键安装程序。安装程序使用项目自签名证书，Windows SmartScreen 可能显示“未知
-发布者”，选择“更多信息 → 仍要运行”即可；这不是证书安装步骤，也不会再要求导入证书。
-发布页另附 `.sha256`，可以先核对再运行。macOS 与 Linux 请按下面的「构建」自行编译。
+安装程序是普通 Windows 程序，没有终端窗口。因为目前没有商业代码签名证书，Windows
+SmartScreen 可能提示“未知发布者”，选择“更多信息 → 仍要运行”即可。macOS 与 Linux
+请按下面的「构建」自行编译。
 
 ## 自动更新
 
 从 0.3.0 起，应用会读取 GitHub Release 里的 `latest.json`，校验每个包的
 minisign 签名和 SHA-256，然后：
 
-- 绿色版：退出后替换自己的 exe 并重启；
-- MSIX 版：退出后把新的签名 MSIX 交给 Windows 包管理器安装，再从开始菜单启动。
+- 安装版和绿色版都按绿色版方式更新：退出后替换安装目录里的 exe 并重启。
 
-从 0.2.x 升级到 0.3.0 需要手动下载一次；之后的版本可以在应用内完成。
+从 0.2.x 或 0.3.0 MSIX 版升级到 0.3.1 需要手动运行一次新的 `setup.exe`；它会把应用
+装到你选择的目录，用户数据仍在 `%APPDATA%\soppty`。之后的版本可以在应用内完成。
 
 ## 界面
 
@@ -81,8 +81,9 @@ MobaXterm、Xterminal、Xshell、FinalShell、SecureCRT、Tabby 和 WinSCP。Xte
 - **可以直接导入 Xterminal 的 JSON 导出。** 导入菜单里选 Xterminal 再选那个 `.json`
   文件：分组层级（`123/333`）会变成同样的分组树，明文口令会作为候选，在保存前询问
   是否存入保险库；RDP、VNC、Telnet 等本程序不支持的记录计为跳过，私钥只计数、不读取。
-- **一键安装程序、MSIX 和签名的自动更新。** 安装程序自动完成证书信任和 MSIX 安装；
-  更新源 `latest.json` 的每个文件都带 minisign 签名；绿色版和 MSIX 版都能在应用内替换。
+- **可选目录的一键安装和无终端启动。** 安装程序默认选 `D:\soppty`（没有 D 盘时用
+  用户目录），创建快捷方式和卸载项；Windows 版按 GUI 子系统构建，运行时不会弹出终端。
+  更新源 `latest.json` 的每个文件都带 minisign 签名，安装版和绿色版都能在应用内替换。
 - **名称、图标、bundle id、数据目录和更新源都是 soppty 自己的**，见 `viva.toml`。
 
 其余功能与 fork 时的上游 Motty 一致（提交 `e67d5464`）。
@@ -93,7 +94,7 @@ MobaXterm、Xterminal、Xshell、FinalShell、SecureCRT、Tabby 和 WinSCP。Xte
 
 ```sh
 git clone https://github.com/vivaui/viva.git ../viva
-go build -o build/soppty ./cmd/soppty
+go build -ldflags "-H=windowsgui" -o build/soppty.exe ./cmd/soppty
 ```
 
 开发版多一个组件画廊，并使用独立的数据目录：

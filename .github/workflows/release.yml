@@ -62,10 +62,8 @@ jobs:
         shell: pwsh
         env:
           UPDATE_KEY: ${{ secrets.SOPPTY_UPDATE_SIGNING_KEY }}
-          WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
-          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
         run: |
-          $signed = $env:UPDATE_KEY -and $env:WINDOWS_CERT -and $env:WINDOWS_CERT_PASSWORD
+          $signed = [bool]$env:UPDATE_KEY
           "signed=$($signed.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           if (-not $signed) {
             Write-Warning "Signing secrets are not configured; publishing the signed assets from the release-assets branch instead."
@@ -85,11 +83,9 @@ jobs:
           $name = "soppty-$env:VERSION-windows-amd64"
           $required = @(
             "release-assets/$env:VERSION/$name.zip",
-            "release-assets/$env:VERSION/$name.msix",
             "release-assets/$env:VERSION/$name-setup.exe",
             "release-assets/$env:VERSION/latest.json",
-            "release-assets/$env:VERSION/SIGNATURES",
-            "release-assets/$env:VERSION/$name.cer"
+            "release-assets/$env:VERSION/SIGNATURES"
           )
           foreach ($file in $required) {
             if (-not (Test-Path $file)) { throw "$file is missing from release-assets/$env:VERSION" }
@@ -105,23 +101,7 @@ jobs:
 
       - name: Build
         if: steps.signing.outputs.signed == 'true'
-        run: go build -trimpath -ldflags "-s -w" -o build/soppty.exe ./cmd/soppty
-
-      - name: Sign the executable
-        if: steps.signing.outputs.signed == 'true'
-        shell: pwsh
-        env:
-          WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
-          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $pfx = Join-Path $env:RUNNER_TEMP 'soppty-code-signing.pfx'
-          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String(($env:WINDOWS_CERT -replace '\s','')))
-          $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($pfx, $env:WINDOWS_CERT_PASSWORD)
-          $signtool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1).FullName
-          if (-not $signtool) { throw "signtool.exe was not found" }
-          & $signtool sign /fd SHA256 /f $pfx /p $env:WINDOWS_CERT_PASSWORD /tr http://timestamp.digicert.com /td SHA256 build/soppty.exe
-          if ($LASTEXITCODE -ne 0) { throw "signtool failed" }
+        run: go build -trimpath -ldflags "-s -w -H=windowsgui" -o build/soppty.exe ./cmd/soppty
 
       - name: Package the portable copy
         if: steps.signing.outputs.signed == 'true'
@@ -138,55 +118,24 @@ jobs:
           $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
           Set-Content "dist/$name.zip.sha256" "$hash  $name.zip" -Encoding ascii
 
-      - name: Build and sign the MSIX
+      - name: Build the one-click installer
         if: steps.signing.outputs.signed == 'true'
         shell: pwsh
         env:
           VERSION: ${{ steps.release.outputs.version }}
-          WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
-          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
         run: |
           $ErrorActionPreference = 'Stop'
-          $pfx = Join-Path $env:RUNNER_TEMP 'soppty-code-signing.pfx'
-          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String(($env:WINDOWS_CERT -replace '\s','')))
-          $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($pfx, $env:WINDOWS_CERT_PASSWORD)
-          $publisher = $cert.Subject
-          $name = "soppty-$env:VERSION-windows-amd64"
-          go run ./tools/msix -exe build/soppty.exe -version $env:VERSION -assets assets/icon.png -out "dist/$name.msix" -publisher $publisher -pfx $pfx -password $env:WINDOWS_CERT_PASSWORD
-          if ($LASTEXITCODE -ne 0) { throw "the MSIX build failed" }
-          $hash = (Get-FileHash "dist/$name.msix" -Algorithm SHA256).Hash.ToLower()
-          Set-Content "dist/$name.msix.sha256" "$hash  $name.msix" -Encoding ascii
-          [IO.File]::WriteAllBytes("dist/$name.cer", $cert.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert))
-
-      - name: Build and sign the one-click installer
-        if: steps.signing.outputs.signed == 'true'
-        shell: pwsh
-        env:
-          VERSION: ${{ steps.release.outputs.version }}
-          WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
-          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $pfx = Join-Path $env:RUNNER_TEMP 'soppty-code-signing.pfx'
-          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String(($env:WINDOWS_CERT -replace '\s','')))
-          $signtool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1).FullName
-          if (-not $signtool) { throw "signtool.exe was not found" }
           $name = "soppty-$env:VERSION-windows-amd64"
           $payload = "cmd/soppty-setup/payload"
           try {
             Remove-Item -Recurse -Force $payload -ErrorAction SilentlyContinue
             New-Item -ItemType Directory -Force $payload | Out-Null
-            Copy-Item "dist/$name.msix" "$payload/soppty.msix"
-            Copy-Item "dist/$name.cer" "$payload/soppty.cer"
-            go build -tags setupbundle -trimpath -ldflags "-s -w -H=windowsgui" -o "dist/$name-setup.exe" ./cmd/soppty-setup
+            Copy-Item "dist/$name.zip" "$payload/soppty.zip"
+            go build -tags setupbundle -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$env:VERSION" -o "dist/$name-setup.exe" ./cmd/soppty-setup
             if ($LASTEXITCODE -ne 0) { throw "the one-click installer build failed" }
           } finally {
             Remove-Item -Recurse -Force $payload -ErrorAction SilentlyContinue
           }
-          & $signtool sign /fd SHA256 /f $pfx /p $env:WINDOWS_CERT_PASSWORD /tr http://timestamp.digicert.com /td SHA256 "dist/$name-setup.exe"
-          if ($LASTEXITCODE -ne 0) { throw "the installer could not be signed" }
-          $hash = (Get-FileHash "dist/$name-setup.exe" -Algorithm SHA256).Hash.ToLower()
-          Set-Content "dist/$name-setup.exe.sha256" "$hash  $name-setup.exe" -Encoding ascii
 
       - name: Sign the release feed
         if: steps.signing.outputs.signed == 'true'
@@ -221,10 +170,9 @@ jobs:
           $name = "soppty-$env:VERSION-windows-amd64"
           $notes = "docs/releases/$env:VERSION.md"
           $assets = @(
-            "dist/$name.zip", "dist/$name.zip.sha256",
-            "dist/$name.msix", "dist/$name.msix.sha256", "dist/$name.cer",
-            "dist/$name-setup.exe", "dist/$name-setup.exe.sha256",
-            "dist/latest.json", "dist/SIGNATURES"
+            "dist/$name-setup.exe",
+            "dist/$name.zip",
+            "dist/latest.json"
           )
           $ghArgs = @()
           if (Test-Path $notes) { $ghArgs += @('--notes-file', $notes) } else { $ghArgs += '--generate-notes' }
