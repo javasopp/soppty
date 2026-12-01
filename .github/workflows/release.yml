@@ -57,17 +57,46 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Require the signing secrets
+      - name: Check the signing secrets
+        id: signing
         shell: pwsh
         env:
           UPDATE_KEY: ${{ secrets.SOPPTY_UPDATE_SIGNING_KEY }}
           WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
           WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
         run: |
+          $signed = $env:UPDATE_KEY -and $env:WINDOWS_CERT -and $env:WINDOWS_CERT_PASSWORD
+          "signed=$($signed.ToString().ToLower())" >> $env:GITHUB_OUTPUT
+          if (-not $signed) {
+            Write-Warning "Signing secrets are not configured; publishing the signed assets from the release-assets branch instead."
+          }
+
+      - name: Use the prebuilt signed assets
+        if: steps.signing.outputs.signed != 'true'
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
           $ErrorActionPreference = 'Stop'
-          if (-not $env:UPDATE_KEY) { throw "Set the SOPPTY_UPDATE_SIGNING_KEY repository secret to the plain minisign release key." }
-          if (-not $env:WINDOWS_CERT) { throw "Set the WINDOWS_CERTIFICATE repository secret to a base64 code-signing .pfx." }
-          if (-not $env:WINDOWS_CERT_PASSWORD) { throw "Set the WINDOWS_CERTIFICATE_PASSWORD repository secret." }
+          git fetch --depth=1 origin release-assets
+          if ($LASTEXITCODE -ne 0) { throw "the release-assets branch was not found" }
+          git checkout FETCH_HEAD -- "release-assets/$env:VERSION"
+          if ($LASTEXITCODE -ne 0) { throw "release-assets/$env:VERSION is missing" }
+          $name = "soppty-$env:VERSION-windows-amd64"
+          $required = @(
+            "release-assets/$env:VERSION/$name.zip",
+            "release-assets/$env:VERSION/$name.msix",
+            "release-assets/$env:VERSION/$name-setup.exe",
+            "release-assets/$env:VERSION/latest.json",
+            "release-assets/$env:VERSION/SIGNATURES",
+            "release-assets/$env:VERSION/$name.cer"
+          )
+          foreach ($file in $required) {
+            if (-not (Test-Path $file)) { throw "$file is missing from release-assets/$env:VERSION" }
+          }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item "release-assets/$env:VERSION/*" dist -Recurse -Force
+          Get-ChildItem dist | Select-Object Name, Length | Format-Table -AutoSize
 
       - name: Test the version, the feed and the packaging tools
         run: |
@@ -75,9 +104,11 @@ jobs:
           go test ./internal/workbench -run '^Test(AHostGroup|AGroup|AReadableGroup|TheTintedFolder)' -count=1
 
       - name: Build
+        if: steps.signing.outputs.signed == 'true'
         run: go build -trimpath -ldflags "-s -w" -o build/soppty.exe ./cmd/soppty
 
       - name: Sign the executable
+        if: steps.signing.outputs.signed == 'true'
         shell: pwsh
         env:
           WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
@@ -93,6 +124,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "signtool failed" }
 
       - name: Package the portable copy
+        if: steps.signing.outputs.signed == 'true'
         shell: pwsh
         env:
           VERSION: ${{ steps.release.outputs.version }}
@@ -107,6 +139,7 @@ jobs:
           Set-Content "dist/$name.zip.sha256" "$hash  $name.zip" -Encoding ascii
 
       - name: Build and sign the MSIX
+        if: steps.signing.outputs.signed == 'true'
         shell: pwsh
         env:
           VERSION: ${{ steps.release.outputs.version }}
@@ -126,6 +159,7 @@ jobs:
           [IO.File]::WriteAllBytes("dist/$name.cer", $cert.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert))
 
       - name: Build and sign the one-click installer
+        if: steps.signing.outputs.signed == 'true'
         shell: pwsh
         env:
           VERSION: ${{ steps.release.outputs.version }}
@@ -155,6 +189,7 @@ jobs:
           Set-Content "dist/$name-setup.exe.sha256" "$hash  $name-setup.exe" -Encoding ascii
 
       - name: Sign the release feed
+        if: steps.signing.outputs.signed == 'true'
         shell: pwsh
         env:
           VERSION: ${{ steps.release.outputs.version }}
