@@ -35,11 +35,11 @@ soppty（以及它衍生自的 Motty）用 Go 写在 [Viva](https://github.com/v
 
 [最新版本](https://github.com/javasopp/soppty/releases/latest)提供一键安装程序和绿色版：
 
-- **一键安装程序（推荐）**：下载 `soppty-<版本>-windows-amd64-setup.exe`，双击后
-  进入完整安装向导：欢迎、许可协议、安装目录、开始菜单文件夹、准备安装、安装进度、
-  安装完成。**如果电脑有 D 盘，默认目录是 `D:\soppty`**；否则默认
-  `%LOCALAPPDATA%\Programs\Soppty`。安装程序会创建开始菜单、桌面快捷方式和卸载项，
-  不需要证书，也不需要单独安装 MSIX。只有点“完成”后，主程序才会在安装窗口关闭后启动。
+- **一键安装程序（推荐）**：下载 `soppty-<版本>-windows-amd64-setup.exe`。它使用
+  与 Motty 相同的 NSIS/MUI2 安装流程：欢迎 → 选择安装目录 → 安装 → 完成。
+  **如果电脑有 D 盘，默认目录是 `D:\soppty`**；否则默认
+  `%LOCALAPPDATA%\Programs\Soppty`。完成页可以勾选“运行 Soppty”和
+  “创建桌面快捷方式”；安装窗口关闭后主程序才启动。不需要证书，也没有 MSIX。
 - **绿色版 zip**：解压到任意目录，运行 `soppty.exe`，不需要安装，删除目录即卸载。
 
 安装程序是普通 Windows 程序，没有终端窗口。因为目前没有商业代码签名证书，Windows
@@ -53,7 +53,7 @@ minisign 签名和 SHA-256，然后：
 
 - 安装版和绿色版都按绿色版方式更新：退出后替换安装目录里的 exe 并重启。
 
-从 0.2.x 或 0.3.0 MSIX 版升级到 0.3.3 需要手动运行一次新的 `setup.exe`；它会把应用
+从 0.2.x 或 0.3.0 MSIX 版升级到 0.3.4 需要手动运行一次新的 `setup.exe`；它会把应用
 装到你选择的目录，用户数据仍在 `%APPDATA%\soppty`。之后的版本可以在应用内完成。
 
 ## 界面
@@ -82,9 +82,9 @@ MobaXterm、Xterminal、Xshell、FinalShell、SecureCRT、Tabby 和 WinSCP。Xte
 - **可以直接导入 Xterminal 的 JSON 导出。** 导入菜单里选 Xterminal 再选那个 `.json`
   文件：分组层级（`123/333`）会变成同样的分组树，明文口令会作为候选，在保存前询问
   是否存入保险库；RDP、VNC、Telnet 等本程序不支持的记录计为跳过，私钥只计数、不读取。
-- **完整安装向导和无终端启动。** 安装程序默认选 `D:\soppty`（没有 D 盘时用
-  用户目录），可以选择开始菜单文件夹、桌面快捷方式；Windows 版按 GUI 子系统构建，
-  运行时不会弹出终端。更新源 `latest.json` 的每个文件都带 minisign 签名，安装版和
+- **与 Motty 相同的 NSIS/MUI2 安装向导和无终端启动。** 安装程序默认选
+  `D:\soppty`（没有 D 盘时用用户目录），完成页可创建桌面快捷方式并在关闭安装器
+  后启动；Windows 版按 GUI 子系统构建，运行时不会弹出终端。更新源 `latest.json` 的每个文件都带 minisign 签名，安装版和
   绿色版都能在应用内替换。
 - **没有分组的主机放在根目录。** 新建时不选分组，主机直接显示在主机树根目录；
   分组选择器提供“不分组（根目录）”。从分组右键新建主机仍会预填该分组。

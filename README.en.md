@@ -42,12 +42,12 @@ The [latest release](https://github.com/javasopp/soppty/releases/latest) ships
 a one-click installer and a portable copy:
 
 - **One-click installer (recommended)**: download
-  `soppty-<version>-windows-amd64-setup.exe` for the full wizard: welcome,
-  license, install directory, Start menu folder, ready, progress and finish.
-  **When a D: drive exists the default is `D:\soppty`**; otherwise it is
-  `%LOCALAPPDATA%\Programs\Soppty`. It creates Start menu and desktop
-  shortcuts plus an uninstall entry, with no certificate or separate MSIX step.
-  The app starts only after the installer window closes, from the finish page.
+  `soppty-<version>-windows-amd64-setup.exe`. It uses the same NSIS/MUI2 flow
+  as Motty: welcome → install directory → files → finish. **When a D: drive
+  exists the default is `D:\soppty`**; otherwise it is
+  `%LOCALAPPDATA%\Programs\Soppty`. The finish page offers "Run Soppty" and
+  "Create a desktop shortcut"; the app starts after the installer window closes.
+  No certificate and no MSIX.
 - **Portable zip**: unpack it anywhere, run `soppty.exe`, no installer and no
   leftovers when the folder goes.
 
@@ -60,7 +60,7 @@ build it as described below.
 
 The app reads `latest.json` from the GitHub release, verifies every file's
 minisign signature and SHA-256, and replaces its own executable after quitting.
-Moving from 0.2.x or the 0.3.0 MSIX build to 0.3.3 needs one manual run of the
+Moving from 0.2.x or the 0.3.0 MSIX build to 0.3.4 needs one manual run of the
 new setup; it installs into the directory you choose and keeps user data in
 `%APPDATA%\soppty`. Later versions update in place.
 
@@ -98,9 +98,10 @@ extension, choose the reader.
   candidate the import asks about before putting it in the vault. Records of a
   protocol this program cannot carry are counted as skipped, and a private key is
   counted, never read.
-- **A full installer wizard and no terminal window.** It defaults to
-  `D:\soppty` when a D: drive exists, supports a Start menu folder and desktop
-  shortcut, and the Windows executable is built for the GUI subsystem.
+- **The same NSIS/MUI2 installer flow as Motty, with no terminal window.** It
+  defaults to `D:\soppty` when a D: drive exists; the finish page can create a
+  desktop shortcut and start the app after the installer closes. The Windows
+  executable is built for the GUI subsystem.
 - **Ungrouped hosts stay at the root.** A new host without a group is listed at
   the root of the host tree, and the group picker has an explicit "No group
   (root)" entry. Creating from a group context still prefills that group.
