@@ -125,6 +125,9 @@ func defaultShortcuts() shortcutMap {
 	shortcuts.chords.Set(shortcutLocalTerminal, keymap.Chord{Modifiers: primary | gfx.ModifierShift, Char: 't'})
 	shortcuts.chords.Set(shortcutDuplicateTerminal, keymap.Chord{Modifiers: gfx.ModifierAlt | gfx.ModifierShift, Char: 't'})
 	shortcuts.chords.Set(shortcutCloseTab, keymap.Chord{Modifiers: primary, Char: 'w'})
+	// Alt+W is a second, Windows-style close chord. It is an extra binding so
+	// the primary Command/Ctrl+W stays the one the menus and hints name.
+	shortcuts.addBinding(shortcutCloseTab, keymap.Chord{Modifiers: gfx.ModifierAlt, Char: 'w'})
 	// Control+Tab is how browsers, VS Code and Windows Terminal switch tabs on
 	// every platform, the Mac included, where Command+Tab is the system's.
 	shortcuts.chords.Set(shortcutNextTab, keymap.Chord{Modifiers: gfx.ModifierControl, Key: gfx.KeyTab})

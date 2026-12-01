@@ -624,6 +624,7 @@ var TraditionalMessages = Messages{
 	HostPasswordNotCarried:               "密碼庫尚未解鎖，未能帶上已儲存的密碼",
 	FieldGroup:                           "群組",
 	FieldGroupPlaceholder:                "選擇或建立群組",
+	HostGroupNone:                        "不分組（根目錄）",
 	FieldEncoding:                        "遠端字元編碼",
 	FieldEncodingPlaceholder:             "搜尋編碼…",
 	HostEncodingsEmpty:                   "沒有符合的編碼",

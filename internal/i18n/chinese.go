@@ -624,6 +624,7 @@ var ChineseMessages = Messages{
 	HostPasswordNotCarried:               "密码库尚未解锁，未能带上已保存的密码",
 	FieldGroup:                           "分组",
 	FieldGroupPlaceholder:                "选择或创建分组",
+	HostGroupNone:                        "不分组（根目录）",
 	FieldEncoding:                        "远端字符编码",
 	FieldEncodingPlaceholder:             "搜索编码…",
 	HostEncodingsEmpty:                   "没有匹配的编码",

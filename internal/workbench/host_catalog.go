@@ -540,6 +540,17 @@ func (state *State) appendHostTreeRows(rows []hostTreeRow, visible []int, words 
 	var appendGroup func(groupIndex int)
 	appendGroup = func(groupIndex int) {
 		group := state.hostGroups[groupIndex]
+		if group.Name == "" {
+			// Hosts without a group are not a group of their own: list them at
+			// the root, outside every folder, rather than under a blank header.
+			for _, hostIndex := range visible {
+				if strings.TrimSpace(state.hosts[hostIndex].Group) != "" {
+					continue
+				}
+				rows = append(rows, hostTreeRow{Kind: hostTreeHost, GroupIndex: groupIndex, HostIndex: hostIndex, Depth: 0})
+			}
+			return
+		}
 		matched := 0
 		for _, hostIndex := range visible {
 			if hostGroupWithin(strings.TrimSpace(state.hosts[hostIndex].Group), group.Name) {

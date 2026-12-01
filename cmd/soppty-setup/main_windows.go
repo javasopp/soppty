@@ -29,7 +29,7 @@ var payload []byte
 var installScript []byte
 
 // version is replaced by the release build with -X main.version.
-var version = "0.3.1"
+var version = "0.3.2"
 
 func main() {
 	self, err := os.Executable()
@@ -53,6 +53,7 @@ func main() {
 	if err := os.WriteFile(scriptPath, installScript, 0o600); err != nil {
 		fail(err)
 	}
+	launchFile := filepath.Join(temp, "launch.txt")
 
 	powershell := filepath.Join(os.Getenv("SystemRoot"), "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
 	args := []string{
@@ -61,6 +62,7 @@ func main() {
 		"-PayloadDir", payloadDir,
 		"-Version", version,
 		"-SetupPath", self,
+		"-LaunchFile", launchFile,
 	}
 	if dir != "" {
 		args = append(args, "-Dir", dir)
@@ -78,6 +80,17 @@ func main() {
 			os.Exit(exit.ExitCode())
 		}
 		fail(err)
+	}
+	// The wizard writes the executable here only on its finish page, after the
+	// user closes it. Starting the app here keeps the installer window closed
+	// before the main window appears.
+	if target, err := os.ReadFile(launchFile); err == nil {
+		exe := strings.TrimSpace(string(target))
+		if exe != "" {
+			launch := exec.Command(exe)
+			launch.Dir = filepath.Dir(exe)
+			_ = launch.Start()
+		}
 	}
 }
 

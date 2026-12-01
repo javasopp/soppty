@@ -600,6 +600,7 @@ type Messages struct {
 	HostPasswordNotCarried  string
 	FieldGroup              string
 	FieldGroupPlaceholder   string
+	HostGroupNone           string
 	// Encoding is the remote charset of a connection's shell; see the searchable
 	// picker in the New/Edit Host dialog.
 	FieldEncoding                        string

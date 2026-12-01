@@ -624,6 +624,7 @@ var EnglishMessages = Messages{
 	HostPasswordNotCarried:               "its saved password was not carried over because the password vault is not unlocked",
 	FieldGroup:                           "Group",
 	FieldGroupPlaceholder:                "Select or create a group",
+	HostGroupNone:                        "No group (root)",
 	FieldEncoding:                        "Remote encoding",
 	FieldEncodingPlaceholder:             "Search encodings…",
 	HostEncodingsEmpty:                   "No matching encoding",

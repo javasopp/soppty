@@ -109,6 +109,23 @@ func TestControlWOnlyYieldsWhenTheTerminalOwnsTheKey(t *testing.T) {
 	}
 }
 
+func TestAltWIsASecondCloseChord(t *testing.T) {
+	state := newTestState(t, testOptions(t))
+	chord := keymap.Chord{Modifiers: gfx.ModifierAlt, Char: 'w'}
+	if got := state.shortcuts.actionFor(chord); got != shortcutCloseTab {
+		t.Fatalf("Alt+W action = %v, want close tab", got)
+	}
+	var found bool
+	for _, bound := range state.shortcuts.bindings(shortcutCloseTab) {
+		if bound == chord {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("Close Tab bindings = %+v, want Alt+W included", state.shortcuts.bindings(shortcutCloseTab))
+	}
+}
+
 func TestCommandWClosesAConnectingTab(t *testing.T) {
 	world, options := newWorld(t)
 	state := newTestState(t, options)

@@ -1538,6 +1538,9 @@ func (shortcuts *shortcutMap) fillDefaultShortcuts(specified [shortcutActionCoun
 		}
 		shortcuts.bind(action, chord)
 	}
+	if !specified[shortcutCloseTab] {
+		shortcuts.addBinding(shortcutCloseTab, keymap.Chord{Modifiers: gfx.ModifierAlt, Char: 'w'})
+	}
 	shortcuts.refreshLabels()
 }
 

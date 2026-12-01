@@ -42,10 +42,12 @@ The [latest release](https://github.com/javasopp/soppty/releases/latest) ships
 a one-click installer and a portable copy:
 
 - **One-click installer (recommended)**: download
-  `soppty-<version>-windows-amd64-setup.exe` and choose an install directory.
+  `soppty-<version>-windows-amd64-setup.exe` for the full wizard: welcome,
+  license, install directory, Start menu folder, ready, progress and finish.
   **When a D: drive exists the default is `D:\soppty`**; otherwise it is
   `%LOCALAPPDATA%\Programs\Soppty`. It creates Start menu and desktop
-  shortcuts plus an uninstall entry. No certificate and no separate MSIX step.
+  shortcuts plus an uninstall entry, with no certificate or separate MSIX step.
+  The app starts only after the installer window closes, from the finish page.
 - **Portable zip**: unpack it anywhere, run `soppty.exe`, no installer and no
   leftovers when the folder goes.
 
@@ -58,7 +60,7 @@ build it as described below.
 
 The app reads `latest.json` from the GitHub release, verifies every file's
 minisign signature and SHA-256, and replaces its own executable after quitting.
-Moving from 0.2.x or the 0.3.0 MSIX build to 0.3.1 needs one manual run of the
+Moving from 0.2.x or the 0.3.0 MSIX build to 0.3.2 needs one manual run of the
 new setup; it installs into the directory you choose and keeps user data in
 `%APPDATA%\soppty`. Later versions update in place.
 
@@ -96,10 +98,13 @@ extension, choose the reader.
   candidate the import asks about before putting it in the vault. Records of a
   protocol this program cannot carry are counted as skipped, and a private key is
   counted, never read.
-- **A one-click installer with a directory picker and no terminal window.** It
-  defaults to `D:\soppty` when a D: drive exists, creates shortcuts and an
-  uninstall entry, and the Windows executable is built for the GUI subsystem. The
-  signed `latest.json` lets the installed and portable copies replace themselves.
+- **A full installer wizard and no terminal window.** It defaults to
+  `D:\soppty` when a D: drive exists, supports a Start menu folder and desktop
+  shortcut, and the Windows executable is built for the GUI subsystem.
+- **Ungrouped hosts stay at the root.** A new host without a group is listed at
+  the root of the host tree, and the group picker has an explicit "No group
+  (root)" entry. Creating from a group context still prefills that group.
+- **Alt+W closes a tab.** Ctrl+W / Command+W remains the primary shortcut.
 - The name, icon, bundle identifier, data directory and update feed are
   soppty's own; see `viva.toml`.
 

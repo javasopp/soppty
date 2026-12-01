@@ -48,7 +48,8 @@ func (state *State) hostGroupPicker() *hostGroupPicker {
 		// flat search over full paths.
 		p.control.Separator = "/"
 		p.control.SetValidateCreate(validHostGroup)
-		options := make([]components.SingleSelectOption, 0, len(state.hostGroups))
+		options := make([]components.SingleSelectOption, 0, len(state.hostGroups)+1)
+		options = append(options, components.SingleSelectOption{Value: "", Label: state.messages.HostGroupNone})
 		for _, group := range state.hostGroups {
 			if group.Name != "" {
 				options = append(options, components.SingleSelectOption{Value: group.Name})
@@ -107,7 +108,14 @@ func (state *State) clickHostGroupPicker(id gfx.ID) bool {
 	case id == hitHostGroupPickerDismiss:
 		p.control.Open = false
 	case id.Scope() == hitHostGroupChoices:
-		p.control.Choose(item(id))
+		index := item(id)
+		if index >= 0 && index < len(p.control.Options) && p.control.Options[index].Value == "" {
+			// The root entry is not a group name. Choose() rejects an empty
+			// value, so clear the field: this is the explicit "no group" choice.
+			p.control.Clear()
+		} else {
+			p.control.Choose(index)
+		}
 		state.syncHostGroup()
 	default:
 		return false
