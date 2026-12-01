@@ -244,6 +244,19 @@ func TestOnlyAStandardUserInstallationReplacesItself(t *testing.T) {
 	}
 }
 
+// An MSIX copy lives under WindowsApps, which the application cannot write.
+// The package manager owns it, so Detect asks for that route first.
+func TestAnMSIXInstallIsReplacedByThePackageManager(t *testing.T) {
+	exe := `C:\Program Files\WindowsApps\dev.soppty.app_0.3.0.0_x64__abc\soppty.exe`
+	install, why := Detect(exe, Env{GOOS: "windows", Packaged: true})
+	if why != ReasonNone || install.Kind != KindMSIX {
+		t.Fatalf("install %+v, reason %v", install, why)
+	}
+	if got := install.Package(); got != update.PackageMSIX {
+		t.Fatalf("package %v, want MSIX", got)
+	}
+}
+
 func TestCustomWindowsInstallsUseRegistrationAndWriteAccess(t *testing.T) {
 	base := t.TempDir()
 	local := filepath.Join(base, "AppData", "Local")

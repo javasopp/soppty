@@ -1,6 +1,15 @@
-# Builds the Windows package for a tag and publishes it. The runner's own
-# GITHUB_TOKEN is the credential, so a release needs no secret: pushing a v*
-# tag is the whole of it. A person can also run it by hand for an existing tag.
+# Builds the signed Windows packages for a tag and publishes them. Pushing a
+# v* tag is the whole of it; a person can also run it by hand for an existing
+# tag. The runner's GITHUB_TOKEN publishes the release.
+#
+# Required secrets:
+#   SOPPTY_UPDATE_SIGNING_KEY     the plain minisign release key
+#   WINDOWS_CERTIFICATE           the code-signing .pfx, base64
+#   WINDOWS_CERTIFICATE_PASSWORD  its password
+#
+# The update key signs every package and latest.json's per-file signatures; the
+# certificate signs the executable and the MSIX package, and its subject is the
+# publisher in the MSIX manifest.
 name: Release
 
 on:
@@ -20,10 +29,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
-      # A manual run names its tag; a tag push already carries it in the ref.
-      # The resolved values feed the steps below so the two ways of starting a
-      # release cannot disagree about the version.
       - name: Resolve the tag
         id: release
         shell: pwsh
@@ -35,9 +43,8 @@ jobs:
           $tag = $tag.Trim()
           if (-not $tag.StartsWith('v')) { $tag = "v$tag" }
           if ($tag -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') {
-            throw "$tag is not a release tag like v0.2.1"
+            throw "$tag is not a release tag like v0.3.0"
           }
-          "tag=$tag" >> $env:GITHUB_OUTPUT
           "version=$($tag.Substring(1))" >> $env:GITHUB_OUTPUT
 
       # The UI framework is a replace directive to a sibling checkout; see the
@@ -50,15 +57,42 @@ jobs:
           go-version-file: go.mod
           cache: true
 
-      - name: Test the version and the group colours
+      - name: Require the signing secrets
+        shell: pwsh
+        env:
+          UPDATE_KEY: ${{ secrets.SOPPTY_UPDATE_SIGNING_KEY }}
+          WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
         run: |
-          go test ./internal/update -count=1
+          $ErrorActionPreference = 'Stop'
+          if (-not $env:UPDATE_KEY) { throw "Set the SOPPTY_UPDATE_SIGNING_KEY repository secret to the plain minisign release key." }
+          if (-not $env:WINDOWS_CERT) { throw "Set the WINDOWS_CERTIFICATE repository secret to a base64 code-signing .pfx." }
+          if (-not $env:WINDOWS_CERT_PASSWORD) { throw "Set the WINDOWS_CERTIFICATE_PASSWORD repository secret." }
+
+      - name: Test the version, the feed and the packaging tools
+        run: |
+          go test ./internal/update ./internal/selfupdate ./tools/msix ./tools/releasefeed -count=1
           go test ./internal/workbench -run '^Test(AHostGroup|AGroup|AReadableGroup|TheTintedFolder)' -count=1
 
       - name: Build
         run: go build -trimpath -ldflags "-s -w" -o build/soppty.exe ./cmd/soppty
 
-      - name: Package
+      - name: Sign the executable
+        shell: pwsh
+        env:
+          WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pfx = Join-Path $env:RUNNER_TEMP 'soppty-code-signing.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String(($env:WINDOWS_CERT -replace '\s','')))
+          $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($pfx, $env:WINDOWS_CERT_PASSWORD)
+          $signtool = (Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1).FullName
+          if (-not $signtool) { throw "signtool.exe was not found" }
+          & $signtool sign /fd SHA256 /f $pfx /p $env:WINDOWS_CERT_PASSWORD /tr http://timestamp.digicert.com /td SHA256 build/soppty.exe
+          if ($LASTEXITCODE -ne 0) { throw "signtool failed" }
+
+      - name: Package the portable copy
         shell: pwsh
         env:
           VERSION: ${{ steps.release.outputs.version }}
@@ -71,6 +105,37 @@ jobs:
           Compress-Archive -Path "dist/$name/*" -DestinationPath "dist/$name.zip" -CompressionLevel Optimal
           $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
           Set-Content "dist/$name.zip.sha256" "$hash  $name.zip" -Encoding ascii
+
+      - name: Build and sign the MSIX
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          WINDOWS_CERT: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $pfx = Join-Path $env:RUNNER_TEMP 'soppty-code-signing.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String(($env:WINDOWS_CERT -replace '\s','')))
+          $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($pfx, $env:WINDOWS_CERT_PASSWORD)
+          $publisher = $cert.Subject
+          $name = "soppty-$env:VERSION-windows-amd64"
+          go run ./tools/msix -exe build/soppty.exe -version $env:VERSION -assets assets/icon.png -out "dist/$name.msix" -publisher $publisher -pfx $pfx -password $env:WINDOWS_CERT_PASSWORD
+          if ($LASTEXITCODE -ne 0) { throw "the MSIX build failed" }
+          $hash = (Get-FileHash "dist/$name.msix" -Algorithm SHA256).Hash.ToLower()
+          Set-Content "dist/$name.msix.sha256" "$hash  $name.msix" -Encoding ascii
+          [IO.File]::WriteAllBytes("dist/$name.cer", $cert.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert))
+
+      - name: Sign the release feed
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          UPDATE_KEY: ${{ secrets.SOPPTY_UPDATE_SIGNING_KEY }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $key = Join-Path $env:RUNNER_TEMP 'soppty-update-signing.key'
+          [IO.File]::WriteAllText($key, ($env:UPDATE_KEY -replace "`r`n", "`n"))
+          go run ./tools/releasefeed -dir dist -version $env:VERSION -key $key -notes "docs/releases/$env:VERSION.md" -out dist/latest.json -signatures dist/SIGNATURES
+          if ($LASTEXITCODE -ne 0) { throw "the signed feed was not made" }
           Get-ChildItem dist | Select-Object Name, Length | Format-Table -AutoSize
 
       - name: Publish
@@ -82,6 +147,11 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $name = "soppty-$env:VERSION-windows-amd64"
           $notes = "docs/releases/$env:VERSION.md"
+          $assets = @(
+            "dist/$name.zip", "dist/$name.zip.sha256",
+            "dist/$name.msix", "dist/$name.msix.sha256", "dist/$name.cer",
+            "dist/latest.json", "dist/SIGNATURES"
+          )
           $ghArgs = @()
           if (Test-Path $notes) { $ghArgs += @('--notes-file', $notes) } else { $ghArgs += '--generate-notes' }
-          gh release create "v$env:VERSION" "dist/$name.zip" "dist/$name.zip.sha256" --title "soppty v$env:VERSION" @ghArgs
+          gh release create "v$env:VERSION" @assets --title "soppty v$env:VERSION" @ghArgs

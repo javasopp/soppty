@@ -537,7 +537,7 @@ func newFakeRepository(t *testing.T) (*httptest.Server, *fakeRepository) {
 			write(401, map[string]string{"message": "Bad credentials"})
 			return
 		}
-		const file = "/api/v1/repos/alice/backups/contents/soppty/backup.sopptybak"
+		const file = "/api/v1/repos/alice/backups/contents/" + defaultSyncPath
 		var body struct {
 			Content string `json:"content"`
 			SHA     string `json:"sha"`

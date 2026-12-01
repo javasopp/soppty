@@ -122,7 +122,7 @@ func (updater *Updater) Prepare(ctx context.Context, client *http.Client, releas
 	switch install.Kind {
 	case KindMacApp:
 		want, err = macIdentity(ctx, install.Root)
-	case KindWindowsSetup, KindWindowsPortable:
+	case KindWindowsSetup, KindWindowsPortable, KindMSIX:
 		// A Windows installer may be unsigned: the release signature is what
 		// decides whether it can be installed. If this copy is signed, the new
 		// installer still has to be signed by the same subject.
@@ -190,6 +190,15 @@ func (updater *Updater) Prepare(ctx context.Context, client *http.Client, releas
 		}
 		staged.Path = app
 	case KindWindowsSetup:
+		if want.Subject != "" {
+			if err := verifyWindows(ctx, archive, want); err != nil {
+				return Staged{}, err
+			}
+		}
+		staged.Path = archive
+	case KindMSIX:
+		// The MSIX is installed by the package manager; it is the archive
+		// itself, and Add-AppxPackage checks the Authenticode signature again.
 		if want.Subject != "" {
 			if err := verifyWindows(ctx, archive, want); err != nil {
 				return Staged{}, err
@@ -329,6 +338,13 @@ func (updater *Updater) Launch(staged Staged, quit func()) error {
 		Kind: staged.Install.Kind, PID: os.Getpid(), Staged: staged.Path,
 		Version: staged.Version, Signature: staged.Signature,
 		Root: staged.Install.Root, Exe: exe, Dir: updater.Dir,
+	}
+	if staged.Install.Kind == KindMSIX {
+		// The helper runs outside the package and cannot ask for the family
+		// name itself; the running packaged copy knows it.
+		if aumid, err := currentPackageAUMID(); err == nil {
+			job.AUMID = aumid
+		}
 	}
 	cmd := exec.Command(helper, job.Arguments()...)
 	detach(cmd)

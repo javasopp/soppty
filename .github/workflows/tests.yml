@@ -47,7 +47,10 @@ jobs:
         run: go vet ./...
       - name: Test the packages this fork changes
         working-directory: soppty
-        run: go test ./internal/update ./internal/i18n ./internal/webdav ./internal/repofile ./internal/ai/probe ./tools/releaseprep -count=1
+        run: >-
+          go test ./internal/update ./internal/i18n ./internal/webdav ./internal/repofile
+          ./internal/ai/probe ./internal/selfupdate ./tools/releaseprep ./tools/msix
+          ./tools/releasefeed -count=1
       - name: Test the branded and coloured views
         working-directory: soppty
         run: >-

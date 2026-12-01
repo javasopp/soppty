@@ -425,13 +425,15 @@ func TestRemoteToolsManageContainers(t *testing.T) {
 	state, server, shell := openRemoteToolsDialog(t)
 	clickSettingsChoice(t, state, state.messages.Tools.RemoteTabContainers)
 	waitFor(t, state, func() bool { return !state.remote.loading && len(state.remote.rows) == 2 })
-	if state.remote.rows[0].cells[0] != "web" || server.ranPart("docker ps") != 1 {
-		t.Fatalf("rows %+v", state.remote.rows)
+	// The dialog opened on containers once before the helper switched to
+	// processes; coming back is the second read.
+	if count := server.ranPart("docker ps"); state.remote.rows[0].cells[0] != "web" || count != 2 {
+		t.Fatalf("rows %+v, docker ps count %d", state.remote.rows, count)
 	}
 	selectRemoteToolsRow(state, 1) // old-job, stopped
 	clickRemoteToolsAction(t, state, hitRemoteStart)
 	waitFor(t, state, func() bool {
-		return server.ranPart("docker start a1b2c3d4e5f6") == 1 && !state.remote.loading && server.ranPart("docker ps") == 2
+		return server.ranPart("docker start a1b2c3d4e5f6") == 1 && !state.remote.loading && server.ranPart("docker ps") == 3
 	})
 
 	clickRemoteToolsAction(t, state, hitRemoteRemove)

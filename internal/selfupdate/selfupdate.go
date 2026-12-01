@@ -27,6 +27,7 @@ const (
 	KindMacApp
 	KindWindowsSetup
 	KindWindowsPortable
+	KindMSIX
 	KindLinuxPrefix
 	KindLinuxDeb
 )
@@ -39,6 +40,8 @@ func (kind Kind) String() string {
 		return "windows-setup"
 	case KindWindowsPortable:
 		return "windows-portable"
+	case KindMSIX:
+		return "msix"
 	case KindLinuxPrefix:
 		return "linux-prefix"
 	case KindLinuxDeb:
@@ -48,7 +51,7 @@ func (kind Kind) String() string {
 }
 
 func parseKind(name string) Kind {
-	for _, kind := range []Kind{KindMacApp, KindWindowsSetup, KindWindowsPortable, KindLinuxPrefix, KindLinuxDeb} {
+	for _, kind := range []Kind{KindMacApp, KindWindowsSetup, KindWindowsPortable, KindMSIX, KindLinuxPrefix, KindLinuxDeb} {
 		if kind.String() == name {
 			return kind
 		}
@@ -96,11 +99,14 @@ type Env struct {
 	WindowsUserDir    string
 	WindowsMachineDir string
 	ScoopRoots        []string
-	Writable          func(dir string) bool
-	Exists            func(path string) bool
-	IsDir             func(path string) bool
-	DebInstalled      func(path string) bool
-	PolkitAvailable   func() bool
+	// Packaged is true when the program runs from an MSIX package, where the
+	// package manager owns the files.
+	Packaged        bool
+	Writable        func(dir string) bool
+	Exists          func(path string) bool
+	IsDir           func(path string) bool
+	DebInstalled    func(path string) bool
+	PolkitAvailable func() bool
 }
 
 // SystemEnv describes the machine this runs on.
@@ -127,7 +133,7 @@ func SystemEnv() Env {
 	}
 	return Env{
 		GOOS: runtime.GOOS, LocalAppData: os.Getenv("LOCALAPPDATA"), ProgramFiles: programFiles,
-		WindowsUserDir: userDir, WindowsMachineDir: machineDir, ScoopRoots: scoopRoots,
+		WindowsUserDir: userDir, WindowsMachineDir: machineDir, ScoopRoots: scoopRoots, Packaged: packagedApp(),
 		Writable: writable, Exists: exists, IsDir: isDir, DebInstalled: debInstalled, PolkitAvailable: polkitAvailable,
 	}
 }
@@ -196,6 +202,10 @@ func Detect(exe string, env Env) (Install, Reason) {
 		install.Kind, install.Root = KindMacApp, bundle
 	case "windows":
 		dir := filepath.Dir(exe)
+		if env.Packaged {
+			install.Kind, install.Root = KindMSIX, dir
+			return install, ReasonNone
+		}
 		if !strings.EqualFold(filepath.Base(exe), "soppty.exe") {
 			return install, ReasonNotUserInstall
 		}
@@ -266,6 +276,9 @@ func (install Install) Package() update.Package {
 	}
 	if install.Kind == KindWindowsPortable {
 		return update.PackagePortable
+	}
+	if install.Kind == KindMSIX {
+		return update.PackageMSIX
 	}
 	return update.PackageArchive
 }

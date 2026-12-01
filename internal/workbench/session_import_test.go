@@ -350,7 +350,7 @@ func TestImportGuideLinkOpensTheDocsAndKeepsTheChooserOpen(t *testing.T) {
 	state := newTestState(t, options)
 	state.Click(hitImportSessions)
 	state.Click(hitImportGuide)
-	if len(opened) != 1 || !strings.HasPrefix(opened[0], "https://github.com/javasopp/soppty/") {
+	if len(opened) != 1 || !strings.HasPrefix(opened[0], "https://github.com/javasopp/soppty#") {
 		t.Fatalf("opened %q", opened)
 	}
 	if state.modal != modalImportSessions {

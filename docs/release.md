@@ -1,5 +1,31 @@
 # Releasing Soppty
 
+## Windows release (this fork)
+
+This fork's Windows release is one workflow: pushing a `v<version>` tag runs
+`.github/workflows/release.yml`, which builds `soppty.exe`, a portable zip and
+an MSIX package, signs the executable and the MSIX with the code-signing
+certificate, writes a signed `latest.json` (with `SIGNATURES`) and publishes
+all of it to the GitHub release. The app reads that feed from
+`https://github.com/javasopp/soppty/releases/latest/download/latest.json`.
+
+The workflow needs three repository secrets before it will publish:
+
+| Secret | Contents |
+| --- | --- |
+| `SOPPTY_UPDATE_SIGNING_KEY` | the plain minisign private key whose public half is compiled into `internal/updatesign` |
+| `WINDOWS_CERTIFICATE` | a code-signing `.pfx`, base64-encoded |
+| `WINDOWS_CERTIFICATE_PASSWORD` | that `.pfx`'s password |
+
+The MSIX manifest's `Publisher` is the certificate's subject, so a certificate
+change means a new Publisher; Windows will ask users to trust the new
+certificate. The release also publishes the certificate as a `.cer` so a user
+can trust it before installing the MSIX.
+
+To try the workflow without a tag, run **Release** manually for an existing
+`vX.Y.Z` tag. The older sections below describe the upstream multi-platform
+release machinery; this fork does not run that machinery.
+
 A release is a version tag. The commit the tag points at carries the version bump
 and the release notes in `docs/releases/<version>.md`; the tag's body is those
 same notes. Pushing `v<version>` starts the release: a draft is created from the

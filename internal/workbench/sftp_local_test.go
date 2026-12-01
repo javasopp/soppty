@@ -33,6 +33,20 @@ func openLocalPane(t *testing.T, state *State, session *Session, dir string) *sf
 	return view
 }
 
+// A paint reads the state it shows; it must not walk the local directory
+// again every frame, because that drops the page's coverage state and makes a
+// large folder pay a filesystem scan per paint.
+func TestPaintingDoesNotRereadTheLocalDirectory(t *testing.T) {
+	state, session, _, _ := openTestSFTP(t)
+	view := openLocalPane(t, state, session, localFixture(t))
+	before := view.localSeq
+	paintLocalScope(state)
+	paintLocalScope(state)
+	if view.localSeq != before {
+		t.Fatalf("painting started local listing %d (was %d)", view.localSeq, before)
+	}
+}
+
 func TestLocalPaneOpensInTheConfiguredDownloadFolder(t *testing.T) {
 	state, session, _, _ := openTestSFTP(t)
 	destination := t.TempDir()

@@ -89,6 +89,42 @@ func TestPortableWindowsUsesTheSignedZipInsteadOfTheInstaller(t *testing.T) {
 	}
 }
 
+func TestMSIXPackageSelection(t *testing.T) {
+	for _, architecture := range []string{"amd64", "arm64"} {
+		stable := "soppty-windows-" + architecture + ".msix"
+		if got := StableNamePackage("windows", architecture, PackageMSIX); got != stable {
+			t.Fatalf("%s: %s", architecture, got)
+		}
+		body := `{"version":"1.2.3","tag":"v1.2.3","source":"https://github.com/javasopp/soppty/releases/tag/v1.2.3","files":[{"name":"` + stable + `","size":100,"sha256":"` + goodHash + `","signature":"c2ln"}]}`
+		server := mirrorServer(t, body)
+		release, err := latestMirrorPackage(context.Background(), server.Client(), server.URL, "windows", architecture, PackageMSIX)
+		server.Close()
+		if err != nil || release.Asset.Name != "soppty-1.2.3-windows-"+architecture+".msix" || release.Asset.Signature == "" {
+			t.Fatalf("%s: %+v, %v", architecture, release.Asset, err)
+		}
+	}
+	if StableNamePackage("windows", "386", PackageMSIX) != "" || StableNamePackage("linux", "amd64", PackageMSIX) != "" {
+		t.Fatal("off-platform MSIX package was offered")
+	}
+}
+
+// The GitHub latest.json sits under the repository's releases/latest/download
+// path; the asset it names is under releases/download/<tag>, not the mirror's
+// /releases/<tag> layout.
+func TestGitHubLatestFeedBuildsTheReleaseDownloadAddress(t *testing.T) {
+	body := `{"version":"1.2.3","tag":"v1.2.3","source":"https://github.com/javasopp/soppty/releases/tag/v1.2.3","files":[{"name":"soppty-windows-amd64.zip","size":100,"sha256":"` + goodHash + `","signature":"c2ln"}]}`
+	server := mirrorServer(t, body)
+	feed := server.URL + "/javasopp/soppty/releases/latest/download/latest.json"
+	release, err := latestMirrorPackage(context.Background(), server.Client(), feed, "windows", "amd64", PackagePortable)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := server.URL + "/javasopp/soppty/releases/download/v1.2.3/soppty-1.2.3-windows-amd64.zip"
+	if release.Asset.URL != want {
+		t.Fatalf("asset URL %q, want %q", release.Asset.URL, want)
+	}
+}
+
 func TestCurrentMatchesTheManifest(t *testing.T) {
 	data, err := os.ReadFile("../../viva.toml")
 	if os.IsNotExist(err) {

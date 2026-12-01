@@ -37,6 +37,8 @@ type Job struct {
 	Root string
 	// Exe is the program to start again.
 	Exe string
+	// AUMID is the packaged application's activation id, for KindMSIX.
+	AUMID string
 	// Dir is the updates directory: where a failure is written, and what is
 	// cleaned up afterwards.
 	Dir string
@@ -54,6 +56,9 @@ func (job Job) Arguments() []string {
 	if job.Kind == KindLinuxDeb {
 		args = append(args, "--version="+job.Version, "--signature="+job.Signature)
 	}
+	if job.AUMID != "" {
+		args = append(args, "--aumid="+job.AUMID)
+	}
 	return args
 }
 
@@ -70,6 +75,7 @@ func ParseJob(args []string) (Job, error) {
 	flags.StringVar(&job.Root, "root", "", "")
 	flags.StringVar(&job.Exe, "exe", "", "")
 	flags.StringVar(&job.Dir, "dir", "", "")
+	flags.StringVar(&job.AUMID, "aumid", "", "")
 	if err := flags.Parse(args); err != nil {
 		return Job{}, err
 	}
@@ -103,6 +109,8 @@ func (job Job) Run() error {
 		err = job.applyWindows()
 	case KindWindowsPortable:
 		err = job.applyPortable()
+	case KindMSIX:
+		err = job.applyMSIX()
 	case KindLinuxPrefix:
 		err = job.applyLinux()
 	case KindLinuxDeb:
@@ -152,6 +160,14 @@ func (job Job) start() error {
 		cmd = exec.Command("/usr/bin/open", job.Root)
 	case KindWindowsSetup, KindWindowsPortable:
 		cmd = exec.Command(filepath.Join(job.Root, filepath.Base(job.Exe)))
+	case KindMSIX:
+		// The helper runs detached, where the shell's own activation path is
+		// not dependable; activate the package through the Windows application
+		// activation manager instead.
+		if job.AUMID == "" {
+			return errors.New("selfupdate: the packaged application id is missing")
+		}
+		return activatePackagedApp(job.AUMID)
 	case KindLinuxDeb:
 		cmd = exec.Command(job.Exe)
 	default:

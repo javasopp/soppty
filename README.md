@@ -33,9 +33,23 @@ soppty（以及它衍生自的 Motty）用 Go 写在 [Viva](https://github.com/v
 
 ## 下载
 
-[最新版本](https://github.com/javasopp/soppty/releases/latest)提供 Windows 绿色版 zip：
-解压到任意目录，运行 `soppty.exe`，不需要安装，删除目录即卸载。发布页另附 `.sha256`，
-可以先核对再运行。macOS 与 Linux 请按下面的「构建」自行编译。
+[最新版本](https://github.com/javasopp/soppty/releases/latest)提供两种 Windows 安装方式：
+
+- **绿色版 zip**：解压到任意目录，运行 `soppty.exe`，不需要安装，删除目录即卸载。
+- **MSIX 安装包**：先安装发布页里的 `.cer` 证书（本地计算机 → 受信任的根证书颁发机构），
+  再双击 `.msix`；之后从开始菜单启动。MSIX 和绿色版使用同一个数据目录。
+
+发布页另附 `.sha256`，可以先核对再运行。macOS 与 Linux 请按下面的「构建」自行编译。
+
+## 自动更新
+
+从 0.3.0 起，应用会读取 GitHub Release 里的 `latest.json`，校验每个包的
+minisign 签名和 SHA-256，然后：
+
+- 绿色版：退出后替换自己的 exe 并重启；
+- MSIX 版：退出后把新的签名 MSIX 交给 Windows 包管理器安装，再从开始菜单启动。
+
+从 0.2.x 升级到 0.3.0 需要手动下载一次；之后的版本可以在应用内完成。
 
 ## 界面
 
@@ -63,6 +77,8 @@ MobaXterm、Xterminal、Xshell、FinalShell、SecureCRT、Tabby 和 WinSCP。Xte
 - **可以直接导入 Xterminal 的 JSON 导出。** 导入菜单里选 Xterminal 再选那个 `.json`
   文件：分组层级（`123/333`）会变成同样的分组树，明文口令会作为候选，在保存前询问
   是否存入保险库；RDP、VNC、Telnet 等本程序不支持的记录计为跳过，私钥只计数、不读取。
+- **MSIX 安装包和签名的自动更新。** 安装包由 Windows 包管理器管理，更新源
+  `latest.json` 的每个文件都带 minisign 签名；绿色版和 MSIX 版都能在应用内替换。
 - **名称、图标、bundle id、数据目录和更新源都是 soppty 自己的**，见 `viva.toml`。
 
 其余功能与 fork 时的上游 Motty 一致（提交 `e67d5464`）。

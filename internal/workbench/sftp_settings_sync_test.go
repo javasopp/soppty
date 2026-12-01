@@ -7,6 +7,7 @@ import "testing"
 // changes it everywhere. Paths stay with the computer they name.
 func TestFilePanelDisplayChoicesSyncToAnotherComputer(t *testing.T) {
 	server, _ := newFakeDAV(t)
+	sourceDirectory, targetDirectory := t.TempDir(), t.TempDir()
 	source, _, _ := backupTestState(t)
 	source.sftpWindowOrder = sftpRemoteLeft
 	source.sftpOpenMode = sftpOpenTab
@@ -14,13 +15,13 @@ func TestFilePanelDisplayChoicesSyncToAnotherComputer(t *testing.T) {
 	source.sftpShowHidden = false
 	source.sftpLocalShowHidden = true
 	source.sftpColumns.setEnabled(sftpColumnModified, false)
-	source.sftpDownloadDirectory = "/source/downloads"
+	source.sftpDownloadDirectory = sourceDirectory
 	source.save()
 	configureSync(t, source, server)
 	syncAndWait(t, source, hitSyncNow, source.messages.Tools.SyncDone)
 
 	target, _, _ := backupTestState(t)
-	target.sftpDownloadDirectory = "/target/downloads"
+	target.sftpDownloadDirectory = targetDirectory
 	target.save()
 	configureSync(t, target, server)
 	syncAndWait(t, target, hitSyncNow, target.messages.Tools.SyncDone)
@@ -36,7 +37,7 @@ func TestFilePanelDisplayChoicesSyncToAnotherComputer(t *testing.T) {
 	if target.sftpColumns.enabled(sftpColumnModified) {
 		t.Fatal("the file list's column choice did not reach the other computer")
 	}
-	if target.sftpDownloadDirectory != "/target/downloads" {
+	if target.sftpDownloadDirectory != targetDirectory {
 		t.Fatalf("a download folder named by another computer replaced this one: %q", target.sftpDownloadDirectory)
 	}
 }

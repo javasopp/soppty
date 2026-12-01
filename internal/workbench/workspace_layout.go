@@ -340,9 +340,10 @@ func (state *State) ensureContextSFTP() {
 		return
 	}
 	if session, ok := state.sessionByIDPointer(state.activeSessionID); ok {
-		if view := session.files; view != nil && view.local {
-			_ = state.refreshLocalDirectory(view)
-		} else if session.files == nil || session.files.worker == nil {
+		// A local list is complete when it was read; rereading it on every
+		// paint would discard the page's own coverage state and walk the
+		// directory again each frame. Only a missing remote list needs opening.
+		if view := session.files; view == nil || !view.local && view.worker == nil {
 			state.openSFTP(session) // a session that is not connected is left alone
 		}
 	}

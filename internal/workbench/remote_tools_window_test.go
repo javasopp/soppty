@@ -170,6 +170,8 @@ func TestRemoteNativeWindowDoesNotBlockTheWorkbenchAndKeepsItsServer(t *testing.
 			t.Fatalf("remote tools window lost its custom titlebar: %+v", config)
 		}
 		host.until(t, func() bool { return !w.ui.remote.loading })
+		clickRemoteTabChoice(t, w, w.owner.messages.Tools.RemoteTabProcesses)
+		host.until(t, func() bool { return !w.ui.remote.loading && w.ui.remote.tab == remoteProcesses })
 		var canvas gfx.Canvas
 		w.paint(&canvas, gfx.Size{Width: 1100, Height: 780})
 		movable := false
@@ -1248,6 +1250,7 @@ func TestRemoteNativeWindowDialogsArePageControls(t *testing.T) {
 		session, _ := state.sessionByIDPointer(state.activeSessionID)
 		session.conn = &sudoRunnerTestConn{fakeConn: fake, run: server.run}
 		state.options.OpenContentWindow = application.OpenContentWindow
+		state.remote.tab = remoteProcesses
 		state.Click(hitRemoteToolsOpen)
 		w := state.remoteWindows[0]
 		host.until(t, func() bool { return !w.ui.remote.loading })

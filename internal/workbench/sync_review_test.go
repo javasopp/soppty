@@ -12,7 +12,7 @@ import (
 	"github.com/javasopp/soppty/internal/configstore"
 )
 
-const davBackupPath = "/dav/soppty/backup.sopptybak"
+var davBackupPath = "/dav/" + defaultSyncPath
 
 func serverDocument(t *testing.T, dav *fakeDAV) backup.Document {
 	t.Helper()

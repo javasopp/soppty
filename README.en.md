@@ -38,10 +38,25 @@ window that is not being touched does not paint.
 
 ## Download
 
-The [latest release](https://github.com/javasopp/soppty/releases/latest) ships a
-portable Windows zip: unpack it anywhere, run `soppty.exe`, no installer and no
-leftovers when the folder goes. A `.sha256` sits beside it to check first. On
-macOS and Linux, build it as described below.
+The [latest release](https://github.com/javasopp/soppty/releases/latest) ships
+two Windows forms:
+
+- **Portable zip**: unpack it anywhere, run `soppty.exe`, no installer and no
+  leftovers when the folder goes.
+- **MSIX**: install the release's `.cer` into Local Machine → Trusted Root
+  Certification Authorities first, then double-click the `.msix`. It starts
+  from the Start menu and shares the portable copy's data directory.
+
+A `.sha256` sits beside each file to check first. On macOS and Linux, build it
+as described below.
+
+## Updates
+
+Since 0.3.0 the app reads `latest.json` from the GitHub release, verifies every
+file's minisign signature and SHA-256, and then either replaces the portable
+executable after quitting or hands the signed MSIX to the Windows package
+manager and relaunches it. Moving from 0.2.x to 0.3.0 is a one-time manual
+download; later versions update in place.
 
 ## A look
 
@@ -77,6 +92,9 @@ extension, choose the reader.
   candidate the import asks about before putting it in the vault. Records of a
   protocol this program cannot carry are counted as skipped, and a private key is
   counted, never read.
+- **An MSIX package and signed in-place updates.** The package is managed by
+  Windows; the signed `latest.json` lets both the portable and the MSIX copy
+  replace themselves from the application.
 - The name, icon, bundle identifier, data directory and update feed are
   soppty's own; see `viva.toml`.
 

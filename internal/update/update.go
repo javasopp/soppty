@@ -13,6 +13,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	pathpkg "path"
 	"regexp"
 	"runtime"
 	"strconv"
@@ -26,7 +27,7 @@ import (
 )
 
 // Current is the version of this build. A test keeps it equal to viva.toml's.
-const Current = "0.2.1"
+const Current = "0.3.0"
 
 // Feed is the GitHub release the project publishes its builds to.
 const Feed = "https://api.github.com/repos/javasopp/soppty/releases/latest"
@@ -196,6 +197,7 @@ const (
 	PackageArchive Package = iota
 	PackageDeb
 	PackagePortable
+	PackageMSIX
 )
 
 // CheckPackage selects the package matching the installation on this machine.
@@ -470,6 +472,12 @@ func StableNamePackage(goos, goarch string, pkg Package) string {
 		}
 		return ""
 	}
+	if pkg == PackageMSIX {
+		if goos == "windows" && (goarch == "arm64" || goarch == "amd64") {
+			return "soppty-windows-" + goarch + ".msix"
+		}
+		return ""
+	}
 	if pkg == PackageDeb {
 		if goos == "linux" && (goarch == "arm64" || goarch == "amd64") {
 			return "soppty_" + goarch + ".deb"
@@ -524,6 +532,7 @@ func latestMirrorPackage(ctx context.Context, client *http.Client, feed, goos, g
 			Size      int64  `json:"size"`
 			SHA256    string `json:"sha256"`
 			Signature string `json:"signature"`
+			URL       string `json:"url"`
 		} `json:"files"`
 	}
 	if err := json.NewDecoder(io.LimitReader(response.Body, maxFeedBytes)).Decode(&body); err != nil {
@@ -556,11 +565,41 @@ func latestMirrorPackage(ctx context.Context, client *http.Client, feed, goos, g
 		if pkg == PackageDeb {
 			name = "soppty_" + body.Version + "_" + goarch + ".deb"
 		}
-		pinned := url.URL{Scheme: "https", Host: base.Host, Path: "/releases/" + body.Tag + "/" + name}
-		release.Asset = Asset{Name: name, URL: pinned.String(), SHA256: file.SHA256, Size: file.Size, Signature: validSignature(file.Signature)}
+		// A GitHub release serves its files from a path the feed's own path
+		// already names; a plain mirror serves them under /releases/<tag>/.
+		// A feed may also carry an explicit URL, but only one that stays on the
+		// host the feed came from.
+		assetURL := sameHostURL(file.URL, base)
+		if assetURL == "" {
+			dir := pathpkg.Dir(base.Path)
+			switch {
+			case strings.HasSuffix(dir, "/releases/latest/download"):
+				dir = strings.TrimSuffix(dir, "/latest/download") + "/download/" + body.Tag
+			case strings.HasSuffix(dir, "/releases/latest"):
+				dir = strings.TrimSuffix(dir, "/latest") + "/download/" + body.Tag
+			default:
+				dir = strings.TrimSuffix(dir, "/") + "/releases/" + body.Tag
+			}
+			pinned := url.URL{Scheme: base.Scheme, Host: base.Host, Path: dir + "/" + name}
+			assetURL = pinned.String()
+		}
+		release.Asset = Asset{Name: name, URL: assetURL, SHA256: file.SHA256, Size: file.Size, Signature: validSignature(file.Signature)}
 		break
 	}
 	return release, nil
+}
+
+// sameHostURL keeps an asset address only when it is https and stays on the
+// feed's host; an empty string means the caller should derive the usual path.
+func sameHostURL(raw string, base *url.URL) string {
+	if raw == "" || base == nil {
+		return ""
+	}
+	parsed, err := url.Parse(raw)
+	if err != nil || parsed.Scheme != "https" || parsed.Host == "" || !strings.EqualFold(parsed.Host, base.Host) {
+		return ""
+	}
+	return parsed.String()
 }
 
 // validSignature keeps a signature the app can use and drops anything that is
