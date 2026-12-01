@@ -119,6 +119,7 @@ jobs:
           Set-Content "dist/$name.zip.sha256" "$hash  $name.zip" -Encoding ascii
 
       - name: Install NSIS
+        if: steps.signing.outputs.signed == 'true'
         shell: pwsh
         run: |
           choco install nsis -y --no-progress

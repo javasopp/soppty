@@ -33,3 +33,36 @@ These rules apply to every user-visible change in this repository.
 - Check that the built `soppty.exe` has PE subsystem 2 (GUI), not 3 (console).
 - Test a silent install into a temporary directory, then uninstall it, before
   publishing. Test that the default path is `D:\soppty` when D: exists.
+
+## Installer implementation
+
+- The Windows installer is **NSIS/MUI2** in [installer/soppty.nsi](installer/soppty.nsi), matching the flow Motty gets from Viva's `tools/winpkg`:
+  Welcome → Directory → Install → Finish, plus the NSIS uninstaller.
+- Do not reintroduce the old PowerShell/WinForms installer. The app and installer
+  must be built for the GUI subsystem; the installer is per-user and writes HKCU.
+- Build it with `makensis` and pass `APP_VERSION`, `STAGE`, `OUTPUT` and
+  `ICON` as `/D` defines.
+- The finish page owns "Run Soppty" and "Create a desktop shortcut"; do not add
+  separate installer pages for those.
+
+## Release procedure (repeat this exactly)
+
+1. Bump `internal/update/update.go` and `viva.toml`; update both READMEs;
+   write `docs/releases/<version>.md`.
+2. `go build -trimpath -ldflags "-s -w -H=windowsgui" -o build/soppty.exe ./cmd/soppty`.
+3. Make a staging directory with `soppty.exe`, `LICENSE`, `NOTICE` and
+   `README.md`; zip it as `soppty-<version>-windows-amd64.zip`.
+4. Run `makensis` on `installer/soppty.nsi` with that staging directory and
+   `dist/soppty-<version>-windows-amd64-setup.exe`.
+5. Run `go run ./tools/releasefeed` with the release key outside the repository,
+   then `go run ./tools/updatesign verify`.
+6. Put `latest.json`, `SIGNATURES`, the setup and the zip on the
+   `release-assets` branch under `release-assets/<version>`; push it and tag
+   `v<version>`. The workflow falls back to those assets when signing secrets
+   are absent.
+7. Verify the public release has exactly the setup, zip and `latest.json`, and
+   that the setup SHA-256 matches the locally tested file.
+8. Clean local build/release junk after publishing: `build/`, temporary
+   `%TEMP%\soppty*` files, staging directories, and any old local installers.
+   Do not delete `keys/`, source, or user documents.
+
