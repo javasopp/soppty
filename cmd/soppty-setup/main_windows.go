@@ -29,7 +29,7 @@ var payload []byte
 var installScript []byte
 
 // version is replaced by the release build with -X main.version.
-var version = "0.3.2"
+var version = "0.3.3"
 
 func main() {
 	self, err := os.Executable()
