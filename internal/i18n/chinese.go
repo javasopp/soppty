@@ -104,6 +104,7 @@ var ChineseMessages = Messages{
 		Comparing:    "正在读取服务器当前版本…", CompareUpdating: "正在更新差异…", CompareReady: "差异已更新",
 		CompareEqual: "内容一致，没有需要保存的更改", CompareConflict: "服务器版本已变化，请重新对比后再保存", Uploading: "正在保存本地编辑…", SavingChanges: "正在保存本地编辑…",
 		SaveConfirmTitle: "确认保存？", SaveConfirmDescription: "本地编辑将覆盖服务器上的当前文件。",
+		EncodingMismatchTitle: "编码不一致", EncodingMismatchDescription: "当前文件使用 %s 编码，无法表示这次修改。自动保存已停止，请手动保存；也可以按 UTF-8 保存。", EncodingSaveUTF8: "按 UTF-8 保存", EncodingAutoSavePaused: "编码不一致，自动保存已停止，请手动保存。",
 		SaveDirect:            "直接保存",
 		SaveConfirmFinalTitle: "确认保存？", SaveConfirmFinalDescription: "服务器文件将被右侧所示的本地编辑版本替换。",
 		CloseTabFmt: "关闭 %s", TabsScrollbar: "文件页签",

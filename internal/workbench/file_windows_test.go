@@ -234,10 +234,35 @@ func TestDocumentLocalSavePreservesBytesAndRejectsExternalChanges(t *testing.T) 
 	}
 }
 
-func TestDocumentSaveFallsBackToUTF8(t *testing.T) {
+func TestDocumentManualSavePromptsOnEncodingMismatch(t *testing.T) {
+	d := documentFixture(t)
+	d.local = false
+	d.format.Encoding = "GBK"
+	d.editor.Insert("😀")
+	d.requestSave(false)
+	if d.confirm != "encoding" || d.busy || !d.dirty() {
+		t.Fatalf("manual save on a mismatch: confirm=%q busy=%v dirty=%v", d.confirm, d.busy, d.dirty())
+	}
+}
+
+func TestDocumentAutoSavePausesOnEncodingMismatch(t *testing.T) {
 	d := documentFixture(t)
 	d.format.Encoding = "GBK"
 	d.editor.Insert("😀")
+	d.autoSaveNow()
+	if !d.encodingMismatch || d.busy || !d.dirty() {
+		t.Fatalf("auto-save on a mismatch: mismatch=%v busy=%v dirty=%v", d.encodingMismatch, d.busy, d.dirty())
+	}
+	if d.autoSaveTimer != nil {
+		t.Fatal("auto-save timer was not cleared after the mismatch")
+	}
+}
+
+func TestDocumentSaveFallsBackToUTF8AfterConfirmation(t *testing.T) {
+	d := documentFixture(t)
+	d.format.Encoding = "GBK"
+	d.editor.Insert("😀")
+	d.encodingFallback = true
 	data, format, err := d.encodeForSave(d.format)
 	if err != nil {
 		t.Fatalf("save with the default encoding failed: %v", err)

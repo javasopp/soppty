@@ -13,6 +13,8 @@ type FileWindowMessages struct {
 	Comparing, CompareUpdating, CompareReady, CompareEqual, CompareConflict    string
 	Uploading, SavingChanges                                                   string
 	SaveConfirmTitle, SaveConfirmDescription, SaveDirect                       string
+	EncodingMismatchTitle, EncodingMismatchDescription, EncodingSaveUTF8       string
+	EncodingAutoSavePaused                                                     string
 	SaveConfirmFinalTitle, SaveConfirmFinalDescription                         string
 	CloseTabFmt, TabsScrollbar                                                 string
 }

@@ -104,6 +104,7 @@ var TraditionalMessages = Messages{
 		Comparing:    "正在讀取伺服器目前版本…", CompareUpdating: "正在更新差異…", CompareReady: "差異已更新",
 		CompareEqual: "內容一致，沒有需要儲存的更改", CompareConflict: "伺服器版本已變化，請重新對比後再儲存", Uploading: "正在儲存本機編輯…", SavingChanges: "正在儲存本機編輯…",
 		SaveConfirmTitle: "確認儲存？", SaveConfirmDescription: "本機編輯將覆蓋伺服器上的目前檔案。",
+		EncodingMismatchTitle: "編碼不一致", EncodingMismatchDescription: "目前檔案使用 %s 編碼，無法表示這次修改。自動儲存已停止，請手動儲存；也可以按 UTF-8 儲存。", EncodingSaveUTF8: "按 UTF-8 儲存", EncodingAutoSavePaused: "編碼不一致，自動儲存已停止，請手動儲存。",
 		SaveDirect:            "直接儲存",
 		SaveConfirmFinalTitle: "確認儲存？", SaveConfirmFinalDescription: "伺服器檔案將被右側所示的本機編輯版本取代。",
 		CloseTabFmt: "關閉 %s", TabsScrollbar: "檔案分頁",

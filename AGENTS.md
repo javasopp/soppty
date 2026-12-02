@@ -35,7 +35,7 @@ These rules apply to every user-visible change in this repository.
   publishing. Test that the default path is `D:\soppty` when D: exists.
 
 
-## Behaviour conventions added in 0.4.2
+## Behaviour conventions added in 0.4.3
 
 - Copy Host duplicates a connection in its current folder from both the toolbar
   and the right-click menu; do not put a destination picker or an internal
@@ -45,10 +45,11 @@ These rules apply to every user-visible change in this repository.
 - Hosts without a group are listed after every folder, at the bottom of the
   root. The group picker still has the explicit root option.
 - File auto-save lives under Settings → Files → Shared settings and defaults to
-  on. Keep the setting in `savedState.FileAutoSave` (nil means on). Saving is
-  direct: no save-confirmation dialog for manual Ctrl+S or auto-save. If the
-  document's encoding cannot represent the edit, fall back to UTF-8 and keep
-  that format for the document; report real write conflicts as a save result.
+  on. Keep the setting in `savedState.FileAutoSave` (nil means on). Normal saves
+  are direct: no save-confirmation dialog. If the document's encoding cannot
+  represent the edit, auto-save stops and shows a notice; a manual save opens an
+  encoding prompt and only writes UTF-8 after the user confirms. Never change
+  encoding silently.
 - Ctrl+A in a terminal is deliberately the app's select-all gesture, not the
   shell's beginning-of-line byte. Do not remove it without giving the user
   another one-step way to select the whole scrollback.

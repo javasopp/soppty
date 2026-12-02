@@ -97,10 +97,15 @@ type fileDocument struct {
 	// previewMB is the preview size this document was opened under. It is
 	// captured when the file opens, so a later settings change does not resize
 	// an open document.
-	previewMB               int
-	ready, busy, closed     bool
-	saveInFlight            bool // a save of this document was sent and has not answered
-	autoSaveTimer           *time.Timer
+	previewMB           int
+	ready, busy, closed bool
+	saveInFlight        bool // a save of this document was sent and has not answered
+	autoSaveTimer       *time.Timer
+	// encodingMismatch pauses auto-save after the file's encoding cannot carry
+	// the edit; encodingFallback is set only after the user chose UTF-8 in the
+	// save prompt.
+	encodingMismatch        bool
+	encodingFallback        bool
 	status, problem         string
 	confirm                 string
 	allowClose, afterClosed func()
@@ -343,6 +348,7 @@ func (d *fileDocument) fileProblem(err error) string {
 func (d *fileDocument) setText(decoded filecontent.Text, err error) {
 	d.busy = false
 	d.problem = ""
+	d.encodingMismatch, d.encodingFallback = false, false
 	d.ready = err == nil
 	if errors.Is(err, filecontent.ErrChooseEncoding) {
 		d.format = filecontent.Format{}
@@ -367,7 +373,7 @@ func (d *fileDocument) setText(decoded filecontent.Text, err error) {
 // scheduleAutoSave restarts the quiet-period timer after an edit. The timer only
 // posts an event; the document is saved on the window thread in autoSaveNow.
 func (d *fileDocument) scheduleAutoSave() {
-	if d.owner == nil || !d.owner.fileAutoSave || d.closed || d.note != nil || d.image != nil {
+	if d.owner == nil || !d.owner.fileAutoSave || d.closed || d.note != nil || d.image != nil || d.encodingMismatch {
 		return
 	}
 	if d.autoSaveTimer != nil {
@@ -392,10 +398,10 @@ func (d *fileDocument) autoSaveNow() {
 	d.stopAutoSave()
 	if d.owner == nil || !d.owner.fileAutoSave || d.closed || !d.ready || d.busy ||
 		d.image != nil || d.note != nil || d.confirm != "" || d.comparison.active ||
-		d.saveInFlight || !d.dirty() {
+		d.saveInFlight || !d.dirty() || d.encodingMismatch {
 		return
 	}
-	d.saveDirect(false)
+	d.saveDocument(false, false)
 }
 
 func (d *fileDocument) dirty() bool {
@@ -434,7 +440,7 @@ func (d *fileDocument) requestSave(closeAfter bool) {
 // for the rest of this document.
 func (d *fileDocument) encodeForSave(format filecontent.Format) ([]byte, filecontent.Format, error) {
 	data, err := filecontent.Encode(d.editor.String(), format, d.previewLimitBytes())
-	if err == nil || !errors.Is(err, filecontent.ErrEncoding) {
+	if err == nil || !errors.Is(err, filecontent.ErrEncoding) || !d.encodingFallback {
 		return data, format, err
 	}
 	fallback := format
@@ -447,6 +453,12 @@ func (d *fileDocument) encodeForSave(format filecontent.Format) ([]byte, filecon
 }
 
 func (d *fileDocument) saveDirect(closeAfter bool) {
+	d.saveDocument(closeAfter, true)
+}
+
+// saveDocument writes the edit. manual saves may open the encoding prompt;
+// auto-save never opens a dialog and only pauses with a notice.
+func (d *fileDocument) saveDocument(closeAfter, manual bool) {
 	if d.busy || !d.ready || d.image != nil {
 		return
 	}
@@ -470,14 +482,26 @@ func (d *fileDocument) saveDirect(closeAfter bool) {
 		d.format = format
 	}
 	if err != nil {
+		if errors.Is(err, filecontent.ErrEncoding) {
+			d.encodingMismatch = true
+			d.problem = fmt.Sprintf(d.owner.messages.FileWindow.EncodingLoss, d.format.Encoding)
+			if manual {
+				d.confirm = "encoding"
+				d.confirmCloseAfter = closeAfter
+				if d.window != nil {
+					d.window.Invalidate()
+				}
+				return
+			}
+			d.notices.show(d.name, d.owner.messages.FileWindow.EncodingAutoSavePaused, components.ToastWarning)
+			d.status = d.owner.messages.FileWindow.EncodingAutoSavePaused
+			return
+		}
 		d.afterClosed = nil
 		if closeAfter {
 			d.cancelFailedClose()
 		}
-		d.problem = fmt.Sprintf(d.owner.messages.FileWindow.EncodingLoss, d.format.Encoding)
-		if !errors.Is(err, filecontent.ErrEncoding) {
-			d.problem = d.fileProblem(err)
-		}
+		d.problem = d.fileProblem(err)
 		d.notices.show(d.name, d.problem, components.ToastError)
 		return
 	}
@@ -561,6 +585,7 @@ func (d *fileDocument) apply(event fileDocumentEvent) {
 		return
 	}
 	d.format, d.original = decoded.Format, d.pending
+	d.encodingMismatch, d.encodingFallback = false, false
 	d.stopAutoSave()
 	d.status = d.owner.messages.FileWindow.Saved
 	d.problem = ""

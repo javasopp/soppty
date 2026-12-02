@@ -104,6 +104,7 @@ var EnglishMessages = Messages{
 		Comparing:    "Reading the current server version…", CompareUpdating: "Updating differences…", CompareReady: "Differences are current",
 		CompareEqual: "No changes to save", CompareConflict: "The server changed; compare again before saving", Uploading: "Saving local edits…", SavingChanges: "Saving local edits…",
 		SaveConfirmTitle: "Save these changes?", SaveConfirmDescription: "The local edits will replace the current server file.",
+		EncodingMismatchTitle: "Encoding mismatch", EncodingMismatchDescription: "This file uses %s, which cannot represent the edit. Auto-save has stopped; save manually, or save as UTF-8.", EncodingSaveUTF8: "Save as UTF-8", EncodingAutoSavePaused: "Encoding mismatch: auto-save stopped. Save the file manually.",
 		SaveDirect:            "Save directly",
 		SaveConfirmFinalTitle: "Save these changes?", SaveConfirmFinalDescription: "The server file will be replaced with the local edits shown in the right pane.",
 		CloseTabFmt: "Close %s", TabsScrollbar: "File tabs",

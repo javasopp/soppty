@@ -38,6 +38,7 @@ var (
 	hitDocumentSaveMenu      = tree.ID(documentHits, "save-menu")
 	hitDocumentCompare       = tree.ID(documentHits, "compare")
 	hitDocumentSaveDirect    = tree.ID(documentHits, "save-direct")
+	hitDocumentSaveEncoding  = tree.ID(documentHits, "save-encoding")
 	hitDocumentReturnToEdit  = tree.ID(documentHits, "return-to-edit")
 	hitDocumentCompareRetry  = tree.ID(documentHits, "compare-retry")
 	hitDocumentConfirmUpload = tree.ID(documentHits, "confirm-upload")
@@ -514,6 +515,19 @@ func (d *fileDocument) declareConfirmation(c ui.C) {
 		})
 		return
 	}
+	if d.confirm == "encoding" {
+		dialog := ui.Dialog(c, ui.DialogSpec{
+			Title: m.EncodingMismatchTitle, Description: fmt.Sprintf(m.EncodingMismatchDescription, d.format.Encoding), Width: 520, Layer: dialogLayer,
+			Scope: dialogScope, CloseID: hitDocumentCancel, InitialFocusID: hitDocumentCancel, NoClose: true,
+		})
+		dialog.Footer(func() {
+			d.owner.dialogActionFooterSmall(c,
+				components.ButtonAction{ID: hitDocumentCancel, Label: m.Cancel, Variant: components.ButtonOutline},
+				components.ButtonAction{ID: hitDocumentSaveEncoding, Label: m.EncodingSaveUTF8},
+			)
+		})
+		return
+	}
 	if d.confirm == "save" {
 		dialog := ui.Dialog(c, ui.DialogSpec{
 			Title: m.SaveConfirmTitle, Description: m.SaveConfirmDescription, Width: 500, Layer: dialogLayer,
@@ -570,6 +584,13 @@ func (d *fileDocument) click(id gfx.ID) {
 			}
 		case hitDocumentSaveClose:
 			d.saveDirect(true)
+		case hitDocumentSaveEncoding:
+			closeAfter := d.confirmCloseAfter
+			d.confirm = ""
+			d.confirmCloseAfter = false
+			d.encodingFallback = true
+			d.encodingMismatch = false
+			d.saveDirect(closeAfter)
 		case hitDocumentSaveDirect:
 			closeAfter := d.confirmCloseAfter
 			d.confirm = ""
