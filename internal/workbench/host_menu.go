@@ -146,7 +146,7 @@ func (state *State) chooseHostMenu(id gfx.ID) {
 		state.openEditHostID(host.ID)
 	case hitHostMenuCopy:
 		state.captureHostMenuActionIDs(host.ID)
-		state.copyHostsToClipboard(state.hostActionIDs)
+		state.copyHostsInPlace()
 	case hitHostMenuPaste:
 		state.pasteHostsInto(strings.TrimSpace(host.Group))
 	case hitHostMenuCopyTo:

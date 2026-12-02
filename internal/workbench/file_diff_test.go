@@ -17,21 +17,7 @@ import (
 	"github.com/vivaui/viva/text"
 )
 
-func TestDocumentRemoteSaveRequiresConfirmation(t *testing.T) {
-	d := documentFixture(t)
-	d.local = false
-	d.editor.Insert("local change\n")
-	d.requestSave(false)
-	if d.confirm != "save" || d.busy {
-		t.Fatalf("remote save did not ask first: confirm=%q busy=%t", d.confirm, d.busy)
-	}
-	d.click(hitDocumentCancel)
-	if d.confirm != "" || !d.dirty() {
-		t.Fatal("canceling save confirmation changed the local edit")
-	}
-}
-
-func TestDocumentRemoteSaveDirectAndSaveCloseUseOneConfirmation(t *testing.T) {
+func TestDocumentRemoteSaveIsDirect(t *testing.T) {
 	host := &documentTestHost{}
 	app.UseApplicationRunner(func(start func(app.Host) error) error { return start(host) })
 	t.Cleanup(func() {
@@ -62,10 +48,9 @@ func TestDocumentRemoteSaveDirectAndSaveCloseUseOneConfirmation(t *testing.T) {
 		document.editor.Insert("direct save\n")
 
 		document.requestSave(false)
-		if document.confirm != "save" || document.confirmCloseAfter {
-			t.Fatalf("direct save opened the wrong confirmation: %q closeAfter=%t", document.confirm, document.confirmCloseAfter)
+		if document.confirm != "" {
+			t.Fatalf("direct save opened a confirmation: %q", document.confirm)
 		}
-		document.click(hitDocumentSaveDirect)
 		document = waitDocument(func(d *fileDocument) bool { return !d.busy && !d.dirty() })
 		remote.mu.Lock()
 		actual := string(remote.files["/home/test/notes.txt"])
@@ -77,10 +62,9 @@ func TestDocumentRemoteSaveDirectAndSaveCloseUseOneConfirmation(t *testing.T) {
 		app.TextEvent{Kind: app.TextCommandEvent, Command: app.TextSelectAll}.Apply(&document.editor)
 		document.editor.Insert("save and close\n")
 		document.requestSave(true)
-		if document.confirm != "save" || !document.confirmCloseAfter {
-			t.Fatalf("save and close opened the wrong confirmation: %q closeAfter=%t", document.confirm, document.confirmCloseAfter)
+		if document.confirm != "" {
+			t.Fatalf("save and close opened a confirmation: %q", document.confirm)
 		}
-		document.click(hitDocumentSaveDirect)
 		deadline := time.Now().Add(5 * time.Second)
 		for time.Now().Before(deadline) {
 			state.Wake()
@@ -200,18 +184,6 @@ func TestDocumentComparisonStopsUpdatingAboveTheTextBudgetAndResumes(t *testing.
 	d.stopComparison()
 }
 
-func TestDocumentSaveRemainsAvailableAboveComparisonLimit(t *testing.T) {
-	d := documentFixture(t)
-	d.local = false
-	d.editor = text.Editor{}
-	d.editor.Insert(strings.Repeat("a", fileDiffMaxBytes+1))
-
-	d.requestSave(false)
-	if d.confirm != "save" || d.busy {
-		t.Fatalf("comparison limit unexpectedly blocked an ordinary save: confirm=%q busy=%t", d.confirm, d.busy)
-	}
-}
-
 func TestDocumentComparisonCannotUploadAnEqualFile(t *testing.T) {
 	d := documentFixture(t)
 	d.local = false
@@ -249,7 +221,7 @@ func TestDocumentComparisonCloseKeepsEditorAndCancelsPendingDocumentClose(t *tes
 	}
 }
 
-func TestDocumentSaveConfirmationAndDiffLayoutAtDisplayScales(t *testing.T) {
+func TestDocumentSaveAndDiffLayoutAtDisplayScales(t *testing.T) {
 	for _, light := range []bool{false, true} {
 		for _, scale := range []float64{1, 1.25, 1.5, 2} {
 			t.Run(fmt.Sprintf("light=%t/scale=%.2f", light, scale), func(t *testing.T) {
@@ -267,24 +239,12 @@ func TestDocumentSaveConfirmationAndDiffLayoutAtDisplayScales(t *testing.T) {
 				}
 				defer view.Close()
 
-				d.requestSave(false)
 				view.Resize(641, 421)
 				if err := view.Rest(); err != nil {
 					t.Fatal(err)
 				}
-				assertDocumentHitsInside(t, view, 641, 421, hitDocumentCancel, hitDocumentSaveDirect)
-				if dir := os.Getenv("SOPPTY_DOCUMENT_SCREENSHOT_DIR"); dir != "" {
-					if err := os.MkdirAll(dir, 0o700); err != nil {
-						t.Fatal(err)
-					}
-					appearance := "dark"
-					if light {
-						appearance = "light"
-					}
-					_ = view.Screenshot(filepath.Join(dir, fmt.Sprintf("%.2f-save-confirm-%s.png", scale, appearance)))
-				}
+				assertDocumentHitsInside(t, view, 641, 421, hitDocumentSave, hitDocumentSaveMenu)
 
-				d.confirm = ""
 				view.Resize(643, 423)
 				if err := view.Rest(); err != nil {
 					t.Fatal(err)

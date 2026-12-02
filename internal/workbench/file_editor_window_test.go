@@ -130,16 +130,8 @@ func TestDocumentSavingShowsVisibleLoadingState(t *testing.T) {
 	if err := view.Click(saveHit.Bounds.X+saveHit.Bounds.Width/2, saveHit.Bounds.Y+saveHit.Bounds.Height/2); err != nil {
 		t.Fatal(err)
 	}
-	if d.confirm != "save" {
-		t.Fatalf("clicking save opened confirm=%q, want save", d.confirm)
-	}
-
-	directHit := findHit(hitDocumentSaveDirect)
-	if err := view.Click(directHit.Bounds.X+directHit.Bounds.Width/2, directHit.Bounds.Y+directHit.Bounds.Height/2); err != nil {
-		t.Fatal(err)
-	}
 	if !d.busy || d.confirm != "" || !d.saving() {
-		t.Fatalf("after confirming save: busy=%v confirm=%q saving=%v", d.busy, d.confirm, d.saving())
+		t.Fatalf("after direct save: busy=%v confirm=%q saving=%v", d.busy, d.confirm, d.saving())
 	}
 
 	savingText := d.owner.messages.FileWindow.Saving

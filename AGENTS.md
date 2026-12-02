@@ -35,17 +35,20 @@ These rules apply to every user-visible change in this repository.
   publishing. Test that the default path is `D:\soppty` when D: exists.
 
 
-## Behaviour conventions added in 0.4.1
+## Behaviour conventions added in 0.4.2
 
-- Copy Host duplicates a connection in its current folder; do not put a
-  destination picker back into that action. A copy can be moved later by drag.
+- Copy Host duplicates a connection in its current folder from both the toolbar
+  and the right-click menu; do not put a destination picker or an internal
+  clipboard step back into that action. A copy can be moved later by drag.
 - A drag that starts on a checked host carries every checked host; keep that
   batch path when changing the hosts tree.
 - Hosts without a group are listed after every folder, at the bottom of the
   root. The group picker still has the explicit root option.
 - File auto-save lives under Settings → Files → Shared settings and defaults to
-  on. Keep the setting in `savedState.FileAutoSave` (nil means on) and let
-  conflicts take the ordinary save-confirmation path.
+  on. Keep the setting in `savedState.FileAutoSave` (nil means on). Saving is
+  direct: no save-confirmation dialog for manual Ctrl+S or auto-save. If the
+  document's encoding cannot represent the edit, fall back to UTF-8 and keep
+  that format for the document; report real write conflicts as a save result.
 - Ctrl+A in a terminal is deliberately the app's select-all gesture, not the
   shell's beginning-of-line byte. Do not remove it without giving the user
   another one-step way to select the whole scrollback.

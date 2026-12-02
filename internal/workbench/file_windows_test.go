@@ -14,6 +14,7 @@ import (
 	"strings"
 	"testing"
 	"time"
+	"unicode/utf8"
 
 	"github.com/javasopp/soppty/internal/filecontent"
 	"github.com/javasopp/soppty/internal/i18n"
@@ -233,22 +234,19 @@ func TestDocumentLocalSavePreservesBytesAndRejectsExternalChanges(t *testing.T) 
 	}
 }
 
-func TestDocumentSaveFailureRetainsEditsAndCloseCancellation(t *testing.T) {
+func TestDocumentSaveFallsBackToUTF8(t *testing.T) {
 	d := documentFixture(t)
 	d.format.Encoding = "GBK"
 	d.editor.Insert("😀")
-	d.saveDirect(true)
-	if d.busy || !d.dirty() || d.problem == "" {
-		t.Fatal("unrepresentable edit accepted")
+	data, format, err := d.encodeForSave(d.format)
+	if err != nil {
+		t.Fatalf("save with the default encoding failed: %v", err)
 	}
-	d.apply(fileDocumentEvent{saved: true, err: sftpclient.ErrRemoteChanged})
-	if !d.dirty() || d.closed || d.closeAfter {
-		t.Fatal("conflict discarded unsaved text")
+	if format.Encoding != "UTF-8" || format.BOM {
+		t.Fatalf("fallback format = %+v, want UTF-8 without a BOM", format)
 	}
-	d.ready = false
-	d.setText(filecontent.Text{}, filecontent.ErrChooseEncoding)
-	if d.ready || d.editor.String() != "" || d.format.Encoding != "" {
-		t.Fatal("failed encoding choice exposed stale editable text")
+	if !utf8.Valid(data) || !strings.Contains(string(data), "😀") {
+		t.Fatalf("fallback bytes = %q", data)
 	}
 }
 

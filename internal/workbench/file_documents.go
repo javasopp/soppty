@@ -422,15 +422,28 @@ func (d *fileDocument) requestSave(closeAfter bool) {
 		}
 		return
 	}
-	if d.local {
-		d.saveDirect(closeAfter)
-		return
+	// Saving is direct for every document, local or remote: the confirmation
+	// dialog only got in the way. Conflicts still surface through the ordinary
+	// save-result notice below, never as a second question.
+	d.saveDirect(closeAfter)
+}
+
+// encodeForSave writes the edit in format, falling back to UTF-8 when the
+// file's legacy encoding cannot carry the new text. Saving is not the place to
+// stop and ask: the default encoding keeps the edit, and the new format is kept
+// for the rest of this document.
+func (d *fileDocument) encodeForSave(format filecontent.Format) ([]byte, filecontent.Format, error) {
+	data, err := filecontent.Encode(d.editor.String(), format, d.previewLimitBytes())
+	if err == nil || !errors.Is(err, filecontent.ErrEncoding) {
+		return data, format, err
 	}
-	d.confirm = "save"
-	d.confirmCloseAfter = closeAfter
-	if d.window != nil {
-		d.window.Invalidate()
+	fallback := format
+	fallback.Encoding, fallback.BOM = "UTF-8", false
+	data, fallbackErr := filecontent.Encode(d.editor.String(), fallback, d.previewLimitBytes())
+	if fallbackErr != nil {
+		return nil, format, err
 	}
+	return data, fallback, nil
 }
 
 func (d *fileDocument) saveDirect(closeAfter bool) {
@@ -452,7 +465,10 @@ func (d *fileDocument) saveDirect(closeAfter bool) {
 		}
 		return
 	}
-	data, err := filecontent.Encode(d.editor.String(), d.format, d.previewLimitBytes())
+	data, format, err := d.encodeForSave(d.format)
+	if err == nil {
+		d.format = format
+	}
 	if err != nil {
 		d.afterClosed = nil
 		if closeAfter {
@@ -1031,7 +1047,10 @@ func (d *fileDocument) uploadComparison() {
 	if d.busy || !d.canUploadComparison() {
 		return
 	}
-	data, err := filecontent.Encode(d.editor.String(), d.comparison.format, d.previewLimitBytes())
+	data, format, err := d.encodeForSave(d.comparison.format)
+	if err == nil {
+		d.comparison.format = format
+	}
 	if err != nil {
 		d.problem = fmt.Sprintf(d.owner.messages.FileWindow.EncodingLoss, d.comparison.format.Encoding)
 		if !errors.Is(err, filecontent.ErrEncoding) {

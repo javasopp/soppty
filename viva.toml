@@ -5,7 +5,7 @@
 [app]
 name = "Soppty"
 id = "dev.soppty.app"
-version = "0.4.1"
+version = "0.4.2"
 executable = "soppty"
 package = "./cmd/soppty"
 icon = "assets/icon.png"
