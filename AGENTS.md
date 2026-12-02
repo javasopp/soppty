@@ -34,6 +34,22 @@ These rules apply to every user-visible change in this repository.
 - Test a silent install into a temporary directory, then uninstall it, before
   publishing. Test that the default path is `D:\soppty` when D: exists.
 
+
+## Behaviour conventions added in 0.4.1
+
+- Copy Host duplicates a connection in its current folder; do not put a
+  destination picker back into that action. A copy can be moved later by drag.
+- A drag that starts on a checked host carries every checked host; keep that
+  batch path when changing the hosts tree.
+- Hosts without a group are listed after every folder, at the bottom of the
+  root. The group picker still has the explicit root option.
+- File auto-save lives under Settings → Files → Shared settings and defaults to
+  on. Keep the setting in `savedState.FileAutoSave` (nil means on) and let
+  conflicts take the ordinary save-confirmation path.
+- Ctrl+A in a terminal is deliberately the app's select-all gesture, not the
+  shell's beginning-of-line byte. Do not remove it without giving the user
+  another one-step way to select the whole scrollback.
+
 ## Installer implementation
 
 - The Windows installer is **NSIS/MUI2** in [installer/soppty.nsi](installer/soppty.nsi), matching the flow Motty gets from Viva's `tools/winpkg`:

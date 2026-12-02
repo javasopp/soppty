@@ -61,8 +61,10 @@ func TestHostGroupPickerCancelDoesNotCreateCatalogEntries(t *testing.T) {
 		t.Fatal("canceled group leaked into catalog")
 	}
 	state.Click(hitAddHost)
-	if p := state.hostGroupPicker(); p.control.Value() != "" || len(p.control.Choices()) != 0 {
+	if p := state.hostGroupPicker(); p.control.Value() != "" {
 		t.Fatal("new form retained canceled choice")
+	} else if choices := p.control.Choices(); len(choices) != 1 || choices[0].Value != "" {
+		t.Fatalf("new form offers %+v, want only the root choice", choices)
 	}
 }
 

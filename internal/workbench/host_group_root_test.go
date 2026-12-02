@@ -32,6 +32,26 @@ func TestUngroupedHostsAreListedAtTheRoot(t *testing.T) {
 	}
 }
 
+func TestUngroupedHostsComeAfterEveryFolder(t *testing.T) {
+	state := newTestState(t, testOptions(t))
+	state.hosts[0].Group = ""
+	state.hosts[1].Group = "Team"
+	state.hostDataChanged()
+	rows := state.hostTreeRows
+	if len(rows) == 0 {
+		t.Fatal("no host rows")
+	}
+	last := rows[len(rows)-1]
+	if last.Kind != hostTreeHost || state.hosts[last.HostIndex].ID != state.hosts[0].ID {
+		t.Fatalf("last row = %+v, want ungrouped host %q", last, state.hosts[0].Label)
+	}
+	for _, row := range rows[:len(rows)-1] {
+		if row.Kind == hostTreeHost && row.HostIndex < len(state.hosts) && state.hosts[row.HostIndex].ID == state.hosts[0].ID {
+			t.Fatal("ungrouped host also appeared above the folders")
+		}
+	}
+}
+
 func TestNewHostCanChooseTheRootGroup(t *testing.T) {
 	state := newTestState(t, testOptions(t))
 	state.openHostDialog()

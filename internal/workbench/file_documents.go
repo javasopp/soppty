@@ -52,6 +52,7 @@ type fileDocumentEvent struct {
 	err                          error
 	saved, reinterpret, compared bool
 	diffTick, diffReady          bool
+	autoSave                     bool
 }
 
 type fileComparison struct {
@@ -73,9 +74,10 @@ type fileComparison struct {
 }
 
 const (
-	fileDiffDebounce = 250 * time.Millisecond
-	fileDiffMaxBytes = 512 << 10
-	fileDiffMaxLines = 20_000
+	fileAutoSaveDelay = 700 * time.Millisecond
+	fileDiffDebounce  = 250 * time.Millisecond
+	fileDiffMaxBytes  = 512 << 10
+	fileDiffMaxLines  = 20_000
 )
 
 type fileDocument struct {
@@ -98,6 +100,7 @@ type fileDocument struct {
 	previewMB               int
 	ready, busy, closed     bool
 	saveInFlight            bool // a save of this document was sent and has not answered
+	autoSaveTimer           *time.Timer
 	status, problem         string
 	confirm                 string
 	allowClose, afterClosed func()
@@ -252,7 +255,7 @@ func (state *State) pumpFileWindows() {
 		if state.closed || d.closed {
 			continue
 		}
-		if event.saved || event.reinterpret || event.compared || event.diffTick || event.diffReady {
+		if event.saved || event.reinterpret || event.compared || event.diffTick || event.diffReady || event.autoSave {
 			d.apply(event)
 			d.invalidateWindows()
 			continue
@@ -361,6 +364,40 @@ func (d *fileDocument) setText(decoded filecontent.Text, err error) {
 	}
 }
 
+// scheduleAutoSave restarts the quiet-period timer after an edit. The timer only
+// posts an event; the document is saved on the window thread in autoSaveNow.
+func (d *fileDocument) scheduleAutoSave() {
+	if d.owner == nil || !d.owner.fileAutoSave || d.closed || d.note != nil || d.image != nil {
+		return
+	}
+	if d.autoSaveTimer != nil {
+		d.autoSaveTimer.Stop()
+	}
+	d.autoSaveTimer = time.AfterFunc(fileAutoSaveDelay, func() {
+		d.owner.postFileEvent(fileDocumentEvent{document: d, autoSave: true})
+	})
+}
+
+func (d *fileDocument) stopAutoSave() {
+	if d.autoSaveTimer != nil {
+		d.autoSaveTimer.Stop()
+		d.autoSaveTimer = nil
+	}
+}
+
+// autoSaveNow writes the current edit if the quiet period ended with a safe,
+// dirty document. It never opens a confirmation: a conflict or a busy save is
+// left for the user, exactly as the manual save path handles it.
+func (d *fileDocument) autoSaveNow() {
+	d.stopAutoSave()
+	if d.owner == nil || !d.owner.fileAutoSave || d.closed || !d.ready || d.busy ||
+		d.image != nil || d.note != nil || d.confirm != "" || d.comparison.active ||
+		d.saveInFlight || !d.dirty() {
+		return
+	}
+	d.saveDirect(false)
+}
+
 func (d *fileDocument) dirty() bool {
 	return d.note == nil && d.image == nil && d.ready && d.editor.String() != d.original
 }
@@ -455,6 +492,10 @@ func (d *fileDocument) saveDirect(closeAfter bool) {
 }
 
 func (d *fileDocument) apply(event fileDocumentEvent) {
+	if event.autoSave {
+		d.autoSaveNow()
+		return
+	}
 	if event.compared {
 		d.applyComparisonRead(event)
 		return
@@ -504,6 +545,7 @@ func (d *fileDocument) apply(event fileDocumentEvent) {
 		return
 	}
 	d.format, d.original = decoded.Format, d.pending
+	d.stopAutoSave()
 	d.status = d.owner.messages.FileWindow.Saved
 	d.problem = ""
 	d.notices.show(d.name, d.status, components.ToastSuccess)
@@ -604,6 +646,7 @@ func (d *fileDocument) dispose() {
 		return
 	}
 	d.closed = true
+	d.stopAutoSave()
 	if d.note != nil {
 		n := &d.note.content
 		n.captureNoteSelection()

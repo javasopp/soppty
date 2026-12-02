@@ -110,7 +110,8 @@ func (state *State) clickHostManagement(id gfx.ID) bool {
 	case hitConnectSelectedHosts:
 		state.openSelectedHostsWorkspace()
 	case hitCopyHost:
-		state.openCopyHost()
+		state.captureHostActionIDs()
+		state.copyHostsInPlace()
 	case hitDeleteHost:
 		state.openDeleteHosts()
 	case hitMoveHostGroup:

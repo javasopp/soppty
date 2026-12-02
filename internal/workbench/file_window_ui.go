@@ -713,8 +713,11 @@ func (d *fileDocument) textInput(context app.TextInputContext) *app.TextInput {
 				event.Text = strings.ReplaceAll(strings.ReplaceAll(event.Text, "\r\n", "\n"), "\r", "\n")
 			}
 			event.Apply(&d.editor)
-			if d.comparison.active && d.editor.String() != before {
-				d.scheduleDiff()
+			if d.editor.String() != before {
+				if d.comparison.active {
+					d.scheduleDiff()
+				}
+				d.scheduleAutoSave()
 			}
 		}
 		return app.TextStateOf(&d.editor), nil
@@ -738,6 +741,7 @@ func (d *fileDocument) comparisonTextInput(context app.TextInputContext) *app.Te
 			event.Apply(&d.editor)
 			if d.editor.String() != before {
 				d.scheduleDiff()
+				d.scheduleAutoSave()
 			}
 		}
 		return app.TextStateOf(&d.editor), nil
@@ -790,6 +794,7 @@ func (d *fileDocument) comparisonKey(event gfx.KeyEvent) gfx.EventResult {
 	}
 	if event.Target == hitDocumentInput {
 		if command, ok := components.CodeEditorCommandForKey(event); ok && d.ready && !d.busy && command.Apply(&d.editor) {
+			d.scheduleAutoSave()
 			d.scheduleDiff()
 			d.comparison.ui.diff.RevealCaret(d.editor.String(), d.editor.ByteOffset(d.editor.Caret()))
 			return handled
@@ -917,6 +922,7 @@ func (d *fileDocument) comparisonShortcut(event gfx.KeyEvent) gfx.EventResult {
 		return gfx.EventResult{}
 	}
 	if command, ok := components.CodeEditorCommandForKey(event); ok && event.Target == hitDocumentInput && d.ready && !d.busy && !d.comparison.confirm && command.Apply(&d.editor) {
+		d.scheduleAutoSave()
 		d.scheduleDiff()
 		d.comparison.ui.diff.RevealCaret(d.editor.String(), d.editor.ByteOffset(d.editor.Caret()))
 		return gfx.EventResult{Handled: true, Repaint: true}

@@ -532,6 +532,8 @@ type ToolsMessages struct {
 	FilesDirectoryTreeDescription   string
 	FilesPreviewLimit               string
 	FilesPreviewLimitDescription    string
+	FilesAutoSave                   string
+	FilesAutoSaveDescription        string
 	FilesPanelPosition              string
 	FilesPanelPositionDescription   string
 	FilesPanelLeft, FilesPanelRight string

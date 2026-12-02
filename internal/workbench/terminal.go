@@ -2226,6 +2226,15 @@ func (state *State) terminalKey(session *Session, event gfx.KeyEvent) gfx.EventR
 	if t.consumeAcceptedKey(event) {
 		return handled
 	}
+	// Ctrl+A is the select-all gesture here, not the shell's beginning-of-line:
+	// it takes the whole scrollback so the output can go to an AI in one copy.
+	// It is read before the macOS Command line-edit conversion below, so
+	// Command+Left still reaches the program as its Ctrl+A line edit.
+	if event.Modifiers == gfx.ModifierControl && !event.Release && event.Text == "a" {
+		if session.term.selection.selectAll(session.term.screen) {
+			return gfx.EventResult{Handled: true, Repaint: true}
+		}
+	}
 	if event.Modifiers&gfx.ModifierMeta != 0 && !event.Key.IsModifier() {
 		// A Command chord the user bound to accepting a suggestion is checked
 		// before the platform's line edits, which would rewrite it. The program

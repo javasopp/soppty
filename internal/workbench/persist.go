@@ -161,6 +161,7 @@ type savedState struct {
 	SFTPWindowOrder          string         `json:"sftp_window_order,omitempty"`
 	SFTPOpenMode             string         `json:"sftp_open_mode,omitempty"`
 	FilePreviewMB            int            `json:"file_preview_mb,omitempty"`
+	FileAutoSave             *bool          `json:"file_auto_save,omitempty"`
 	SFTPColumns              string         `json:"sftp_columns,omitempty"`
 	SFTPDownloadDirectory    string         `json:"sftp_download_directory,omitempty"`
 	SFTPTransferFilter       int            `json:"sftp_transfer_filter,omitempty"`
@@ -688,6 +689,7 @@ func (state *State) snapshot() savedState {
 		SFTPWindowOrder:       state.sftpWindowOrder.String(),
 		SFTPOpenMode:          state.sftpOpenMode.String(),
 		FilePreviewMB:         state.filePreviewMB,
+		FileAutoSave:          fileAutoSaveSetting(state.fileAutoSave),
 		SFTPColumns:           state.sftpColumns.String(),
 		SFTPDownloadDirectory: savedSFTPDownloadDirectory(state.sftpDownloadDirectory),
 		SFTPTransferFilter:    state.transfers.filter,
@@ -1756,4 +1758,14 @@ func (state *State) restoreWindowAppearance(saved savedState) {
 	// the platform has been asked what it can follow (validateInterfaceFont).
 	state.uiFont.family = strings.TrimSpace(saved.InterfaceFont)
 	state.uiFont.main, state.uiFont.bold = saved.InterfaceFontMain, saved.InterfaceFontBold
+}
+
+// fileAutoSaveSetting stores only the non-default choice: no field means the
+// default of on, and an explicit false lets a user turn it off.
+func fileAutoSaveSetting(on bool) *bool {
+	if on {
+		return nil
+	}
+	off := false
+	return &off
 }

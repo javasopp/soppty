@@ -679,6 +679,7 @@ type Messages struct {
 	HostCopied                           string
 	HostPastedFmt                        string
 	HostCopiedToFmt                      string
+	HostCopiedInPlaceFmt                 string
 	HostCopyLabelFmt                     string
 	HostSelectionFmt                     string
 	MoveGroupNone                        string

@@ -538,17 +538,16 @@ func (state *State) appendHostTreeRows(rows []hostTreeRow, visible []int, words 
 		return !filterOn || hostGroupWithin(name, filter)
 	}
 	var appendGroup func(groupIndex int)
+	unnamed := state.hostGroupIndex("")
+	if unnamed < 0 {
+		unnamed = 0
+	}
 	appendGroup = func(groupIndex int) {
 		group := state.hostGroups[groupIndex]
 		if group.Name == "" {
-			// Hosts without a group are not a group of their own: list them at
-			// the root, outside every folder, rather than under a blank header.
-			for _, hostIndex := range visible {
-				if strings.TrimSpace(state.hosts[hostIndex].Group) != "" {
-					continue
-				}
-				rows = append(rows, hostTreeRow{Kind: hostTreeHost, GroupIndex: groupIndex, HostIndex: hostIndex, Depth: 0})
-			}
+			// Hosts without a group are not a group of their own: they are
+			// listed after every folder at the root, rather than under a
+			// blank header.
 			return
 		}
 		matched := 0
@@ -598,7 +597,7 @@ func (state *State) appendHostTreeRows(rows []hostTreeRow, visible []int, words 
 		}
 	}
 	for groupIndex, group := range state.hostGroups {
-		if !inFilter(group.Name) {
+		if group.Name == "" || !inFilter(group.Name) {
 			continue
 		}
 		// A group whose parent is listed is reached from that parent's subtree.
@@ -606,6 +605,16 @@ func (state *State) appendHostTreeRows(rows []hostTreeRow, visible []int, words 
 			continue
 		}
 		appendGroup(groupIndex)
+	}
+	// Ungrouped connections come after every folder: the root is their home,
+	// and the bottom of it is where they stay unless the user drags one.
+	if !filterOn {
+		for _, hostIndex := range visible {
+			if hostIndex < 0 || hostIndex >= len(state.hosts) || strings.TrimSpace(state.hosts[hostIndex].Group) != "" {
+				continue
+			}
+			rows = append(rows, hostTreeRow{Kind: hostTreeHost, GroupIndex: unnamed, HostIndex: hostIndex, Depth: 0})
+		}
 	}
 	return rows
 }

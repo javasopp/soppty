@@ -285,6 +285,7 @@ func (state *State) eachSettingsEntry(add func(settingsEntry)) {
 	row(settingsFiles, tools.FilesPathStyle, tools.FilesPathDescription)
 	row(settingsFiles, tools.FilesColumns, tools.FilesColumnsDescription)
 	row(settingsFiles, tools.FilesPreviewLimit, tools.FilesPreviewLimitDescription)
+	row(settingsFiles, tools.FilesAutoSave, tools.FilesAutoSaveDescription)
 	row(settingsFiles, tools.FilesEditor, tools.FilesEditorDescription)
 	if state.customEditorSettingVisible() {
 		row(settingsFiles, tools.FilesCustomEditor, tools.FilesEditorCustomDescription)

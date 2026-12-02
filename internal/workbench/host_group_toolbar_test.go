@@ -114,8 +114,11 @@ func TestHostGroupToolbarSelectionKeepsFiltersAndAddsOnlyOneRow(t *testing.T) {
 					if !ok || hit.Bounds.Y < filter.Bounds.Y+filter.Bounds.Height || hit.Bounds.Y+hit.Bounds.Height > state.chrome.hostList.Y {
 						t.Fatalf("batch action %s overlaps filters or host list: %+v", tree.Text(id), hit)
 					}
-					if (id == hitEditHost || id == hitCopyHost) && hit.Disabled != (count > 1) {
+					if id == hitEditHost && hit.Disabled != (count > 1) {
 						t.Fatal("single-host action enablement regressed")
+					}
+					if id == hitCopyHost && hit.Disabled {
+						t.Fatal("batch copy is disabled for a multi-host selection")
 					}
 				}
 				if count == 1 {

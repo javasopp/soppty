@@ -250,6 +250,25 @@ func (selection *terminalSelection) extend(point term.Point) bool {
 	return true
 }
 
+// selectAll takes every retained line, so the whole scrollback can be copied
+// with one shortcut instead of a drag from the oldest row.
+func (selection *terminalSelection) selectAll(screen *term.Terminal) bool {
+	from, ok := screen.RetainedFrom()
+	if !ok {
+		return false
+	}
+	cols, _ := screen.Size()
+	count := screen.RetainedLines()
+	if cols <= 0 || count <= 0 {
+		return false
+	}
+	selection.selectRange(
+		term.Point{Line: from, Column: 0},
+		term.Point{Line: from + uint64(count) - 1, Column: cols - 1},
+	)
+	return true
+}
+
 func (selection *terminalSelection) selectRange(anchor, focus term.Point) {
 	selection.anchor = anchor
 	selection.focus = focus

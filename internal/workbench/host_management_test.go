@@ -515,32 +515,24 @@ func TestEditHostUpdatesSessionForwardAndProxyReferences(t *testing.T) {
 // A copy keeps the destination and takes a new name: that is how a second
 // target behind one bastion host is added, so it saves as it stands and is its
 // own host. Giving the copy back the original's name is the accidental repeat.
-func TestCopyHostSavesAsADistinctHostAtTheSameDestination(t *testing.T) {
+func TestCopyHostDuplicatesInPlaceWithoutADialog(t *testing.T) {
 	options := testOptions(t)
 	state := newTestState(t, options)
 	original := state.hosts[0]
+	before := len(state.hosts)
 	clickHostAction(state, hitCopyHost)
-	if state.modal != modalNewHost || state.hostDialogMode != hostDialogCopy || state.editor.value(fieldLabel) != "Production Copy" {
-		t.Fatalf("copy dialog mode=%d label=%q", state.hostDialogMode, state.editor.value(fieldLabel))
+	if state.modal != modalNone || len(state.hosts) != before+1 {
+		t.Fatalf("copy opened %v and left %d hosts, want %d", state.modal, len(state.hosts), before+1)
 	}
-	state.editor.label = text.Editor{}
-	typeInto(state, hitDialogLabel, original.Label)
-	state.Click(hitDialogSubmit)
-	if state.modal != modalNewHost || state.dialogError != state.messages.ErrAddressTaken || len(state.hosts) != 3 {
-		t.Fatalf("a copy with the original's name silently saved: modal=%d error=%q hosts=%d", state.modal, state.dialogError, len(state.hosts))
-	}
-	state.editor.label = text.Editor{}
-	typeInto(state, hitDialogLabel, "Production Copy")
-	state.Click(hitDialogSubmit)
-	if state.modal != modalNone || len(state.hosts) != 4 {
-		t.Fatalf("copy not saved: modal=%d error=%q hosts=%d", state.modal, state.dialogError, len(state.hosts))
-	}
-	copied := state.hosts[3]
-	if copied.Label != "Production Copy" || !sameEndpoint(copied, original) || copied.CatalogID == original.CatalogID {
+	copied := state.hosts[len(state.hosts)-1]
+	if !sameEndpoint(copied, original) || copied.CatalogID == original.CatalogID || copied.Group != original.Group {
 		t.Fatalf("copy = %+v, original = %+v", copied, original)
 	}
+	if copied.Label == original.Label {
+		t.Fatalf("copy kept the original label %q", copied.Label)
+	}
 	restarted := newTestState(t, options)
-	if len(restarted.hosts) != 4 || restarted.hosts[3].CatalogID != copied.CatalogID || restarted.hosts[0].CatalogID != original.CatalogID {
+	if len(restarted.hosts) != before+1 || restarted.hosts[len(restarted.hosts)-1].CatalogID != copied.CatalogID || restarted.hosts[0].CatalogID != original.CatalogID {
 		t.Fatalf("hosts at one destination were not persisted apart: %+v", restarted.hosts)
 	}
 }

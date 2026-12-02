@@ -42,6 +42,7 @@ var (
 	hitSettingsParallel2            = tree.ID(sftpHits, "settings-parallel2")
 	hitSettingsParallel4            = tree.ID(sftpHits, "settings-parallel4")
 	hitSettingsKeepTimesToggle      = tree.ID(sftpHits, "settings-keep-times")
+	hitSettingsFileAutoSave         = tree.ID(sftpHits, "settings-file-auto-save")
 	hitSettingsFollowToggle         = tree.ID(sftpHits, "settings-follow")
 	hitSettingsTerminalFollowToggle = tree.ID(sftpHits, "settings-terminal-follow")
 	hitSettingsPathBreadcrumbs      = tree.ID(sftpHits, "settings-path-breadcrumbs")
@@ -433,6 +434,7 @@ func (state *State) paintFilesSettings(page *settingsPage) {
 					page.button(hitSettingsPreviewPlus, "+", aiButtonOutline, false)
 				})
 			})
+			page.toggleRow(m.FilesAutoSave, m.FilesAutoSaveDescription, state.fileAutoSave, hitSettingsFileAutoSave)
 			state.paintEditorSetting(page)
 			if state.customEditorSettingVisible() {
 				path := state.customEditorPath
@@ -520,6 +522,9 @@ func (state *State) clickFilesSettings(id gfx.ID) bool {
 	case hitSettingsDownloadAsk:
 		state.sftpDownloadDirectory = ""
 		state.status = state.messages.Tools.FilesDownloadAskSaved
+		state.save()
+	case hitSettingsFileAutoSave:
+		state.fileAutoSave = !state.fileAutoSave
 		state.save()
 	case hitSettingsKeepTimesToggle:
 		state.sftpKeepTimesOff = !state.sftpKeepTimesOff
@@ -659,6 +664,7 @@ func (state *State) restoreSFTPSettings(saved savedState) {
 	state.sftpWindowOrder = sftpWindowOrderFromString(saved.SFTPWindowOrder)
 	state.sftpOpenMode = sftpOpenModeFromString(saved.SFTPOpenMode)
 	state.filePreviewMB = normalizeFilePreviewMB(saved.FilePreviewMB)
+	state.fileAutoSave = saved.FileAutoSave == nil || *saved.FileAutoSave
 	state.customEditorPath = strings.TrimSpace(saved.CustomEditorPath)
 	if !validCustomEditorPath(state.customEditorPath) {
 		state.customEditorPath = ""

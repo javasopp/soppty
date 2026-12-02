@@ -112,6 +112,52 @@ func (state *State) hostLabelExists(label string) bool {
 	return false
 }
 
+// copyHostsInPlace duplicates the selected hosts where they already are: a
+// folder copy goes into that same folder, and the user moves the copies later by
+// dragging them. No destination picker is involved.
+func (state *State) copyHostsInPlace() bool {
+	ids := state.hostActionIDs
+	count := 0
+	for _, id := range ids {
+		host, ok := state.hostByID(id)
+		if !ok {
+			continue
+		}
+		if !state.duplicateHost(id, strings.TrimSpace(host.Group)) {
+			break
+		}
+		count++
+	}
+	if count == 0 {
+		return false
+	}
+	state.status = fmt.Sprintf(state.messages.HostCopiedInPlaceFmt, count)
+	return true
+}
+
+// hostDragIDs is what a host drag carries: every checked host when the dragged
+// row is one of them, otherwise just that host.
+func (state *State) hostDragIDs(source uint32) []uint32 {
+	if containsHostID(state.hostSelections, source) && len(state.hostSelections) > 1 {
+		return append([]uint32(nil), state.hostSelections...)
+	}
+	return []uint32{source}
+}
+
+// moveHostsToGroup files several hosts under group in one checked move, the
+// batch a drag of checked rows asks for.
+func (state *State) moveHostsToGroup(ids []uint32, group string) bool {
+	if len(ids) == 0 {
+		return false
+	}
+	previous := state.hostActionIDs
+	state.hostActionIDs = ids
+	state.hostGroupCopy = false
+	moved := state.applyHostGroup(group)
+	state.hostActionIDs = previous
+	return moved
+}
+
 // moveHostToGroup puts one host in group, as a drop onto a group row asks.
 func (state *State) moveHostToGroup(hostID uint32, group string) bool {
 	group = normalizeHostGroupPath(group)

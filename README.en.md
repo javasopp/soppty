@@ -60,7 +60,7 @@ build it as described below.
 
 The app reads `latest.json` from the GitHub release, verifies every file's
 minisign signature and SHA-256, and replaces its own executable after quitting.
-Moving from 0.2.x or the 0.3.0 MSIX build to 0.4.0 needs one manual run of the
+Moving from 0.2.x or the 0.3.0 MSIX build to 0.4.1 needs one manual run of the
 new setup; it installs into the directory you choose and keeps user data in
 `%APPDATA%\soppty`. Later versions update in place.
 
@@ -102,8 +102,18 @@ extension, choose the reader.
   defaults to `D:\soppty` when a D: drive exists; the finish page can create a
   desktop shortcut and start the app after the installer closes. The Windows
   executable is built for the GUI subsystem.
-- **Ungrouped hosts stay at the root.** A new host without a group is listed at
-  the root of the host tree, and the group picker has an explicit "No group
+- **Copy Host copies in place.** The host toolbar's copy action makes a copy in
+  the current folder without a destination picker; drag the copy later to move it.
+- **Selected connections drag together.** Check several hosts in the host list,
+  then drag any checked row onto a folder: every checked host moves with it.
+- **Files auto-save.** About 0.7 seconds after typing stops the open file is
+  saved. It is on by default; turn it off under Settings → Files → Shared
+  settings to save manually with Ctrl+S. Remote files are written to the server.
+- **Ctrl+A selects the whole terminal.** It selects all retained output, ready
+  for Ctrl+C or Ctrl+Shift+C and one paste into an AI. Ctrl+A is no longer sent
+  to the shell as its beginning-of-line control character.
+- **Ungrouped connections come last.** A new host without a group is listed after
+  every folder in the host tree, and the group picker has an explicit "No group
   (root)" entry. Creating from a group context still prefills that group.
 - **Alt+W closes a tab.** Ctrl+W / Command+W remains the primary shortcut.
 - The name, icon, bundle identifier, data directory and update feed are

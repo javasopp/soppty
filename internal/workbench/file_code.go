@@ -460,6 +460,7 @@ func (d *fileDocument) replaceAll() {
 // afterReplace is what follows a change of the text made from the bar: the
 // comparison, when it is open, hears of it as of any edit.
 func (d *fileDocument) afterReplace() {
+	d.scheduleAutoSave()
 	d.invalidateWindows()
 }
 
@@ -589,6 +590,7 @@ func (d *fileDocument) codeKey(event gfx.KeyEvent) (gfx.EventResult, bool) {
 	}
 	if command, ok := components.CodeEditorCommandForKey(event); ok && d.canEditCode() {
 		if command.Apply(&d.editor) {
+			d.scheduleAutoSave()
 			d.ui.code.Reveal(d.editor.ByteOffset(d.editor.Caret()))
 			d.scheduleDiffIfComparing()
 			return handled, true
@@ -644,6 +646,7 @@ func (d *fileDocument) codeShortcut(event gfx.KeyEvent) (gfx.EventResult, bool) 
 	}
 	if event.Target == hitDocumentInput && d.canEditCode() {
 		if command, ok := components.CodeEditorCommandForKey(event); ok && command.Apply(&d.editor) {
+			d.scheduleAutoSave()
 			d.ui.code.Reveal(d.editor.ByteOffset(d.editor.Caret()))
 			d.scheduleDiffIfComparing()
 			return handled, true

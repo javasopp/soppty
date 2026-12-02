@@ -591,6 +591,7 @@ func (state *State) hostListChanges(c ui.C, list *hostCatalogList) {
 		source, target := rows[move.From], rows[move.To]
 		if source.Kind == hostTreeHost {
 			hostID := state.hosts[source.HostIndex].ID
+			ids := state.hostDragIDs(hostID)
 			switch target.Kind {
 			case hostTreeGroup:
 				group := state.hostGroups[target.GroupIndex].Name
@@ -598,9 +599,23 @@ func (state *State) hostListChanges(c ui.C, list *hostCatalogList) {
 					if state.activeSection != sectionHosts || state.modal != modalNone {
 						return
 					}
-					state.moveHostToGroup(hostID, group)
+					if len(ids) > 1 {
+						state.moveHostsToGroup(ids, group)
+					} else {
+						state.moveHostToGroup(hostID, group)
+					}
 				})
 			case hostTreeHost:
+				if len(ids) > 1 {
+					group := state.hosts[target.HostIndex].Group
+					c.After(func() {
+						if state.activeSection != sectionHosts || state.modal != modalNone {
+							return
+						}
+						state.moveHostsToGroup(ids, group)
+					})
+					return
+				}
 				targetID := state.hosts[target.HostIndex].ID
 				after := move.Where == ui.TreeDropAfter
 				c.After(func() {

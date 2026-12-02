@@ -917,6 +917,7 @@ type State struct {
 	// filePreviewMB bounds what a document window loads, in megabytes. The Files
 	// settings choose it with a stepper that has no upper bound.
 	filePreviewMB   int
+	fileAutoSave    bool
 	filePreviewEdit numberStepperEdit
 	sftpColumns     sftpColumnPreferences
 	// sftpTypeIcons is the system icon of each file extension, shared by every
@@ -1380,6 +1381,7 @@ func New(options Options) *State {
 		sftpShowHidden:        true,
 		filePreviewMB:         defaultFilePreviewMB,
 		sftpColumns:           defaultSFTPColumnPreferences(),
+		fileAutoSave:          true,
 		sftpDownloadDirectory: defaultDownloadDirectory(),
 		terminalClipboard:     defaultTerminalClipboard,
 		terminalIntense:       defaultTerminalIntense,
