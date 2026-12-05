@@ -10,6 +10,22 @@ import (
 	"github.com/vivaui/viva/app"
 )
 
+func TestDocumentAcceptsTypingWhileSaveIsInFlight(t *testing.T) {
+	d := documentFixture(t)
+	d.owner.fileAutoSave = false
+	d.busy, d.saveInFlight = true, true
+	input := d.textInput(app.TextInputContext{ID: hitDocumentInput})
+	if input == nil {
+		t.Fatal("editor refused input while a save was in flight")
+	}
+	if _, err := input.OnEvent(app.TextEvent{Kind: app.TextInsert, Text: "456"}); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(d.editor.String(), "456") {
+		t.Fatalf("editing during save lost input: %q", d.editor.String())
+	}
+}
+
 func TestFileAutoSaveSnapshotKeepsTheOffChoice(t *testing.T) {
 	state := newTestState(t, testOptions(t))
 	if !state.fileAutoSave {

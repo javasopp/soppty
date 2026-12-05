@@ -60,7 +60,7 @@ build it as described below.
 
 The app reads `latest.json` from the GitHub release, verifies every file's
 minisign signature and SHA-256, and replaces its own executable after quitting.
-Moving from 0.2.x or the 0.3.0 MSIX build to 0.4.3 needs one manual run of the
+Moving from 0.2.x or the 0.3.0 MSIX build to 0.4.4 needs one manual run of the
 new setup; it installs into the directory you choose and keeps user data in
 `%APPDATA%\soppty`. Later versions update in place.
 
@@ -111,9 +111,10 @@ extension, choose the reader.
 - **Files auto-save, and normal saves never ask.** About 0.7 seconds after typing
   stops the open file is saved. It is on by default; turn it off under Settings →
   Files → Shared settings to save manually with Ctrl+S. Normal saves write
-  directly without a confirmation dialog. If the old encoding cannot represent
-  the edit, auto-save stops with a prompt; a manual save can then be confirmed as
-  UTF-8. Remote files are written to the server.
+  directly without a confirmation dialog, and typing keeps working while a save
+  is in flight. If the old encoding cannot represent the edit, auto-save stops
+  with a prompt; a manual save can then be confirmed as UTF-8. Remote files are
+  written to the server.
 - **Ctrl+A selects the whole terminal.** It selects all retained output, ready
   for Ctrl+C or Ctrl+Shift+C and one paste into an AI. Ctrl+A is no longer sent
   to the shell as its beginning-of-line control character.

@@ -27,7 +27,7 @@ import (
 )
 
 // Current is the version of this build. A test keeps it equal to viva.toml's.
-const Current = "0.4.3"
+const Current = "0.4.4"
 
 // Feed is the GitHub release the project publishes its builds to.
 const Feed = "https://api.github.com/repos/javasopp/soppty/releases/latest"

@@ -184,7 +184,9 @@ func (d *fileDocument) loadEditor(value string) {
 
 // canEditCode reports whether the keyboard may change the text of the document.
 func (d *fileDocument) canEditCode() bool {
-	return d.image == nil && d.ready && !d.busy && d.confirm == "" && !d.comparison.active && !d.ui.saveMenuOpen
+	// A save in flight does not lock the editor: the save writes the snapshot it
+	// took, and anything typed afterwards stays dirty for the next save.
+	return d.image == nil && d.ready && (!d.busy || d.saveInFlight) && d.confirm == "" && !d.comparison.active && !d.ui.saveMenuOpen
 }
 
 // codeBarsAvailable reports whether the find and go to line bars may be open.
@@ -203,7 +205,7 @@ func (d *fileDocument) paintCodeEditor(canvas *gfx.Canvas, theme gfx.Theme, boun
 	d.ui.caret.Rest()
 	snapshot := components.CodeEditorSnapshot{
 		ID: hitDocumentInput, Label: m.Title, Value: value, Placeholder: m.ChooseEncoding,
-		ReadOnly: d.busy || !d.ready, Focused: focused, ShowCaret: focused && selection.Start == selection.End,
+		ReadOnly: !d.canEditCode(), Focused: focused, ShowCaret: focused && selection.Start == selection.End,
 		SelectionStart: start, SelectionEnd: end, Caret: caret,
 		CaretColor: d.owner.pal.cursor,
 		FontSize:   d.owner.terminalFontSize, MonoFace: d.owner.terminalFontFace, TabWidth: d.edit.options.TabWidth,

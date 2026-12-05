@@ -594,6 +594,15 @@ func (d *fileDocument) apply(event fileDocumentEvent) {
 	if !d.local {
 		d.owner.refreshSFTPAfterRemoteSave(d.view, d.location)
 	}
+	if d.dirty() {
+		// Typing can continue while a save is in flight. Keep what arrived after
+		// the saved snapshot and let auto-save take it next; never close over it.
+		d.closeAfter = false
+		if d.owner != nil && d.owner.fileAutoSave {
+			d.scheduleAutoSave()
+		}
+		return
+	}
 	if d.closeAfter {
 		d.closeAllowed()
 	}
