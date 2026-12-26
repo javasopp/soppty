@@ -60,7 +60,7 @@ build it as described below.
 
 The app reads `latest.json` from the GitHub release, verifies every file's
 minisign signature and SHA-256, and replaces its own executable after quitting.
-Moving from 0.2.x or the 0.3.0 MSIX build to 0.4.4 needs one manual run of the
+Moving from 0.2.x or the 0.3.0 MSIX build to 0.4.5 needs one manual run of the
 new setup; it installs into the directory you choose and keeps user data in
 `%APPDATA%\soppty`. Later versions update in place.
 
@@ -121,7 +121,9 @@ extension, choose the reader.
 - **Ungrouped connections come last.** A new host without a group is listed after
   every folder in the host tree, and the group picker has an explicit "No group
   (root)" entry. Creating from a group context still prefills that group.
-- **Alt+W closes a tab.** Ctrl+W / Command+W remains the primary shortcut.
+- **Alt+W closes a tab.** Ctrl+W / Command+W remains the primary shortcut, and
+  Alt+W is added once when upgrading from a config saved before it existed. In a
+  terminal Ctrl+W still belongs to the shell; use Alt+W to close the current tab.
 - The name, icon, bundle identifier, data directory and update feed are
   soppty's own; see `viva.toml`.
 

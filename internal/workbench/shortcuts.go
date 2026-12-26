@@ -168,8 +168,9 @@ func defaultShortcuts() shortcutMap {
 // shortcutDefaultsGeneration is the generation of default chords this build
 // ships. Each device records the generation its table was last reconciled
 // against, so a default a later build changed is replaced once rather than on
-// every start.
-const shortcutDefaultsGeneration = 1
+// every start. Generation 2 adds the Alt+W second Close Tab chord to tables
+// saved before it existed.
+const shortcutDefaultsGeneration = 2
 
 // legacyPaneSplitChords are the split defaults builds before generation 1
 // shipped. On macOS Command+Alt+H is the menu bar's Hide Others, which an
@@ -202,6 +203,17 @@ func (shortcuts *shortcutMap) migrateChangedDefaults(taken func(keymap.Chord) bo
 			continue
 		}
 		shortcuts.bind(change.action, change.now)
+	}
+	// Alt+W was added as a second Close Tab chord after tables started
+	// recording every default binding explicitly. An old saved table holds just
+	// the legacy primary-only entry, which looks user-chosen, so the default
+	// fill skips it. Give that table the new chord once; any other Close Tab
+	// binding is the user's own choice and stays as it is.
+	legacyClose := keymap.Chord{Modifiers: primaryModifier, Char: 'w'}
+	altClose := keymap.Chord{Modifiers: gfx.ModifierAlt, Char: 'w'}
+	if bindings := shortcuts.bindings(shortcutCloseTab); len(bindings) == 1 && bindings[0] == legacyClose &&
+		(taken == nil || !taken(altClose)) {
+		shortcuts.addBinding(shortcutCloseTab, altClose)
 	}
 }
 

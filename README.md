@@ -53,7 +53,7 @@ minisign 签名和 SHA-256，然后：
 
 - 安装版和绿色版都按绿色版方式更新：退出后替换安装目录里的 exe 并重启。
 
-从 0.2.x 或 0.3.0 MSIX 版升级到 0.4.4 需要手动运行一次新的 `setup.exe`；它会把应用
+从 0.2.x 或 0.3.0 MSIX 版升级到 0.4.5 需要手动运行一次新的 `setup.exe`；它会把应用
 装到你选择的目录，用户数据仍在 `%APPDATA%\soppty`。之后的版本可以在应用内完成。
 
 ## 界面
@@ -98,7 +98,9 @@ MobaXterm、Xterminal、Xshell、FinalShell、SecureCRT、Tabby 和 WinSCP。Xte
   Ctrl+Shift+C 复制，方便一次贴给 AI。终端内 Ctrl+A 不再发送 shell 的行首控制符。
 - **没有分组的连接默认最下面。** 新建时不选分组，连接显示在主机树所有分组之后；
   分组选择器提供“不分组（根目录）”。从分组右键新建主机仍会预填该分组。
-- **Alt+W 关闭标签页。** Ctrl+W / Command+W 仍是主快捷键，Alt+W 是附加绑定。
+- **Alt+W 关闭标签页。** Ctrl+W / Command+W 仍是主快捷键，Alt+W 是附加绑定；
+  升级时旧配置会一次性补上 Alt+W。终端里 Ctrl+W 仍属于 shell，关闭当前标签页请用
+  Alt+W。
 - **名称、图标、bundle id、数据目录和更新源都是 soppty 自己的**，见 `viva.toml`。
 
 其余功能与 fork 时的上游 Motty 一致（提交 `e67d5464`）。

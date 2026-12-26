@@ -35,7 +35,7 @@ These rules apply to every user-visible change in this repository.
   publishing. Test that the default path is `D:\soppty` when D: exists.
 
 
-## Behaviour conventions added in 0.4.4
+## Behaviour conventions added in 0.4.5
 
 - Copy Host duplicates a connection in its current folder from both the toolbar
   and the right-click menu; do not put a destination picker or an internal
@@ -55,6 +55,13 @@ These rules apply to every user-visible change in this repository.
 - Ctrl+A in a terminal is deliberately the app's select-all gesture, not the
   shell's beginning-of-line byte. Do not remove it without giving the user
   another one-step way to select the whole scrollback.
+- The shortcut table is saved in full, so defaults are not filled for actions
+  the file already mentions. A new default chord or extra binding for an
+  existing action must be added through `migrateChangedDefaults` guarded by
+  `shortcutDefaultsGeneration` (bump it), not left to `fillDefaultShortcuts`:
+  otherwise upgraded users never receive it. Alt+W on Close Tab was the first
+  case (generation 2). In the terminal Ctrl+W belongs to the shell, so Alt+W
+  must always reach the close flow there.
 
 ## Installer implementation
 
