@@ -1,0 +1,17 @@
+{
+  "version": "0.4.5",
+  "tag": "v0.4.5",
+  "publishedAt": "2026-12-26T02:20:05Z",
+  "source": "https://github.com/javasopp/soppty/releases/tag/v0.4.5",
+  "mirror": "https://github.com/javasopp/soppty/releases/latest/download",
+  "notes": "## soppty v0.4.5\n\n这个版本修复终端界面里 Alt+W 无法关闭标签页的问题。\n\n### 原因\n\n旧版本把快捷键表整张保存到了配置里，其中 Close Tab 只记录了 Ctrl+W /\nCommand+W。0.4.0 新增的 Alt+W 默认绑定只对配置里没有 Close Tab 记录的新用户\n生效，所以从旧版本升级的用户一直缺少 Alt+W。终端里 Ctrl+W 又按终端习惯交给\nshell，于是终端页没有可用的关闭快捷键。\n\n### 修复\n\n- 升级后首次启动时，如果配置里的 Close Tab 仍是旧的默认 Ctrl+W /\n  Command+W（且没有其它绑定），自动补上 Alt+W。只迁移一次；之后用户自己移除\n  Alt+W 不会在下次启动被加回来。\n- 如果用户已经改过关闭快捷键（例如 Ctrl+Shift+W），或已给其它动作/片段绑定\n  Alt+W，则不做改动。\n- 主快捷键仍显示为 Ctrl+W / Command+W；Alt+W 作为附加绑定。\n- 终端中焦点在 shell 时 Alt+W 触发关闭流程，不再发送给终端程序。处于提示符\n  空闲状态的会话直接关闭；会话仍在运行或标签被锁定时沿用原有的关闭确认。\n\n安装器仍是 Motty 同款 NSIS/MUI2；从 0.4.4 或更早版本升级需要运行一次新的 setup。\n\n---\n\nThis release fixes Alt+W not closing a tab in the terminal page.\n\n### Cause\n\nOlder builds saved the complete shortcut table into the config, with Close Tab\nrecording only Ctrl+W / Command+W. The Alt+W default added in 0.4.0 was filled\nonly for configs with no Close Tab entry, so upgraded users never received it.\nIn a terminal Ctrl+W is passed to the shell, leaving no working close shortcut\nthere.\n\n### Fix\n\n- On the first start after upgrading, Alt+W is added when Close Tab still holds\n  only the old default Ctrl+W / Command+W and nothing else. It runs once; a\n  later manual removal is kept.\n- A custom close chord, or an Alt+W already owned by another action or snippet,\n  is left untouched.\n- Ctrl+W / Command+W stays the primary shortcut shown by the UI; Alt+W is an\n  additional binding.\n- With a shell focused in the terminal, Alt+W now reaches the close flow rather\n  than the terminal program. An idle prompt closes directly; a running session\n  or locked tab keeps the existing close confirmation.\n\nThe installer remains the Motty-style NSIS/MUI2 setup; upgrading from 0.4.4 or\nearlier needs one run of the new setup.\n",
+  "files": [
+    {
+      "name": "soppty-windows-amd64.zip",
+      "size": 21409151,
+      "sha256": "6bccba9436a76b018c81971258e2430b6556443c06b2b4c36c0e39d3c86b5646",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRoZSBTb3BwdHkgcmVsZWFzZSBrZXkKUlVRZUFLU05oSGlQbHE4U2c2L25JYzljaG5SanRSVm5jYXpBNWZNMmF1N1hvRmtWUCtFR1A1eWlCemQrb3liTGtlNVFrb2JyQ0tUbGl1RXVYQkM2Rmh6c2JqWnBVT2V5bGdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MjUxNjA1CWZpbGU6c29wcHR5LTAuNC41LXdpbmRvd3MtYW1kNjQuemlwCXZlcnNpb246MC40LjUKWVl1VHl4aTBLUFBOVUw5RkZhU1JUd1M2UDhhM2d3aXNMdElEY1FORnBXdDMrS0MvMkczN3UxbVdQei9sNVVEUHpXRW0zaVpmQnJDUHR1eG0vWW5WQnc9PQo=",
+      "url": "https://github.com/javasopp/soppty/releases/download/v0.4.5/soppty-0.4.5-windows-amd64.zip"
+    }
+  ]
+}
