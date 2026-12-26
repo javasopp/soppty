@@ -102,6 +102,9 @@ func TestEverySavedStateFieldIsSharedOrKeptOnThisDevice(t *testing.T) {
 		// The terminal-only shell and ligatures are this computer's look, like
 		// the terminal font and cursor above.
 		"terminal_only": true, "terminal_ligatures_off": true,
+		// Whether file edits save themselves is this computer's own editing
+		// preference: it lives in the local state like the other own fields.
+		"file_auto_save": true,
 	}
 	entity := map[string]bool{}
 	for _, field := range entityFields {
