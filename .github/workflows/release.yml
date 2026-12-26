@@ -52,13 +52,15 @@ jobs:
       # compile against: upstream main dropped ui.C on 2026-12-11, and this
       # release only changes Soppty's own code. Move the pin when adapting.
       - name: Clone the UI framework beside the module
-        env:
-          VIVA_COMMIT: 5a1195377235b6dbcfc451bceb871c1998a21b4f
+        shell: pwsh
         run: |
+          $ErrorActionPreference = 'Stop'
           git init ../viva
           git -C ../viva remote add origin https://github.com/vivaui/viva.git
-          git -C ../viva fetch --depth 1 origin "$VIVA_COMMIT"
+          git -C ../viva fetch --depth 1 origin 5a1195377235b6dbcfc451bceb871c1998a21b4f
+          if ($LASTEXITCODE -ne 0) { throw "fetching the pinned Viva commit failed" }
           git -C ../viva checkout FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { throw "checking out the pinned Viva commit failed" }
 
       - uses: actions/setup-go@v5
         with:
