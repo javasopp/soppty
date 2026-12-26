@@ -110,7 +110,10 @@ MobaXterm、Xterminal、Xshell、FinalShell、SecureCRT、Tabby 和 WinSCP。Xte
 需要 Go 1.26 或更高版本。界面框架要从同级目录构建：
 
 ```sh
+# 本 fork 使用下面的 Viva 提交；上游 main 已移除这里仍在用的 ui.C，
+# 在适配新 API 之前请固定这个提交。
 git clone https://github.com/vivaui/viva.git ../viva
+git -C ../viva checkout 5a1195377235b6dbcfc451bceb871c1998a21b4f
 
 # Windows（GUI 子系统，不弹终端）
 go build -ldflags "-H=windowsgui" -o build/soppty.exe ./cmd/soppty

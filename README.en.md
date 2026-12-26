@@ -135,7 +135,10 @@ Everything else is upstream Motty at the commit this fork was taken from
 Requires Go 1.26 or newer. The UI framework is built from a sibling checkout:
 
 ```sh
+# This fork builds against the Viva commit below; upstream main has dropped
+# the ui.C API it still uses, so keep this commit pinned until ported.
 git clone https://github.com/vivaui/viva.git ../viva
+git -C ../viva checkout 5a1195377235b6dbcfc451bceb871c1998a21b4f
 
 # Windows (GUI subsystem, no terminal)
 go build -ldflags "-H=windowsgui" -o build/soppty.exe ./cmd/soppty

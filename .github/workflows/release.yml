@@ -48,9 +48,17 @@ jobs:
           "version=$($tag.Substring(1))" >> $env:GITHUB_OUTPUT
 
       # The UI framework is a replace directive to a sibling checkout; see the
-      # README's Build section.
+      # README's Build section. Pin the commit that this fork's `ui.C` calls
+      # compile against: upstream main dropped ui.C on 2026-12-11, and this
+      # release only changes Soppty's own code. Move the pin when adapting.
       - name: Clone the UI framework beside the module
-        run: git clone --depth 1 https://github.com/vivaui/viva.git ../viva
+        env:
+          VIVA_COMMIT: 5a1195377235b6dbcfc451bceb871c1998a21b4f
+        run: |
+          git init ../viva
+          git -C ../viva remote add origin https://github.com/vivaui/viva.git
+          git -C ../viva fetch --depth 1 origin "$VIVA_COMMIT"
+          git -C ../viva checkout FETCH_HEAD
 
       - uses: actions/setup-go@v5
         with:

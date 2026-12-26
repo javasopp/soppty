@@ -31,9 +31,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: soppty
+      # Pin the UI framework commit this fork's `ui.C` calls compile against;
+      # upstream main dropped ui.C on 2026-12-11. Move the pin when adapting.
       - uses: actions/checkout@v4
         with:
           repository: vivaui/viva
+          ref: 5a1195377235b6dbcfc451bceb871c1998a21b4f
           path: viva
       - uses: actions/setup-go@v5
         with:
@@ -68,6 +71,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: vivaui/viva
+          ref: 5a1195377235b6dbcfc451bceb871c1998a21b4f
           path: viva
       - uses: actions/setup-go@v5
         with:
